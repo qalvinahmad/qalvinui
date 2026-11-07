@@ -1,0 +1,310 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.48 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.88 0 0);
+  --input: oklch(0.82 0 0);
+  --ring: oklch(0.38 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.88 0 0);
+  --sidebar-ring: oklch(0.38 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 14%);
+  --input: oklch(1 0 0 / 22%);
+  --ring: oklch(0.75 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 14%);
+  --sidebar-ring: oklch(0.75 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html {
+    @apply font-sans;
+    scroll-padding-top: 5rem;
+    scroll-padding-block-start: 5rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Preview toolbar (injected by src/components/docs/preview-toolbar.tsx)
+ * ------------------------------------------------------------------------- */
+.qalvin-stage {
+  position: relative;
+}
+
+.qalvin-toolbar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 30;
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(-3px);
+  pointer-events: none;
+  transition: opacity 150ms ease-out, transform 150ms ease-out;
+}
+
+.qalvin-stage:hover .qalvin-toolbar,
+.qalvin-stage:focus-within .qalvin-toolbar {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.qalvin-toolbar button {
+  display: flex;
+  height: 2rem;
+  width: 2rem;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--background) 95%, transparent);
+  color: var(--muted-foreground);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+  backdrop-filter: blur(4px);
+  transition: background-color 150ms ease, color 150ms ease, transform 100ms ease-out;
+}
+
+.qalvin-toolbar button:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.qalvin-toolbar button:active {
+  transform: scale(0.96);
+}
+
+/* Replay: restart CSS animations by forcing them off, reflow, then removing. */
+.qalvin-replay,
+.qalvin-replay *,
+.qalvin-replay *::before,
+.qalvin-replay *::after {
+  animation: none !important;
+}
+
+/* Fullscreen stage */
+.qalvin-fs:fullscreen {
+  position: fixed;
+  inset: 0;
+  border-radius: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  max-width: none;
+  width: 100% !important;
+  height: 100% !important;
+  background: var(--background) !important;
+  padding: clamp(16px, 4vw, 48px) !important;
+}
+
+.qalvin-fs:fullscreen::backdrop {
+  background: var(--background);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qalvin-toolbar {
+    transform: none;
+    transition: opacity 150ms ease-out;
+  }
+  .qalvin-toolbar button {
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+  .qalvin-toolbar button:active {
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * QalvinMark — bounding box with crosshairs and 3D isometric stack card
+ * Matches Figma/Aceternity UI selection frame with 4 corner handles.
+ * Rest: 2D flat squircle card with /icon.png.
+ * Hover: transforms smoothly into 3D isometric stack with base card and elevated top card.
+ * ------------------------------------------------------------------------- */
+.qalvin-mark-scene {
+  transform-style: preserve-3d;
+  transform: rotateX(0deg) rotateZ(0deg) scale(1);
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.qalvin-mark-base {
+  transform-style: preserve-3d;
+  transform: translateZ(0px);
+  opacity: 0;
+  transition: opacity 200ms ease, transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.qalvin-mark-top {
+  transform-style: preserve-3d;
+  transform: translateZ(0px);
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 360ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .qalvin-mark:hover .qalvin-mark-scene,
+  .qalvin-mark:focus-visible .qalvin-mark-scene {
+    transform: rotateX(54deg) rotateZ(-45deg) scale(0.78);
+  }
+  .qalvin-mark:hover .qalvin-mark-base,
+  .qalvin-mark:focus-visible .qalvin-mark-base {
+    opacity: 1;
+    transform: translateZ(0px);
+  }
+  .qalvin-mark:hover .qalvin-mark-top,
+  .qalvin-mark:focus-visible .qalvin-mark-top {
+    transform: translateZ(12px) translateY(-2px);
+    box-shadow: 0 10px 20px -3px rgba(0, 0, 0, 0.28), 0 4px 6px -2px rgba(0, 0, 0, 0.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qalvin-mark-scene,
+  .qalvin-mark-base,
+  .qalvin-mark-top {
+    transition: opacity 150ms ease;
+  }
+  .qalvin-mark:hover .qalvin-mark-scene,
+  .qalvin-mark:focus-visible .qalvin-mark-scene {
+    transform: none;
+  }
+  .qalvin-mark:hover .qalvin-mark-top,
+  .qalvin-mark:focus-visible .qalvin-mark-top {
+    transform: none;
+  }
+}
+
+@keyframes shining-sweep {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
