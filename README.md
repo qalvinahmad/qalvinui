@@ -3,11 +3,11 @@
 # 💫 Qalvin UI
 
 <p align="center">
-  <strong>The Next-Gen Open Source Design System & Component Library for Modern React & Next.js.</strong>
+  <strong>An open-source component library and design system for React & Next.js.</strong>
 </p>
 
 <p align="center">
-  A curated collection of accessible, highly customizable UI components, rich animated shaders, and production-ready blocks crafted with <strong>React 19</strong>, <strong>Base UI</strong>, and <strong>Tailwind CSS v4</strong>. Copy and paste into your apps or install instantly via CLI.
+  A curated collection of accessible, highly customizable UI components, rich animated shaders, and production-ready blocks crafted with <strong>React 19</strong>, <strong>Base UI</strong>, and <strong>Tailwind CSS v4</strong>. Copy the source into your app with the CLI and own the code.
 </p>
 
 <p align="center">
@@ -51,7 +51,7 @@
 
 <br />
 
-**[🌐 Documentation & Showcase](https://qalvinui.vercel.app/)** · **[🧱 Explore Blocks](https://qalvinui.vercel.app/blocks)** · **[🧩 Browse Components](https://qalvinui.vercel.app/components)** · **[📊 Interactive Charts](https://qalvinui.vercel.app/charts)** · **[Report Bug](https://github.com/qalvinahmad/qalvinui/issues)**
+**[🌐 Documentation & Showcase](https://qalvinui.vercel.app/)** · **[🧱 Explore Blocks](https://qalvinui.vercel.app/blocks)** · **[🧩 Browse Components](https://qalvinui.vercel.app/components)** · **[📊 Charts](https://qalvinui.vercel.app/charts)** · **[Report Bug](https://github.com/qalvinahmad/qalvinui/issues)**
 
 </div>
 
@@ -59,90 +59,130 @@
 
 ## ⚡ Highlights
 
-- **♿ 100% Accessible & Keyboard First**: Built on top of `@base-ui/react` primitives adhering to WAI-ARIA standards.
-- **🎨 Tailwind CSS v4 Native**: Utilizes modern `@theme` CSS variables, zero runtime CSS-in-JS, and frictionless dark mode.
-- **📦 Instant Zero-Config CLI**: Add individual components or full-page blocks straight into your repo with a single command.
-- **🧱 Production-Ready Blocks**: Fully responsive layouts including animated interactive checkout, SaaS dashboards, auth screens, and sidebar shells.
-- **🔮 AI & 3D WebGL Shaders**: Next-generation generative canvas effects like **Thinking Orb**, **Metal FX**, **Border Beam**, and **Voice Glow**.
-- **📊 Interactive Data Visualization**: Beautiful chart presets powered by Recharts (Area, Bar, Line, Pie, Radar, Radial).
-- **🚀 Built for the Future**: Full support for React 19 Server Components and Next.js 16 App Router.
+- **🧩 Built on Base UI**: Core primitives (dialog, menu, select, tabs, …) wrap `@base-ui/react`, which handles focus management and ARIA attributes.
+- **🎨 Tailwind CSS v4 Native**: Uses `@theme` CSS variables, zero runtime CSS-in-JS, and dark mode via `next-themes`.
+- **📦 Copy-into-your-repo CLI**: Add individual components, blocks or hooks with a single command — the CLI also pulls in the other Qalvin UI components a file imports and tells you which npm packages are missing.
+- **🧱 Blocks**: Interactive checkout, dashboard, sidebar shell, chat, login and signup screens.
+- **🔮 Canvas & WebGL Effects**: **Thinking Orb**, **Metal FX**, **Border Beam**, **Voice Glow**, **Img FX** (three.js) and **Liquid Gooey**.
+- **📊 Charts**: Chart wrapper built on Recharts, with Area, Bar, Line, Pie, Radar and Radial presets on the docs site.
+- **🤖 MCP server**: `qalvinui-mcp` exposes the component catalog to AI coding tools over stdio.
 
 ---
 
 ## 🚀 Quick Start & CLI
 
-Add any component or block directly into your project using the official CLI:
-
-### 1. Adding Pre-Built Blocks
+The CLI ships inside the npm package [`@alvinahmad/qalvinui`](https://www.npmjs.com/package/@alvinahmad/qalvinui). Run it with `npx` — no global install needed:
 
 ```bash
-# Animated interactive checkout flow with container queries & dynamic cart
-npx @alvinahmad/ui add interactive-checkout
+# Create a components.json in your project (optional)
+npx @alvinahmad/qalvinui init
 
-# Generative 3D thinking orb canvas block
-npx @alvinahmad/ui add thinking-orb-block
-
-# Specular metal reflection shader block
-npx @alvinahmad/ui add metal-fx-block
-
-# 3D interactive human atlas anatomy block
-npx @alvinahmad/ui add human-atlas-block
-
-# Full admin dashboard & sidebar templates
-npx @alvinahmad/ui add dashboard-01
-npx @alvinahmad/ui add sidebar-07
+# Add a component — files are copied into ./components/ui and ./lib/utils.ts
+npx @alvinahmad/qalvinui add button
 ```
 
-### 2. Adding Core UI Components
+Or install it as a dev dependency and use the `qalvinui` binary:
 
 ```bash
-npx @alvinahmad/ui add button
-npx @alvinahmad/ui add dialog
-npx @alvinahmad/ui add dropdown-menu
-npx @alvinahmad/ui add tabs
-npx @alvinahmad/ui add thinking-orb
-npx @alvinahmad/ui add metal-fx
-npx @alvinahmad/ui add border-beam
-npx @alvinahmad/ui add voice-glow
+npm install -D @alvinahmad/qalvinui
+npx qalvinui add dialog
 ```
 
-*(You can also use `npx @alvinahmad/qalvinui add <name>` interchangeably)*
+> The CLI help text also mentions `npx @alvinahmad/ui …`. That alias is produced by `npm run publish:ui` and is not published on npm at the time of writing, so use `@alvinahmad/qalvinui`.
+
+Components are written in TypeScript and import each other through the `@/` alias (`@/components/ui/button`, `@/lib/utils`, `@/hooks/...`), so your project needs a matching `paths` entry in `tsconfig.json` (the default in `create-next-app`) and Tailwind CSS v4.
+
+### 1. Adding Blocks
+
+```bash
+# Animated interactive checkout flow (alias: checkout)
+npx @alvinahmad/qalvinui add interactive-checkout
+
+# Thinking Orb / Metal FX / Sticky Slides showcase blocks
+npx @alvinahmad/qalvinui add thinking-orb-block
+npx @alvinahmad/qalvinui add metal-fx-block
+npx @alvinahmad/qalvinui add sticky-slides-block
+
+# Dashboard, sidebar, chat and auth screens
+npx @alvinahmad/qalvinui add dashboard-01
+npx @alvinahmad/qalvinui add sidebar-07
+npx @alvinahmad/qalvinui add chat-01
+npx @alvinahmad/qalvinui add login-01
+npx @alvinahmad/qalvinui add signup-01
+```
+
+### 2. Adding UI Components & Hooks
+
+```bash
+npx @alvinahmad/qalvinui add button
+npx @alvinahmad/qalvinui add dropdown-menu
+npx @alvinahmad/qalvinui add thinking-orb   # also copies the thinking-orb/ engine folder
+npx @alvinahmad/qalvinui add use-media-query
+npx @alvinahmad/qalvinui add --all          # everything
+```
+
+After each install the CLI prints an `npm install …` line for any npm packages the copied files import that are not yet in your `package.json`.
 
 ### 3. Custom Output Directory
 
-Control where components and utility files are installed:
-
 ```bash
-npx @alvinahmad/ui add button --dir src/components/ui --lib src/lib
+npx @alvinahmad/qalvinui add button --dir src/components/ui --lib src/lib
 ```
 
-### 4. Discover Available Components
+`--dir` sets the output folder for component files and `--lib` the folder for `utils.ts` (defaults: `./components/<ui|blocks>` and `./lib`; hooks go to `./src/hooks` if a `src/` folder exists, else `./hooks`).
+
+### 4. Other Commands
+
+| Command | What it does |
+| :--- | :--- |
+| `list` | List every component, block and hook |
+| `search <query>` | Search components by name |
+| `update [component]` | Re-copy installed component(s) from the latest package source |
+| `skills list` / `skills add <skill>` | Install a bundle of components for a pattern (`chat`, `auth-form`, `dashboard`, `ecommerce`, `creative-canvas`, `data-table`) |
+| `export <component> --v0` | Export component code into `./v0-export` |
+| `create <name>` | Scaffold a new empty component |
+| `create-registry`, `add-to-registry`, `publish-registry`, `create-registry-item`, `validate-registry`, `validate-registry-item` | Build and validate a shadcn-style registry |
+| `add --registry <url> <component>` | Install a component from a hosted registry |
+| `mcp` | Start the MCP server (same as the `qalvinui-mcp` binary) |
+| `--help` | Show all commands and options |
+
+### 5. MCP Server
 
 ```bash
-npx @alvinahmad/ui list
+npx -p @alvinahmad/qalvinui qalvinui-mcp
 ```
+
+Starts a Model Context Protocol server on stdio with tools to list components and skills, fetch a component's source and dependencies (`list_components`, `get_component`, `list_skills`, `get_skill`) and scaffold a new component (`generate_component`).
 
 ---
 
 ## 🧩 Component & Block Catalog
 
-| Category | Highlights & Items |
+Everything below can be installed with `add <name>` (run `list` for the current list).
+
+| Category | Items |
 | :--- | :--- |
-| **🤖 AI & Creative Shaders** | `Thinking Orb`, `Metal FX`, `Border Beam`, `Voice Glow`, `Shining Text` |
-| **🧱 Production Blocks** | `Interactive Checkout`, `Dashboard 01`, `Sidebar 07`, `Login Form`, `Signup Form`, `Human Atlas` |
-| **🔘 Form & Inputs** | `Button`, `Button Group`, `Input`, `Input Group`, `Input OTP`, `Textarea`, `Checkbox`, `Radio Group`, `Switch`, `Slider`, `Select`, `Native Select`, `Field` |
-| **📋 Data & Feedback** | `Card`, `Badge`, `Avatar`, `Table`, `Progress`, `Kbd`, `Separator`, `Skeleton`, `Spinner`, `Empty`, `Item`, `Marker`, `Sonner (Toast)` |
-| **🪟 Overlays & Dialogs** | `Dialog`, `Alert Dialog`, `Alert`, `Drawer`, `Sheet`, `Popover`, `Tooltip`, `Hover Card`, `Context Menu`, `Dropdown Menu` |
-| **🧭 Navigation & Layout** | `Navigation Menu`, `Menubar`, `Tabs`, `Pagination`, `Breadcrumb`, `Collapsible`, `Resizable`, `Scroll Area`, `Scroll Fade` |
-| **📊 Interactive Charts** | `Area Chart`, `Bar Chart`, `Line Chart`, `Pie Chart`, `Radar Chart`, `Radial Chart` |
+| **🧱 Blocks** | `interactive-checkout`, `thinking-orb-block`, `metal-fx-block`, `sticky-slides-block`, `chat-01`, `dashboard-01`, `sidebar-07`, `login-01`, `signup-01` |
+| **🔘 Forms & Inputs** | `button`, `button-group`, `input`, `input-group`, `input-otp`, `otp-field`, `number-field`, `textarea`, `checkbox`, `checkbox-group`, `radio-group`, `switch`, `slider`, `select`, `native-select`, `autocomplete`, `field`, `fieldset`, `form`, `label`, `calendar`, `segmented-control`, `toggle`, `toggle-group` |
+| **📋 Data & Feedback** | `card`, `badge`, `avatar`, `table`, `chart`, `progress`, `meter`, `kbd`, `separator`, `skeleton`, `spinner`, `shimmer`, `empty`, `item`, `marker`, `alert`, `sonner` (alias `toast`), `attachment`, `aspect-ratio`, `frame`, `group` |
+| **🪟 Overlays & Menus** | `dialog`, `alert-dialog`, `drawer`, `sheet`, `popover`, `tooltip`, `hover-card`, `preview-card`, `context-menu`, `dropdown-menu`, `menu`, `menubar`, `command` |
+| **🧭 Navigation & Layout** | `navigation-menu`, `tabs`, `pagination`, `breadcrumb`, `accordion`, `collapsible`, `resizable`, `scroll-area`, `scroll-fade`, `carousel` |
+| **💬 Chat & AI** | `bubble`, `message`, `message-scroller`, `composer`, `questionnaire`, `ai-prompt`, `ai-input-search`, `ai-loading`, `ai-tool-approval`, `ai-context-meter`, `ai-citations`, `ai-diff-review`, `ai-model-selector`, `ai-inline-edit`, `ai-message-queue`, `ai-memory`, `ai-autocomplete` |
+| **🔮 Effects & Backgrounds** | `thinking-orb`, `metal-fx`, `border-beam`, `voice-glow`, `img-fx`, `liquid-gooey`, `sticky-slides`, `shining-text`, `type-writer`, `marker-text`, `dot-field`, `background-paths`, `shape-hero`, `flow-field`, `topo-background`, `drape-background`, `caustics-background` |
+| **🃏 Cards & Widgets** | `card-flip`, `card-stack`, `liquid-glass-card`, `apple-activity-card`, `bento-grid`, `currency-transfer`, `carousel-cards`, `notification-stack`, `liquid-gauge`, `activity-terrain`, `receipt-printer`, `metric-card`, `uptime-card`, `spending-ring`, `boarding-pass` |
+| **🧰 Interactive Controls** | `morphic-navbar`, `toolbar`, `profile-dropdown`, `smooth-drawer`, `marking-menu`, `scroll-index`, `status-island`, `stack-panel`, `file-upload`, `avatar-picker`, `team-selector`, `detent-dial`, `wheel-picker`, `signature-pad`, `timezone-planner`, `amount-pad`, `seat-map`, `card-field`, `stay-picker`, `slot-picker`, `tip-selector`, `location-picker`, `clip-trimmer`, `synced-transcript`, `focal-point-picker`, `photo-straighten`, `morph-popover` |
+| **✨ Animated Buttons** | `particle-button`, `hold-button`, `command-button`, `switch-button`, `slide-text-button`, `tear-button`, `bell-button`, `undo-button`, `save-button`, `cart-button` |
+| **🪝 Hooks** | `use-media-query`, `use-copy-to-clipboard`, `use-auto-resize-textarea` |
+
+The 3D scene components (`3d-crt`, `3d-glass-button`, `3d-hero`, …) live in `src/components/ui` and are showcased on the docs site, but are not yet registered in the CLI.
 
 ---
 
 ## 🛠️ Usage Example
 
-Here is how simple it is to use Qalvin UI components in your React 19 / Next.js application:
-
 ```tsx
+"use client";
+
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
@@ -153,25 +193,25 @@ export default function DemoCard() {
   const [active, setActive] = useState(true);
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-sm">
-      <div className="flex items-center justify-between">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <h3 className="text-lg font-semibold text-foreground">Pro Subscription</h3>
-            <Badge variant="default">Active</Badge>
+    <BorderBeam size="md" active={active}>
+      <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+        <div className="flex items-center justify-between">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2">
+              <h3 className="text-lg font-semibold text-foreground">Pro Subscription</h3>
+              <Badge variant="default">Active</Badge>
+            </div>
+            <p className="text-sm text-muted-foreground">Manage your plan preferences & billing.</p>
           </div>
-          <p className="text-sm text-muted-foreground">Manage your plan preferences & billing.</p>
+          <Switch checked={active} onCheckedChange={setActive} />
         </div>
-        <Switch checked={active} onCheckedChange={setActive} />
-      </div>
 
-      <div className="mt-6 flex justify-end gap-3">
-        <Button variant="outline">Learn More</Button>
-        <Button variant="default">Manage Plan</Button>
+        <div className="mt-6 flex justify-end gap-3">
+          <Button variant="outline">Learn More</Button>
+          <Button variant="default">Manage Plan</Button>
+        </div>
       </div>
-
-      {active && <BorderBeam size={250} duration={12} delay={9} />}
-    </div>
+    </BorderBeam>
   );
 }
 ```
@@ -180,28 +220,44 @@ export default function DemoCard() {
 
 ## 💻 Local Development
 
-Clone the repository and spin up the preview website:
+This repository is both the component source and the Next.js 16 documentation site (`src/app`). Requires Node.js 18+ (developed on Node 22).
 
 ```bash
 # 1. Clone the repository
 git clone https://github.com/qalvinahmad/qalvinui.git
 cd qalvinui
 
-# 2. Install dependencies
-npm install
+# 2. Install dependencies (package-lock.json; a pnpm-lock.yaml is also kept in sync)
+npm ci
 
-# 3. Start development server
+# 3. Start the docs site at http://localhost:3000
 npm run dev
 ```
 
-Visit [http://localhost:3000](http://localhost:3000) to view the documentation and blocks showcase locally.
+| Script | Description |
+| :--- | :--- |
+| `npm run dev` | Next.js dev server for the docs/showcase site |
+| `npm run build` | Production build of the docs site |
+| `npm run start` | Serve the production build |
+| `npm run lint` | ESLint (`eslint-config-next`) |
+| `npm run publish:ui` | Maintainer only: publishes the package to npm under the name `@alvinahmad/ui` |
+
+Try the CLI against your local checkout without publishing:
 
 ```bash
-# Run linting
-npm run lint
+node cli/index.js --help
+node cli/index.js list
+```
 
-# Build for production
-npm run build
+Project layout:
+
+```
+cli/                 CLI (index.js) and MCP server (mcp.js)
+src/components/ui    UI components (copied by `add`)
+src/components/blocks  Page-level blocks
+src/hooks            Hooks installable via the CLI
+src/lib/utils.ts     cn() helper copied alongside components
+src/app              Next.js docs & showcase site
 ```
 
 ---
@@ -220,12 +276,6 @@ Please make sure your code follows the existing formatting and adheres to Base U
 
 ---
 
-## 🌟 Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=qalvinahmad/qalvinui&type=Date)](https://star-history.com/#qalvinahmad/qalvinui&Date)
-
----
-
 ## 📄 License
 
 Distributed under the **MIT License**. See [LICENSE](LICENSE) for more information.
@@ -233,5 +283,5 @@ Distributed under the **MIT License**. See [LICENSE](LICENSE) for more informati
 <br />
 
 <div align="center">
-  <sub>Built with passion by <a href="https://github.com/qalvinahmad">Alvin Ahmad</a> and the open-source community.</sub>
+  <sub>Built with passion by <a href="https://github.com/qalvinahmad">Alvin Ahmad</a>.</sub>
 </div>

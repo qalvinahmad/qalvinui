@@ -76,7 +76,7 @@ const COMPONENTS = {
   "select": { file: "select.tsx", folder: "ui", deps: ["@base-ui/react"] },
   "separator": { file: "separator.tsx", folder: "ui", deps: ["@base-ui/react"] },
   "shimmer": { file: "shimmer.tsx", folder: "ui", deps: [] },
-  "shining-text": { file: "shining-text.tsx", folder: "ui", deps: ["motion"] },
+  "shining-text": { file: "shining-text.tsx", folder: "ui", deps: [] },
   "sheet": { file: "sheet.tsx", folder: "ui", deps: ["@base-ui/react", "lucide-react"] },
   "skeleton": { file: "skeleton.tsx", folder: "ui", deps: [] },
   "slider": { file: "slider.tsx", folder: "ui", deps: ["@base-ui/react"] },
@@ -99,6 +99,7 @@ const COMPONENTS = {
   "sticky-slides": { file: "sticky-slides.tsx", folder: "ui", deps: ["lucide-react"] },
   "use-media-query": { file: "use-media-query.ts", folder: "hooks", deps: [] },
   "use-copy-to-clipboard": { file: "use-copy-to-clipboard.ts", folder: "hooks", deps: [] },
+  "use-auto-resize-textarea": { file: "use-auto-resize-textarea.ts", folder: "hooks", deps: [] },
   "thinking-orb-block": { file: "thinking-orb-block.tsx", folder: "blocks", deps: ["lucide-react"], uiDeps: ["thinking-orb"] },
   "metal-fx-block": { file: "metal-fx-block.tsx", folder: "blocks", deps: ["lucide-react"], uiDeps: ["metal-fx"] },
   "sticky-slides-block": { file: "sticky-slides-block.tsx", folder: "blocks", deps: ["lucide-react"], uiDeps: ["sticky-slides"] },
@@ -348,6 +349,54 @@ function getLibDir() {
   return path.join(process.cwd(), "lib");
 }
 
+// Some components (thinking-orb, metal-fx, border-beam, voice-glow, img-fx,
+// liquid-gooey, sticky-slides) are a thin barrel file that re-exports from a
+// sibling folder of the same name. Return that folder when it ships with the package.
+function localCompanionDir(comp) {
+  if ((comp.folder || "ui") === "hooks") return null;
+  const baseName = comp.file.replace(/\.(tsx|jsx|ts|js)$/, "");
+  const dir = path.join(__dirname, "..", "src", "components", comp.folder || "ui", baseName);
+  return fs.existsSync(dir) && fs.statSync(dir).isDirectory() ? dir : null;
+}
+
+function copyDirRecursive(src, dest, collected) {
+  fs.mkdirSync(dest, { recursive: true });
+  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    const from = path.join(src, entry.name);
+    const to = path.join(dest, entry.name);
+    if (entry.isDirectory()) {
+      copyDirRecursive(from, to, collected);
+    } else {
+      const code = fs.readFileSync(from, "utf-8");
+      fs.writeFileSync(to, code);
+      collected.push(code);
+    }
+  }
+}
+
+// Find what a source file imports: other qalvinui components/hooks (via the
+// "@/components/..." and "@/hooks/..." aliases) and third-party npm packages.
+function scanImports(code) {
+  const local = new Set();
+  const packages = new Set();
+  const re = /(?:import|export)\s+(?:type\s+)?(?:[^'"]*?\s+from\s+)?["']([^"']+)["']/g;
+  // Ignore comments so example snippets in doc comments are not picked up.
+  const stripped = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+  let m;
+  while ((m = re.exec(stripped))) {
+    const spec = m[1];
+    const alias = spec.match(/^@\/(?:components\/(?:ui|blocks)|hooks)\/([^/]+)$/);
+    if (alias) {
+      local.add(alias[1]);
+    } else if (!spec.startsWith(".") && !spec.startsWith("@/")) {
+      const parts = spec.split("/");
+      const pkg = spec.startsWith("@") ? parts.slice(0, 2).join("/") : parts[0];
+      if (pkg !== "react" && pkg !== "react-dom") packages.add(pkg);
+    }
+  }
+  return { local: [...local], packages: [...packages] };
+}
+
 async function downloadComponent(name, isSubDep = false) {
   const comp = COMPONENTS[name];
   if (!comp) {
@@ -370,6 +419,17 @@ async function downloadComponent(name, isSubDep = false) {
   fs.writeFileSync(outPath, componentCode);
   console.log(`\x1b[32mCreated\x1b[0m ${path.relative(process.cwd(), outPath)}`);
 
+  const sources = [componentCode];
+  const companionDir = localCompanionDir(comp);
+  if (companionDir) {
+    const destDir = path.join(outputDir, path.basename(companionDir));
+    copyDirRecursive(companionDir, destDir, sources);
+    console.log(`\x1b[32mCreated\x1b[0m ${path.relative(process.cwd(), destDir)}/`);
+  }
+  const scanned = sources.map(scanImports);
+  const importedPackages = new Set(scanned.flatMap((r) => r.packages));
+  const importedLocal = new Set(scanned.flatMap((r) => r.local));
+
   // Download utils.ts if it doesn't exist
   const utilsPath = path.join(libDir, UTILS_FILE);
   if (!fs.existsSync(utilsPath)) {
@@ -389,27 +449,33 @@ async function downloadComponent(name, isSubDep = false) {
     }
   }
 
-  // Handle required sub-components (uiDeps)
-  if (comp.uiDeps && comp.uiDeps.length > 0) {
-    for (const depName of comp.uiDeps) {
+  // Handle required sub-components: declared uiDeps plus any other qalvinui
+  // component/hook the source imports through the "@/..." alias.
+  const subDeps = [...new Set([...(comp.uiDeps || []), ...importedLocal])].filter(
+    (depName) => depName !== name && COMPONENTS[depName] && COMPONENTS[depName].file !== comp.file
+  );
+  if (subDeps.length > 0) {
+    for (const depName of subDeps) {
       const depComp = COMPONENTS[depName];
       if (depComp) {
         const depDir = getOutputDir(depComp.folder || "ui");
         const depPath = path.join(depDir, depComp.file);
         if (!fs.existsSync(depPath)) {
           console.log(`\x1b[36mInstalling required dependency component: ${depName}...\x1b[0m`);
-          await downloadComponent(depName, true);
+          const depPackages = await downloadComponent(depName, true);
+          (depPackages || []).forEach((d) => importedPackages.add(d));
         }
       }
     }
   }
 
-  if (isSubDep) return;
-
   // Report dependencies
-  if (comp.deps && comp.deps.length > 0) {
+  const allDeps = [...new Set([...(comp.deps || []), ...importedPackages])];
+  if (isSubDep) return allDeps;
+
+  if (allDeps.length > 0) {
     const existingDeps = getExistingDeps();
-    const missing = comp.deps.filter((d) => !existingDeps[d]);
+    const missing = allDeps.filter((d) => !existingDeps[d]);
     if (missing.length > 0) {
       console.log(`\n\x1b[33mInstall missing dependencies:\x1b[0m`);
       console.log(`  npm install ${missing.join(" ")}`);
