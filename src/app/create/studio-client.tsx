@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, type ComponentType } from "react";
+import { preconnect } from "react-dom";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
@@ -9,27 +10,14 @@ import {
   Shuffle,
   Copy,
   Check,
-  Search,
-  ChevronDown,
   X,
-  Plus,
-  Minus,
   Trash,
-  Upload,
-  ShoppingCart,
-  ArrowLeft,
-  ArrowRight,
-  Settings,
   Info,
-  Sliders,
-  CheckCircle2,
-  TrendingUp,
   Sparkles,
   ArrowLeftRight,
   CaseSensitive,
   MoveVertical,
   AlignJustify,
-  Layers,
   Layout,
   LayoutDashboard,
   Users,
@@ -44,6 +32,11 @@ import { LandingPageTemplate } from "@/components/templates/landing-page-templat
 import { AdminDashboardTemplate } from "@/components/templates/admin-dashboard-template";
 import { CRMTemplate } from "@/components/templates/crm-template";
 import { SaaSAnalyticsTemplate } from "@/components/templates/saas-analytics-template";
+
+// Preview typefaces for the theme / typeset studio. Loaded only on the studio
+// routes (/create, /typeset) instead of render-blocking every page.
+const STUDIO_FONTS_URL =
+  "https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Fira+Code:wght@400..700&family=Geist+Mono:wght@400..700&family=Geist:wght@400..800&family=IBM+Plex+Mono:wght@400..700&family=Inter:wght@400..900&family=JetBrains+Mono:wght@400..800&family=Lato:wght@400..900&family=Lora:ital,wght@0,400..700;1,400..700&family=Merriweather:ital,wght@0,400..900;1,400..900&family=Montserrat:wght@400..900&family=Open+Sans:wght@400..800&family=Outfit:wght@400..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@400..800&family=Poppins:wght@400..900&family=Roboto:wght@400..900&family=Source+Code+Pro:wght@400..900&family=Space+Grotesk:wght@400..700&family=Space+Mono:wght@400..700&family=Syne:wght@400..800&display=swap";
 
 // Preset configurations for Theme Studio
 const styles = ["Nova", "Classic", "Modern", "Minimal"];
@@ -136,7 +129,7 @@ function SettingRow({
 }: {
   label: string;
   value?: string;
-  icon?: any;
+  icon?: ComponentType<{ className?: string }>;
   onClick?: () => void;
 }) {
   return (
@@ -170,11 +163,14 @@ export function StudioClient({ initialTab = "components" }: StudioClientProps) {
     tabParam || initialTab
   );
 
-  useEffect(() => {
+  // Sync the active tab when the ?tab= query param changes (adjust state during render).
+  const [prevTabParam, setPrevTabParam] = useState(tabParam);
+  if (tabParam !== prevTabParam) {
+    setPrevTabParam(tabParam);
     if (tabParam && ["components", "typeset", "templates"].includes(tabParam)) {
       setActiveTab(tabParam);
     }
-  }, [tabParam]);
+  }
 
   // Theme Studio State
   const [activeStyle, setActiveStyle] = useState("Nova");
@@ -185,13 +181,7 @@ export function StudioClient({ initialTab = "components" }: StudioClientProps) {
 
   // Interactive playground state
   const [sliderValue, setSliderValue] = useState(60);
-  const [payoutAmount, setPayoutAmount] = useState(2500);
   const [twoFactorEnabled, setTwoFactorEnabled] = useState(true);
-  const [switchToggled, setSwitchToggled] = useState(true);
-  const [selectedRadio, setSelectedRadio] = useState("option1");
-  const [checkbox1, setCheckbox1] = useState(true);
-  const [checkbox2, setCheckbox2] = useState(false);
-  const [currency, setCurrency] = useState("USD — United States Dollar");
   const [trafficTab, setTrafficTab] = useState("01");
   const [inputName, setInputName] = useState("");
   const [inputMessage, setInputMessage] = useState("");
@@ -347,8 +337,12 @@ export const typography = {
     },
   ];
 
+  preconnect("https://fonts.gstatic.com", { crossOrigin: "anonymous" });
+
   return (
     <div className="container mx-auto px-4 py-8 max-w-[1600px] space-y-6" suppressHydrationWarning>
+      {/* React hoists this into <head>; it only loads on the studio routes. */}
+      <link rel="stylesheet" href={STUDIO_FONTS_URL} precedence="default" />
       {/* Studio Header & Navigation Switcher */}
       <div className="flex flex-col gap-4 border-b border-border/60 pb-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
@@ -865,8 +859,8 @@ export const typography = {
                   className="pl-4 border-l-2 my-6 italic text-foreground/90 font-medium"
                   style={{ borderColor: currentTheme.primary }}
                 >
-                  "Good typography is invisible. Great typography creates emotional resonance while disappearing into
-                  pure content consumption."
+                  &quot;Good typography is invisible. Great typography creates emotional resonance while disappearing into
+                  pure content consumption.&quot;
                 </blockquote>
               </div>
 
