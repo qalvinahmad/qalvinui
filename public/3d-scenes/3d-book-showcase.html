@@ -9,6 +9,15 @@
     content="An earth-toned interactive field library for Codex, Claude Code, and Cursor."
   >
   <title>Field Manuals — Tools for Thought</title>
+  <script>
+    // Optional accent override from the embedding component (?accent=#rrggbb).
+    (function () {
+      var accent = new URLSearchParams(location.search).get('accent');
+      if (accent && /^#[0-9a-f]{3,8}$/i.test(accent)) {
+        document.documentElement.style.setProperty('--pink', accent);
+      }
+    })();
+  </script>
   <style>
     :root {
       --ink: #29251d;

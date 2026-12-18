@@ -82,6 +82,9 @@ export function ThreeDWoven({
         title="Lumina Weavers — 3D Kinetic Woven Cloth"
         onLoad={() => setLoaded(true)}
         className="size-full border-0 outline-none select-none"
+        style={{
+          filter: `hue-rotate(${hue}deg) saturate(${saturation}) brightness(${brightness})`,
+        }}
         allow="accelerometer; gyroscope"
       />
 

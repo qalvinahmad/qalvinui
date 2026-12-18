@@ -48,6 +48,9 @@ export function ThreeDBookShowcase({
     }
   };
 
+  // The scene reads its accent colour (CSS `--pink`) from the query string.
+  const sceneSrc = `/3d-scenes/3d-book-showcase.html?accent=${encodeURIComponent(primaryColor)}`;
+
   return (
     <div
       ref={containerRef}
@@ -74,7 +77,7 @@ export function ThreeDBookShowcase({
       {/* WebGL / CSS 3D Scene Iframe */}
       <iframe
         ref={iframeRef}
-        src="/3d-scenes/3d-book-showcase.html"
+        src={sceneSrc}
         title="Field Manuals — 3D Book Showcase"
         onLoad={() => setLoaded(true)}
         className="size-full border-0 outline-none select-none"
@@ -101,7 +104,7 @@ export function ThreeDBookShowcase({
             {isFullscreen ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}
           </button>
           <a
-            href="/3d-scenes/3d-book-showcase.html"
+            href={sceneSrc}
             target="_blank"
             rel="noopener noreferrer"
             title="Buka Scene di Tab Baru"

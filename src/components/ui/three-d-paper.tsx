@@ -2,7 +2,7 @@
 
 import React, { useState, useRef } from "react";
 import { cn } from "@/lib/utils";
-import { Maximize2, Minimize2, ExternalLink, RotateCcw, FileText, Sparkles } from "lucide-react";
+import { Maximize2, Minimize2, ExternalLink, RotateCcw, FileText } from "lucide-react";
 
 export type ThreeDPaperVariant =
   | "original"
@@ -64,10 +64,12 @@ export function ThreeDPaper({
   const containerRef = useRef<HTMLDivElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
-  // Sync if prop changes
-  React.useEffect(() => {
+  // Sync if prop changes (adjusted during render).
+  const [prevVariant, setPrevVariant] = useState(controlledVariant);
+  if (controlledVariant !== prevVariant) {
+    setPrevVariant(controlledVariant);
     setSelectedVariant(controlledVariant);
-  }, [controlledVariant]);
+  }
 
   const activeVariantConfig = VARIANT_SCENES[selectedVariant] || VARIANT_SCENES.original;
 

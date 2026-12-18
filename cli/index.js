@@ -183,6 +183,21 @@ const COMPONENTS = {
   "save-button": { file: "save-button.tsx", folder: "ui", deps: ["lucide-react", "framer-motion"] },
   "cart-button": { file: "cart-button.tsx", folder: "ui", deps: ["lucide-react", "framer-motion"] },
 
+  // 3D scenes: thin React wrappers around self-contained WebGL pages that are
+  // copied into the project's public/ folder (see `assets`).
+  "three-d-book-showcase": { file: "three-d-book-showcase.tsx", folder: "ui", deps: ["lucide-react"], assets: ["3d-scenes/3d-book-showcase.html"] },
+  "three-d-crt": { file: "three-d-crt.tsx", folder: "ui", deps: ["lucide-react"], assets: ["3d-scenes/3d-crt.html"] },
+  "three-d-glass-button": { file: "three-d-glass-button.tsx", folder: "ui", deps: ["lucide-react"], assets: ["3d-scenes/3d-glass-button.html"] },
+  "three-d-hero": { file: "three-d-hero.tsx", folder: "ui", deps: ["lucide-react"], assets: ["3d-scenes/3d-hero.html", "inner-green-assets/three.min.js"] },
+  "three-d-holocard": { file: "three-d-holocard.tsx", folder: "ui", deps: ["lucide-react"], assets: ["3d-scenes/3d-holocard.html"] },
+  "three-d-paper": { file: "three-d-paper.tsx", folder: "ui", deps: ["lucide-react"], assets: ["3d-scenes/3d-paper.html", "3d-scenes/3d-paper-certificate.html", "3d-scenes/3d-paper-japanese.html", "3d-scenes/3d-paper-site-of-the-year.html", "inner-green-assets/three.min.js"] },
+  "three-d-plant": { file: "three-d-plant.tsx", folder: "ui", deps: ["lucide-react"], assets: ["3d-scenes/3d-plant.html", "inner-green-assets/three.min.js"] },
+  "three-d-section": { file: "three-d-section.tsx", folder: "ui", deps: ["lucide-react", "framer-motion"], assets: ["3d-scenes/3d-section.html"] },
+  "three-d-sketchbook": { file: "three-d-sketchbook.tsx", folder: "ui", deps: ["lucide-react"], assets: ["3d-scenes/3d-sketchbook.html"] },
+  "three-d-space": { file: "three-d-space.tsx", folder: "ui", deps: ["lucide-react"], assets: ["3d-scenes/3d-space.html", "inner-green-assets/three.min.js"] },
+  "three-d-warp-field": { file: "three-d-warp-field.tsx", folder: "ui", deps: ["lucide-react"], assets: ["3d-scenes/3d-warp-field.html", "inner-green-assets/three.min.js"] },
+  "three-d-woven": { file: "three-d-woven.tsx", folder: "ui", deps: ["lucide-react"], assets: ["3d-scenes/3d-woven.html"] },
+
   // Helpful Aliases
   "chat": { file: "chat-01.tsx", folder: "blocks", deps: ["lucide-react"], uiDeps: ["avatar", "button", "badge", "scroll-area"] },
   "auth-form": { file: "login-01.tsx", folder: "blocks", deps: ["lucide-react"] },
@@ -397,6 +412,24 @@ function scanImports(code) {
   return { local: [...local], packages: [...packages] };
 }
 
+// Static files a component loads at runtime (e.g. the 3D scene pages), copied
+// from the package's public/ folder (or GitHub) into the project's public/.
+async function installAssets(comp) {
+  for (const asset of comp.assets || []) {
+    const dest = path.join(process.cwd(), "public", asset);
+    if (fs.existsSync(dest)) continue;
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    const local = path.join(__dirname, "..", "public", asset);
+    if (fs.existsSync(local)) {
+      fs.copyFileSync(local, dest);
+    } else {
+      const body = await fetch(`${GITHUB_RAW}/${GITHUB_REPO}/main/public/${asset}`);
+      fs.writeFileSync(dest, body);
+    }
+    console.log(`\x1b[32mCreated\x1b[0m ${path.relative(process.cwd(), dest)}`);
+  }
+}
+
 async function downloadComponent(name, isSubDep = false) {
   const comp = COMPONENTS[name];
   if (!comp) {
@@ -426,6 +459,7 @@ async function downloadComponent(name, isSubDep = false) {
     copyDirRecursive(companionDir, destDir, sources);
     console.log(`\x1b[32mCreated\x1b[0m ${path.relative(process.cwd(), destDir)}/`);
   }
+  await installAssets(comp);
   const scanned = sources.map(scanImports);
   const importedPackages = new Set(scanned.flatMap((r) => r.packages));
   const importedLocal = new Set(scanned.flatMap((r) => r.local));
@@ -443,7 +477,7 @@ async function downloadComponent(name, isSubDep = false) {
         const utilsCode = await fetch(utilsUrl);
         fs.writeFileSync(utilsPath, utilsCode);
         console.log(`\x1b[32mCreated\x1b[0m ${path.relative(process.cwd(), utilsPath)}`);
-      } catch (e) {
+      } catch {
         // Ignore if failed
       }
     }
@@ -523,7 +557,7 @@ function listSkills() {
     console.log(`    ${skill.description}`);
     console.log(`    \x1b[90mComponents: ${skill.components.join(", ")}\x1b[0m\n`);
   }
-  console.log("Install a skill with: npx @alvinahmad/ui skills add <skill-name>\n");
+  console.log("Install a skill with: npx @alvinahmad/qalvinui skills add <skill-name>\n");
 }
 
 async function installSkill(skillName) {
@@ -606,7 +640,7 @@ function initProject() {
   }
 
   console.log(`\n\x1b[32mSuccess!\x1b[0m Initialized Qalvin UI in your project.`);
-  console.log(`Run \x1b[36mnpx @alvinahmad/ui add button\x1b[0m to add your first component.\n`);
+  console.log(`Run \x1b[36mnpx @alvinahmad/qalvinui add button\x1b[0m to add your first component.\n`);
 }
 
 function searchComponents(query) {
@@ -625,35 +659,35 @@ function searchComponents(query) {
 
 function printHelp() {
   console.log(`
-  \x1b[1m@alvinahmad/ui\x1b[0m (or \x1b[1m@alvinahmad/qalvinui\x1b[0m) - Modern UI component library
+  \x1b[1m@alvinahmad/qalvinui\x1b[0m - Modern UI component library
 
   \x1b[1mUsage:\x1b[0m
-    npx @alvinahmad/ui init                Initialize Qalvin UI configuration
-    npx @alvinahmad/ui add <component>    Add a component or block to your project
-    npx @alvinahmad/ui add --all          Add all available components & blocks
-    npx @alvinahmad/ui add --registry <url> <component>
+    npx @alvinahmad/qalvinui init                Initialize Qalvin UI configuration
+    npx @alvinahmad/qalvinui add <component>    Add a component or block to your project
+    npx @alvinahmad/qalvinui add --all          Add all available components & blocks
+    npx @alvinahmad/qalvinui add --registry <url> <component>
                                           Install a component from a hosted registry
-    npx @alvinahmad/ui update [component] Update installed component(s) to the latest version
-    npx @alvinahmad/ui export <component> --v0
+    npx @alvinahmad/qalvinui update [component] Update installed component(s) to the latest version
+    npx @alvinahmad/qalvinui export <component> --v0
                                           Export component code into ./v0-export for v0.dev
-    npx @alvinahmad/ui create <name>      Scaffold a new empty component
-    npx @alvinahmad/ui validate-registry [--file <path>]
+    npx @alvinahmad/qalvinui create <name>      Scaffold a new empty component
+    npx @alvinahmad/qalvinui validate-registry [--file <path>]
                                           Validate a registry.json / registry item file
-    npx @alvinahmad/ui create-registry <name>
+    npx @alvinahmad/qalvinui create-registry <name>
                                           Scaffold a new local component registry
-    npx @alvinahmad/ui add-to-registry <component>
+    npx @alvinahmad/qalvinui add-to-registry <component>
                                           Embed a component into your local registry
-    npx @alvinahmad/ui publish-registry   Validate & build the dist/ registry bundle
-    npx @alvinahmad/ui create-registry-item <component>
+    npx @alvinahmad/qalvinui publish-registry   Validate & build the dist/ registry bundle
+    npx @alvinahmad/qalvinui create-registry-item <component>
                                           Emit a standalone registry item JSON
-    npx @alvinahmad/ui validate-registry-item <name | path>
+    npx @alvinahmad/qalvinui validate-registry-item <name | path>
                                           Validate a registry item file
-    npx @alvinahmad/ui list               List all available components & blocks
-    npx @alvinahmad/ui search <query>     Search components by name
-    npx @alvinahmad/ui skills list        List available UI design pattern skills
-    npx @alvinahmad/ui skills add <skill> Install a skill pattern (e.g. auth-form, dashboard)
-    npx @alvinahmad/ui mcp                Start Model Context Protocol server for AI tools
-    npx @alvinahmad/ui --help             Show this help message
+    npx @alvinahmad/qalvinui list               List all available components & blocks
+    npx @alvinahmad/qalvinui search <query>     Search components by name
+    npx @alvinahmad/qalvinui skills list        List available UI design pattern skills
+    npx @alvinahmad/qalvinui skills add <skill> Install a skill pattern (e.g. auth-form, dashboard)
+    npx @alvinahmad/qalvinui mcp                Start Model Context Protocol server for AI tools
+    npx @alvinahmad/qalvinui --help             Show this help message
 
   \x1b[1mOptions:\x1b[0m
     --dir, -d <path>    Output directory for components (default: ./components/ui or ./components/blocks)
@@ -662,15 +696,15 @@ function printHelp() {
     --style, -s <name>  Record component style (nova, default, new-york) in components.json
 
   \x1b[1mExamples:\x1b[0m
-    npx @alvinahmad/ui add button
-    npx @alvinahmad/ui add interactive-checkout
-    npx @alvinahmad/ui add --registry qalvinahmad/qalvinui button
-    npx @alvinahmad/ui add button --style nova
-    npx @alvinahmad/ui update --all
-    npx @alvinahmad/ui export button --v0
-    npx @alvinahmad/ui create-registry my-registry && npx @alvinahmad/ui add-to-registry button
-    npx @alvinahmad/ui skills add auth-form
-    npx @alvinahmad/ui mcp
+    npx @alvinahmad/qalvinui add button
+    npx @alvinahmad/qalvinui add interactive-checkout
+    npx @alvinahmad/qalvinui add --registry qalvinahmad/qalvinui button
+    npx @alvinahmad/qalvinui add button --style nova
+    npx @alvinahmad/qalvinui update --all
+    npx @alvinahmad/qalvinui export button --v0
+    npx @alvinahmad/qalvinui create-registry my-registry && npx @alvinahmad/qalvinui add-to-registry button
+    npx @alvinahmad/qalvinui skills add auth-form
+    npx @alvinahmad/qalvinui mcp
   `);
 }
 
@@ -733,7 +767,7 @@ async function exportComponents(filterNames) {
     console.error(`\x1b[31mUnknown component(s): ${unknown.join(", ")}\x1b[0m`);
   }
   if (targets.length === 0) {
-    console.error("\x1b[31mNothing to export.\x1b[0m Usage: npx @alvinahmad/ui export <component> --v0");
+    console.error("\x1b[31mNothing to export.\x1b[0m Usage: npx @alvinahmad/qalvinui export <component> --v0");
     process.exitCode = 1;
     return;
   }
@@ -747,7 +781,7 @@ async function exportComponents(filterNames) {
     const code = await resolveComponentSource(comp, name, true);
     const deps = collectDeps(comp);
     const header = [
-      `// Exported by @alvinahmad/ui - paste this file into v0 (https://v0.dev/new)`,
+      `// Exported by @alvinahmad/qalvinui - paste this file into v0 (https://v0.dev/new)`,
       `// Registry item: ${name} (${comp.folder})`,
       deps.length > 0 ? `// Install dependencies first: npm install ${deps.join(" ")}` : "",
       comp.uiDeps && comp.uiDeps.length > 0 ? `// Also requires: ${comp.uiDeps.map((u) => `@/components/ui/${u}`).join(", ")}` : "",
@@ -777,7 +811,7 @@ Generated by \`qalvinui export <component> --v0\`.
 function createComponent(nameArg) {
   if (!nameArg || !/^[a-zA-Z][a-zA-Z0-9-]*$/.test(nameArg)) {
     console.error("\x1b[31mError: invalid component name\x1b[0m");
-    console.log("Usage: npx @alvinahmad/ui create <my-component>");
+    console.log("Usage: npx @alvinahmad/qalvinui create <my-component>");
     process.exitCode = 1;
     return;
   }
@@ -812,8 +846,8 @@ export default ${Pascal};
   console.log(`\x1b[32mCreated\x1b[0m ${path.relative(process.cwd(), outPath)}`);
   console.log("Next steps:");
   console.log(`  1. Implement your component in ${path.relative(process.cwd(), outPath)}`);
-  console.log(`  2. Share it: npx @alvinahmad/ui create-registry-item ${nameArg}`);
-  console.log(`  3. Or publish a registry: npx @alvinahmad/ui publish-registry`);
+  console.log(`  2. Share it: npx @alvinahmad/qalvinui create-registry-item ${nameArg}`);
+  console.log(`  3. Or publish a registry: npx @alvinahmad/qalvinui publish-registry`);
 }
 
 function validateRegistryData(data, label) {
@@ -1107,7 +1141,7 @@ function locateLocalRegistry(registryDirArg) {
 async function createRegistry(nameArg) {
   if (!nameArg || !/^[a-zA-Z][a-zA-Z0-9-]*$/.test(nameArg)) {
     console.error("\x1b[31mError: invalid registry name\x1b[0m");
-    console.log("Usage: npx @alvinahmad/ui create-registry <my-registry>");
+    console.log("Usage: npx @alvinahmad/qalvinui create-registry <my-registry>");
     process.exitCode = 1;
     return;
   }
@@ -1141,8 +1175,8 @@ Component registry generated by \`qalvinui create-registry\`.
   fs.writeFileSync(path.join(dir, "README.md"), readme);
   console.log(`\x1b[32mCreated\x1b[0m ${nameArg}/registry.json and ${nameArg}/README.md`);
   console.log("Next steps:");
-  console.log("  1. npx @alvinahmad/ui add-to-registry <component>");
-  console.log("  2. npx @alvinahmad/ui publish-registry");
+  console.log("  1. npx @alvinahmad/qalvinui add-to-registry <component>");
+  console.log("  2. npx @alvinahmad/qalvinui publish-registry");
 }
 
 async function publishRegistry(registryDirArg) {
@@ -1182,7 +1216,7 @@ async function publishRegistry(registryDirArg) {
   console.log(`  - dist/registry.json`);
   console.log(`  - dist/<component>.json (${itemFiles} item file(s))`);
   console.log("\nHost dist/ on any static host (Vercel, GitHub Pages, CDN), then install with:");
-  console.log(`  npx @alvinahmad/ui add --registry https://<your-host>/registry.json <component>`);
+  console.log(`  npx @alvinahmad/qalvinui add --registry https://<your-host>/registry.json <component>`);
   console.log("\nGitHub workflow: commit dist/ and push - raw.githubusercontent.com serves it directly.");
 }
 
@@ -1226,14 +1260,14 @@ async function main() {
     if (subCommand === "add" || subCommand === "install") {
       const skillName = args[2];
       if (!skillName) {
-        console.error("\x1b[31mError: No skill specified.\x1b[0m Usage: npx @alvinahmad/ui skills add <skill-name>");
+        console.error("\x1b[31mError: No skill specified.\x1b[0m Usage: npx @alvinahmad/qalvinui skills add <skill-name>");
         return;
       }
       await installSkill(skillName);
       return;
     }
     console.error(`\x1b[31mUnknown skills subcommand: ${subCommand}\x1b[0m`);
-    console.log("Usage: npx @alvinahmad/ui skills list | skills add <skill-name>");
+    console.log("Usage: npx @alvinahmad/qalvinui skills list | skills add <skill-name>");
     return;
   }
 
@@ -1283,7 +1317,7 @@ async function main() {
 
       if (targets.length === 0) {
         console.error("\x1b[31mError: No component specified\x1b[0m");
-        console.log("Usage: npx @alvinahmad/ui add --registry <url> <component>");
+        console.log("Usage: npx @alvinahmad/qalvinui add --registry <url> <component>");
         process.exitCode = 1;
         return;
       }
@@ -1323,7 +1357,7 @@ async function main() {
 
     if (components.length === 0) {
       console.error("\x1b[31mError: No component specified\x1b[0m");
-      console.log("Usage: npx @alvinahmad/ui add <component>");
+      console.log("Usage: npx @alvinahmad/qalvinui add <component>");
       return;
     }
     const failed = [];
@@ -1372,7 +1406,7 @@ async function main() {
     }
     if (!target) {
       console.error("\x1b[31mError: no registry file found\x1b[0m");
-      console.log("Usage: npx @alvinahmad/ui validate-registry [--file <path>]");
+      console.log("Usage: npx @alvinahmad/qalvinui validate-registry [--file <path>]");
       process.exitCode = 1;
       return;
     }
@@ -1385,7 +1419,7 @@ async function main() {
     const targetArg = args[1];
     if (!targetArg) {
       console.error("\x1b[31mError: no registry item specified\x1b[0m");
-      console.log("Usage: npx @alvinahmad/ui validate-registry-item <component | path/to/item.json>");
+      console.log("Usage: npx @alvinahmad/qalvinui validate-registry-item <component | path/to/item.json>");
       process.exitCode = 1;
       return;
     }
@@ -1395,7 +1429,7 @@ async function main() {
       const found = guessed.find((p) => fs.existsSync(p));
       if (!found) {
         console.error(`\x1b[31mError: no registry item json found for "${target}"\x1b[0m`);
-        console.log("Run: npx @alvinahmad/ui create-registry-item " + target);
+        console.log("Run: npx @alvinahmad/qalvinui create-registry-item " + target);
         process.exitCode = 1;
         return;
       }
@@ -1424,7 +1458,7 @@ async function main() {
     const names = args.slice(1).filter((a) => !a.startsWith("--"));
     if (names.length === 0) {
       console.error("\x1b[31mError: no component specified\x1b[0m");
-      console.log("Usage: npx @alvinahmad/ui create-registry-item <component>");
+      console.log("Usage: npx @alvinahmad/qalvinui create-registry-item <component>");
       process.exitCode = 1;
       return;
     }

@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { ThreeDSpace, StructureFlowCollection } from "@/components/ui/three-d-space";
+import { ThreeDSpace } from "@/components/ui/three-d-space";
 import { InstallTabs } from "@/components/docs/install-tabs";
-import { Eye, Code, Sparkles, Orbit } from "lucide-react";
+import { Eye, Code } from "lucide-react";
 
 export default function ThreeDSpaceDocPage() {
   const [tab, setTab] = useState<"preview" | "code">("preview");
@@ -13,7 +13,6 @@ export default function ThreeDSpaceDocPage() {
 export function SpaceDemo() {
   return (
     <ThreeDSpace
-      variant="nebula"
       hue={0}
       saturation={1.00}
       brightness={1.00}

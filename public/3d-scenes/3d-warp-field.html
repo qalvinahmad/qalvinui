@@ -88,11 +88,17 @@
       let currentVariant = params.get('variant') || 'hyperspace';
 
       const VARIANTS = ['streaks', 'letters', 'keycaps', 'hyperspace'];
+      // Numeric scene settings can be overridden from the embedding component
+      // via query params (?speed=&streakOpacity=&tileOpacity=&fov=).
+      const num = (key, fallback, min, max) => {
+        const v = parseFloat(params.get(key));
+        return Number.isFinite(v) ? Math.min(max, Math.max(min, v)) : fallback;
+      };
       const DEFAULTS = {
-        speed: 15,
-        streakOpacity: 0.6,
-        tileOpacity: 0.9,
-        fov: 75,
+        speed: num('speed', 15, 0, 100),
+        streakOpacity: num('streakOpacity', 0.6, 0, 1),
+        tileOpacity: num('tileOpacity', 0.9, 0, 1),
+        fov: num('fov', 75, 20, 140),
         brightness: 1,
         hue: 0,
         saturation: 1

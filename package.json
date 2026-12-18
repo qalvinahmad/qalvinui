@@ -12,7 +12,9 @@
     "src/components/ui/**",
     "src/components/blocks/**",
     "src/hooks/**",
-    "src/lib/**"
+    "src/lib/**",
+    "public/3d-scenes/**",
+    "public/inner-green-assets/three.min.js"
   ],
   "keywords": [
     "react",

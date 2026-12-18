@@ -232,7 +232,7 @@ function handleToolCall(name, args) {
               name: comp.name,
               folder: comp.folder,
               file: comp.file,
-              installCommand: `npx @alvinahmad/ui add ${comp.name}`,
+              installCommand: `npx @alvinahmad/qalvinui add ${comp.name}`,
               dependencies: comp.deps,
               uiDependencies: comp.uiDeps,
               code: comp.code
@@ -280,7 +280,7 @@ function handleToolCall(name, args) {
               skill: skillName,
               name: skill.name,
               description: skill.description,
-              installCommand: `npx @alvinahmad/ui skills add ${skillName}`,
+              installCommand: `npx @alvinahmad/qalvinui skills add ${skillName}`,
               includedComponents: skill.components
             },
             null,

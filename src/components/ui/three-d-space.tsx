@@ -7,7 +7,6 @@ import { Maximize2, Minimize2, ExternalLink, RotateCcw, Sparkles } from "lucide-
 export interface ThreeDSpaceProps extends React.HTMLAttributes<HTMLDivElement> {
   className?: string;
   height?: string | number;
-  variant?: string;
   hue?: number;
   saturation?: number;
   brightness?: number;
@@ -23,7 +22,6 @@ export interface ThreeDSpaceProps extends React.HTMLAttributes<HTMLDivElement> {
 export function ThreeDSpace({
   className,
   height = "640px",
-  variant = "nebula",
   hue = 0,
   saturation = 1.0,
   brightness = 1.0,

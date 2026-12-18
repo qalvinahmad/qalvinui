@@ -64,7 +64,14 @@ export function ThreeDWarpField({
     }
   };
 
-  const sceneSrc = `/3d-scenes/3d-warp-field.html?variant=${variant}`;
+  const sceneParams = new URLSearchParams({
+    variant,
+    speed: String(speed),
+    streakOpacity: String(streakOpacity),
+    tileOpacity: String(tileOpacity),
+    fov: String(fov),
+  });
+  const sceneSrc = `/3d-scenes/3d-warp-field.html?${sceneParams}`;
 
   return (
     <div
@@ -92,7 +99,7 @@ export function ThreeDWarpField({
       {/* WebGL 3D Scene Iframe */}
       <iframe
         ref={iframeRef}
-        key={variant}
+        key={sceneSrc}
         src={sceneSrc}
         title={`3D Warp Field — ${variant}`}
         onLoad={() => setLoaded(true)}
