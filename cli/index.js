@@ -243,6 +243,9 @@ const SKILLS = {
 
 const UTILS_FILE = "utils.ts";
 
+// npm packages whose types live in a separate @types package.
+const TYPE_PACKAGES = { three: "@types/three" };
+
 const SUPPORTED_STYLES = ["nova", "default", "new-york"];
 
 async function resolveComponentSource(comp, name, quiet) {
@@ -513,6 +516,14 @@ async function downloadComponent(name, isSubDep = false) {
     if (missing.length > 0) {
       console.log(`\n\x1b[33mInstall missing dependencies:\x1b[0m`);
       console.log(`  npm install ${missing.join(" ")}`);
+    }
+    // Packages that ship without their own TypeScript declarations.
+    const missingTypes = allDeps
+      .filter((d) => TYPE_PACKAGES[d])
+      .map((d) => TYPE_PACKAGES[d])
+      .filter((t) => !existingDeps[t]);
+    if (missingTypes.length > 0) {
+      console.log(`  npm install -D ${missingTypes.join(" ")}`);
     }
   }
 
