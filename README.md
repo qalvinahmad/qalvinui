@@ -2,6 +2,8 @@
 
 # 💫 Qalvin UI
 
+<p align="center"><em>Pustaka komponen UI open-source untuk React &amp; Next.js — salin kode komponen langsung ke proyek Anda lewat CLI.</em></p>
+
 <p align="center">
   <strong>An open-source component library and design system for React & Next.js.</strong>
 </p>
@@ -64,6 +66,7 @@
 - **📦 Copy-into-your-repo CLI**: Add individual components, blocks or hooks with a single command — the CLI also pulls in the other Qalvin UI components a file imports and tells you which npm packages are missing.
 - **🧱 Blocks**: Interactive checkout, dashboard, sidebar shell, chat, login and signup screens.
 - **🔮 Canvas & WebGL Effects**: **Thinking Orb**, **Metal FX**, **Border Beam**, **Voice Glow**, **Img FX** (three.js) and **Liquid Gooey**.
+- **🧊 3D scenes**: twelve `three-d-*` components that embed self-contained WebGL scene pages (CRT, glass button, holocard, warp field, …).
 - **📊 Charts**: Chart wrapper built on Recharts, with Area, Bar, Line, Pie, Radar and Radial presets on the docs site.
 - **🤖 MCP server**: `qalvinui-mcp` exposes the component catalog to AI coding tools over stdio.
 
@@ -87,8 +90,6 @@ Or install it as a dev dependency and use the `qalvinui` binary:
 npm install -D @alvinahmad/qalvinui
 npx qalvinui add dialog
 ```
-
-> The CLI help text also mentions `npx @alvinahmad/ui …`. That alias is produced by `npm run publish:ui` and is not published on npm at the time of writing, so use `@alvinahmad/qalvinui`.
 
 Components are written in TypeScript and import each other through the `@/` alias (`@/components/ui/button`, `@/lib/utils`, `@/hooks/...`), so your project needs a matching `paths` entry in `tsconfig.json` (the default in `create-next-app`) and Tailwind CSS v4.
 
@@ -173,8 +174,9 @@ Everything below can be installed with `add <name>` (run `list` for the current 
 | **🧰 Interactive Controls** | `morphic-navbar`, `toolbar`, `profile-dropdown`, `smooth-drawer`, `marking-menu`, `scroll-index`, `status-island`, `stack-panel`, `file-upload`, `avatar-picker`, `team-selector`, `detent-dial`, `wheel-picker`, `signature-pad`, `timezone-planner`, `amount-pad`, `seat-map`, `card-field`, `stay-picker`, `slot-picker`, `tip-selector`, `location-picker`, `clip-trimmer`, `synced-transcript`, `focal-point-picker`, `photo-straighten`, `morph-popover` |
 | **✨ Animated Buttons** | `particle-button`, `hold-button`, `command-button`, `switch-button`, `slide-text-button`, `tear-button`, `bell-button`, `undo-button`, `save-button`, `cart-button` |
 | **🪝 Hooks** | `use-media-query`, `use-copy-to-clipboard`, `use-auto-resize-textarea` |
+| **🧊 3D Scenes** | `three-d-book-showcase`, `three-d-crt`, `three-d-glass-button`, `three-d-hero`, `three-d-holocard`, `three-d-paper`, `three-d-plant`, `three-d-section`, `three-d-sketchbook`, `three-d-space`, `three-d-warp-field`, `three-d-woven` |
 
-The 3D scene components (`3d-crt`, `3d-glass-button`, `3d-hero`, …) live in `src/components/ui` and are showcased on the docs site, but are not yet registered in the CLI.
+The 3D components are thin React wrappers around an `<iframe>` that loads a standalone scene page. `add three-d-<name>` also copies that page into `public/3d-scenes/` (and the shared `public/inner-green-assets/three.min.js` where needed). Several scenes load libraries and media from CDNs (Tailwind CDN, GSAP, Iconify, unpkg/jsDelivr three.js, a Supabase storage bucket), so a strict Content-Security-Policy in your app must allow those hosts for `/3d-scenes/*` — see `next.config.ts` in this repo for a working policy.
 
 ---
 
@@ -239,7 +241,7 @@ npm run dev
 | `npm run dev` | Next.js dev server for the docs/showcase site |
 | `npm run build` | Production build of the docs site |
 | `npm run start` | Serve the production build |
-| `npm run lint` | ESLint (`eslint-config-next`) |
+| `npm run lint` | ESLint (`eslint-config-next`, including the React Compiler rules of `eslint-plugin-react-hooks`) |
 | `npm run publish:ui` | Maintainer only: publishes the package to npm under the name `@alvinahmad/ui` |
 
 Try the CLI against your local checkout without publishing:
@@ -258,7 +260,13 @@ src/components/blocks  Page-level blocks
 src/hooks            Hooks installable via the CLI
 src/lib/utils.ts     cn() helper copied alongside components
 src/app              Next.js docs & showcase site
+public/3d-scenes     Standalone WebGL pages embedded by the three-d-* components
+next.config.ts       Redirects and security headers (CSP, Referrer-Policy, Permissions-Policy, …)
 ```
+
+## 🚢 Deployment
+
+The docs site is a standard Next.js app (deployed on Vercel at [qalvinui.vercel.app](https://qalvinui.vercel.app/)). `npm run build && npm run start` serves the same production build anywhere Node.js runs. Security headers are defined in `next.config.ts`, so they apply on any host.
 
 ---
 
