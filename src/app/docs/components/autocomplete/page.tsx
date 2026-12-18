@@ -197,23 +197,24 @@ export default function AutocompleteDocsPage() {
 
   // Async movies state
   const [searchValue, setSearchValue] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const [searchResults, setSearchResults] = useState<Movie[]>([]);
+  // Results are stored together with the query they belong to, so loading state
+  // and an empty query can be derived during render instead of synced in an effect.
+  const [searchResult, setSearchResult] = useState<{ query: string; items: Movie[] }>({
+    query: "",
+    items: [],
+  });
+  const isLoading = searchValue !== "" && searchResult.query !== searchValue;
+  const searchResults = searchValue ? searchResult.items : [];
 
   useEffect(() => {
-    if (!searchValue) {
-      setSearchResults([]);
-      setIsLoading(false);
-      return;
-    }
-    setIsLoading(true);
+    if (!searchValue) return;
     let ignore = false;
     const timer = setTimeout(async () => {
+      let items: Movie[] = [];
       try {
-        const results = await searchMovies(searchValue, filterContains);
-        if (!ignore) setSearchResults(results);
+        items = await searchMovies(searchValue, filterContains);
       } finally {
-        if (!ignore) setIsLoading(false);
+        if (!ignore) setSearchResult({ query: searchValue, items });
       }
     }, 300);
     return () => {
@@ -714,7 +715,7 @@ export default function AutocompleteDocsPage() {
                     </span>
                   ) : searchResults.length === 0 ? (
                     <span className="text-muted-foreground">
-                      No movies found for "{searchValue}"
+                      No movies found for &quot;{searchValue}&quot;
                     </span>
                   ) : (
                     <span>

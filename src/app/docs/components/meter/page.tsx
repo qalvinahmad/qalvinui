@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { Check, Copy, ExternalLink, HardDrive, Cpu, BatteryCharging } from "lucide-react";
+import { useState } from "react";
+import { Check, Copy, ExternalLink, Cpu } from "lucide-react";
 import {
   Meter,
   MeterTrack,
@@ -145,7 +145,7 @@ export function MeterDemo() {
       <div className="space-y-4">
         <h2 id="installation" className="text-2xl font-bold tracking-tight">Installation</h2>
         <div className="relative rounded-lg border bg-muted/50 p-4 font-mono text-sm">
-          <code>npx @alvinahmad/ui add meter</code>
+          <code>npx @alvinahmad/qalvinui add meter</code>
         </div>
       </div>
 

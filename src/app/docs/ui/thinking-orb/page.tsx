@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Bot, Sparkles, RefreshCw, Zap } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import { ThinkingOrb, type OrbState, type OrbSize } from "@/components/ui/thinking-orb";
 import { cn } from "@/lib/utils";
 
@@ -26,7 +26,7 @@ function CodeBlock({ code, language = "tsx" }: { code: string; language?: string
           {copied ? <Check className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}
         </button>
       </div>
-      <pre className="overflow-x-auto">
+      <pre className="overflow-x-auto" data-language={language}>
         <code className="text-foreground/80">{code}</code>
       </pre>
     </div>
@@ -204,8 +204,8 @@ export function ThinkingOrbDemo() {
               <tr>
                 <td className="px-4 py-3 font-mono text-foreground font-semibold">state</td>
                 <td className="px-4 py-3 font-mono text-xs">OrbState</td>
-                <td className="px-4 py-3 font-mono text-xs">"working"</td>
-                <td className="px-4 py-3">Current active particle choreography ("idle", "thinking", "working", "listening", "complete", "error").</td>
+                <td className="px-4 py-3 font-mono text-xs">&quot;working&quot;</td>
+                <td className="px-4 py-3">Current active particle choreography (&quot;idle&quot;, &quot;thinking&quot;, &quot;working&quot;, &quot;listening&quot;, &quot;complete&quot;, &quot;error&quot;).</td>
               </tr>
               <tr>
                 <td className="px-4 py-3 font-mono text-foreground font-semibold">size</td>
@@ -221,8 +221,8 @@ export function ThinkingOrbDemo() {
               </tr>
               <tr>
                 <td className="px-4 py-3 font-mono text-foreground font-semibold">theme</td>
-                <td className="px-4 py-3 font-mono text-xs">"auto" | "light" | "dark"</td>
-                <td className="px-4 py-3 font-mono text-xs">"auto"</td>
+                <td className="px-4 py-3 font-mono text-xs">&quot;auto&quot; | &quot;light&quot; | &quot;dark&quot;</td>
+                <td className="px-4 py-3 font-mono text-xs">&quot;auto&quot;</td>
                 <td className="px-4 py-3">Color scheme for particle blend modes.</td>
               </tr>
             </tbody>

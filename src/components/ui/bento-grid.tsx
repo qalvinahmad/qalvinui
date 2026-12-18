@@ -334,6 +334,10 @@ class GridEngine {
   private raf = 0;
   private last = 0;
 
+  setReduced(reduced: boolean) {
+    this.reduced = reduced;
+  }
+
   body(id: string) {
     let b = this.bodies.get(id);
     if (!b) {
@@ -1041,11 +1045,8 @@ export default function WidgetGrid({
 
   const wrapRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
-  const engineRef = useRef<GridEngine | null>(null);
-  if (!engineRef.current) {
-    engineRef.current = new GridEngine();
-  }
-  const engine = engineRef.current;
+  // One engine per mounted grid (lazy state initialiser: created once).
+  const [engine] = useState(() => new GridEngine());
   const rectsRef = useRef(new Map<string, Rect>());
   const gripsRef = useRef(new Map<string, HTMLButtonElement>());
   const pendingFlipRef = useRef<{
@@ -1059,9 +1060,13 @@ export default function WidgetGrid({
   const reorderingRef = useRef(false);
   const narrowRef = useRef(false);
   const layoutRef = useRef(current);
-  layoutRef.current = current;
+  useLayoutEffect(() => {
+    layoutRef.current = current;
+  });
   const latest = useRef({ layout, onLayoutChange, itemsById });
-  latest.current = { layout, onLayoutChange, itemsById };
+  useLayoutEffect(() => {
+    latest.current = { layout, onLayoutChange, itemsById };
+  });
   // Stable handles to handlers that are declared further down.
   const cancelPressRef = useRef<() => void>(() => undefined);
   const endDragRef = useRef<(cancel: boolean) => void>(() => undefined);
@@ -1202,7 +1207,7 @@ export default function WidgetGrid({
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => {
-      engine.reduced = mq.matches;
+      engine.setReduced(mq.matches);
     };
     sync();
     mq.addEventListener("change", sync);
@@ -1317,7 +1322,9 @@ export default function WidgetGrid({
     },
     [announce, commit, engine, positionText, removeDragListeners, titleOf]
   );
-  endDragRef.current = endDrag;
+  useLayoutEffect(() => {
+    endDragRef.current = endDrag;
+  });
 
   const liftPointer = useCallback(
     (id: string, pointerId: number, clientX: number, clientY: number) => {
@@ -1390,7 +1397,9 @@ export default function WidgetGrid({
     window.removeEventListener("pointerup", cancelPressRef.current);
     window.removeEventListener("pointercancel", cancelPressRef.current);
   }, [onPressMove]);
-  cancelPressRef.current = cancelPress;
+  useLayoutEffect(() => {
+    cancelPressRef.current = cancelPress;
+  });
 
   const startPress = useCallback(
     (e: ReactPointerEvent<HTMLDivElement>, id: string) => {
@@ -1503,13 +1512,16 @@ export default function WidgetGrid({
     [applySpan, spanFromPointer]
   );
 
-  const onResizeUp = useCallback(() => {
-    resizeIdRef.current = null;
-    setResizingId(null);
-    window.removeEventListener("pointermove", onResizeMove);
-    window.removeEventListener("pointerup", onResizeUp);
-    window.removeEventListener("pointercancel", onResizeUp);
-  }, [onResizeMove]);
+  const onResizeUp = useCallback(
+    function onResizeUp() {
+      resizeIdRef.current = null;
+      setResizingId(null);
+      window.removeEventListener("pointermove", onResizeMove);
+      window.removeEventListener("pointerup", onResizeUp);
+      window.removeEventListener("pointercancel", onResizeUp);
+    },
+    [onResizeMove]
+  );
 
   const startResize = useCallback(
     (e: ReactPointerEvent<HTMLButtonElement>, id: string) => {

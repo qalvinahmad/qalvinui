@@ -31,13 +31,13 @@ function Drawer({
   swipeDirection = "down",
   activeSnapPoint,
   setActiveSnapPoint,
-  fadeFromIndex,
   ...props
 }: DrawerPrimitive.Root.Props & {
   showSwipeHandle?: boolean
+  /** vaul-style alias for Base UI's `snapPoint` (controlled snap point). */
   activeSnapPoint?: string | number | null
-  setActiveSnapPoint?: (point: any) => void
-  fadeFromIndex?: number
+  /** vaul-style alias for Base UI's `onSnapPointChange`. */
+  setActiveSnapPoint?: (point: string | number | null) => void
 }) {
   const hasSnapPoints = snapPoints != null && snapPoints.length > 0
   const contextValue = React.useMemo(
@@ -52,14 +52,38 @@ function Drawer({
         modal={modal}
         snapPoints={snapPoints}
         swipeDirection={swipeDirection}
+        {...(activeSnapPoint !== undefined && { snapPoint: activeSnapPoint })}
+        {...(setActiveSnapPoint && {
+          onSnapPointChange: (point: string | number | null) =>
+            setActiveSnapPoint(point),
+        })}
         {...props}
       />
     </DrawerContext.Provider>
   )
 }
 
-function DrawerTrigger({ asChild, ...props }: DrawerPrimitive.Trigger.Props & { asChild?: boolean }) {
-  return <DrawerPrimitive.Trigger data-slot="drawer-trigger" {...props} />
+function DrawerTrigger({
+  asChild,
+  children,
+  ...props
+}: DrawerPrimitive.Trigger.Props & { asChild?: boolean }) {
+  // Radix-style `asChild`: render the child element as the trigger instead of
+  // wrapping it in another <button>.
+  if (asChild && React.isValidElement(children)) {
+    return (
+      <DrawerPrimitive.Trigger
+        data-slot="drawer-trigger"
+        render={children as React.ReactElement<Record<string, unknown>>}
+        {...props}
+      />
+    )
+  }
+  return (
+    <DrawerPrimitive.Trigger data-slot="drawer-trigger" {...props}>
+      {children}
+    </DrawerPrimitive.Trigger>
+  )
 }
 
 function DrawerPortal({ ...props }: DrawerPrimitive.Portal.Props) {

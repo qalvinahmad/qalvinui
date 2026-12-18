@@ -18,6 +18,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useLayoutEffect,
 } from "react";
 import { cn } from "@/lib/utils";
 
@@ -84,7 +85,9 @@ export default function ClipTrimmer({
     moved: boolean;
   } | null>(null);
 
-  rangeRef.current = range;
+  useLayoutEffect(() => {
+    rangeRef.current = range;
+  });
 
   useEffect(() => {
     onRangeChange?.(range);

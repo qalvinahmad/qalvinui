@@ -195,6 +195,21 @@ export const VoiceBeam = forwardRef<HTMLDivElement, VoiceBeamProps>(
     // render does not rebuild the stylesheet or re-register the driver.
     const colorsKey = colors ? colors.join('|') : '';
     const bandColorsKey = bandColors ? [bandColors.core, bandColors.above, bandColors.mid, bandColors.below].join('|') : '';
+    // Value-stable copies rebuilt from the keys (CSS colours never contain '|').
+    const stableColors = useMemo(
+      () => (colorsKey ? colorsKey.split('|') : undefined),
+      [colorsKey]
+    );
+    const stableBandColors = useMemo(() => {
+      if (!bandColorsKey) return undefined;
+      const [core, above, mid, below] = bandColorsKey.split('|');
+      return {
+        core: core || undefined,
+        above: above || undefined,
+        mid: mid || undefined,
+        below: below || undefined,
+      };
+    }, [bandColorsKey]);
 
     // The type preset supplies the geometry defaults; an explicit prop
     // wins; `scale` then multiplies every pixel dimension as one.
@@ -285,13 +300,13 @@ export const VoiceBeam = forwardRef<HTMLDivElement, VoiceBeamProps>(
       return () => observer.disconnect();
     }, [customBorderRadius, children]);
 
-    useEffect(() => {
-      if (active && !isActive && !isFading) {
-        setIsActive(true);
-      } else if (!active && isActive && !isFading) {
-        setIsFading(true);
-      }
-    }, [active, isActive, isFading]);
+    // Follow the `active` prop (adjusted during render). Deactivation goes
+    // through a fading phase that the animationend handler completes.
+    if (active && !isActive && !isFading) {
+      setIsActive(true);
+    } else if (!active && isActive && !isFading) {
+      setIsFading(true);
+    }
 
     // Stop the per-frame work while the element is scrolled offscreen.
     useEffect(() => {
@@ -331,6 +346,7 @@ export const VoiceBeam = forwardRef<HTMLDivElement, VoiceBeamProps>(
     const finalBrightness = brightnessProp ?? typeStyle.brightness ?? preset.brightness;
     const finalSaturation = saturationProp ?? typeStyle.saturation ?? preset.saturation;
 
+    const hasDistortion = distortion > 0;
     const cssStyles = useMemo(
       () =>
         generateVoiceBeamCSS({
@@ -342,7 +358,7 @@ export const VoiceBeam = forwardRef<HTMLDivElement, VoiceBeamProps>(
           bloomOpacity: preset.bloomOpacity * bloomOpacityMul,
           innerShadow: preset.innerShadow,
           colorVariant,
-          colors,
+          colors: stableColors,
           brightness: finalBrightness,
           saturation: finalSaturation,
           theme: resolvedTheme,
@@ -362,7 +378,7 @@ export const VoiceBeam = forwardRef<HTMLDivElement, VoiceBeamProps>(
           rangeWidth,
           rangeHeight,
           softness,
-          distortion: distortion > 0,
+          distortion: hasDistortion,
           scale: sc,
         }),
       [
@@ -370,11 +386,10 @@ export const VoiceBeam = forwardRef<HTMLDivElement, VoiceBeamProps>(
         finalBorderRadius,
         preset,
         colorVariant,
-        colorsKey,
+        stableColors,
         finalBrightness,
         finalSaturation,
         resolvedTheme,
-        d,
         glowSize,
         strokeOpacityMul,
         innerOpacityMul,
@@ -394,7 +409,7 @@ export const VoiceBeam = forwardRef<HTMLDivElement, VoiceBeamProps>(
         rangeWidth,
         rangeHeight,
         softness,
-        distortion > 0,
+        hasDistortion,
       ]
     );
 
@@ -431,10 +446,10 @@ export const VoiceBeam = forwardRef<HTMLDivElement, VoiceBeamProps>(
         rangeHeight,
         theme: resolvedTheme,
         bandColors: {
-          core: (bandColors?.core && toTriple(bandColors.core)) || BAND_COLORS[resolvedTheme].core,
-          above: (bandColors?.above && toTriple(bandColors.above)) || BAND_COLORS[resolvedTheme].above,
-          mid: (bandColors?.mid && toTriple(bandColors.mid)) || BAND_COLORS[resolvedTheme].mid,
-          below: (bandColors?.below && toTriple(bandColors.below)) || BAND_COLORS[resolvedTheme].below,
+          core: (stableBandColors?.core && toTriple(stableBandColors.core)) || BAND_COLORS[resolvedTheme].core,
+          above: (stableBandColors?.above && toTriple(stableBandColors.above)) || BAND_COLORS[resolvedTheme].above,
+          mid: (stableBandColors?.mid && toTriple(stableBandColors.mid)) || BAND_COLORS[resolvedTheme].mid,
+          below: (stableBandColors?.below && toTriple(stableBandColors.below)) || BAND_COLORS[resolvedTheme].below,
         },
         distortion: Math.max(0, Math.min(1, distortion)),
         coreLight,
@@ -482,7 +497,7 @@ export const VoiceBeam = forwardRef<HTMLDivElement, VoiceBeamProps>(
         rangeWidth,
         rangeHeight,
         resolvedTheme,
-        bandColorsKey,
+        stableBandColors,
         distortion,
         coreLight,
         sc,

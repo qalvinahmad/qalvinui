@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { Check, Copy, ExternalLink, Smartphone, Tablet, Monitor, Sparkles } from "lucide-react";
+import { useState } from "react";
+import { Check, Copy, Smartphone, Tablet, Monitor, Sparkles } from "lucide-react";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -195,7 +195,7 @@ export function ResponsiveWidget() {
       <div className="space-y-4">
         <h2 id="installation" className="text-2xl font-bold tracking-tight">Installation</h2>
         <div className="relative rounded-lg border bg-muted/50 p-4 font-mono text-sm">
-          <code>pnpm dlx @alvinahmad/ui add use-media-query</code>
+          <code>pnpm dlx @alvinahmad/qalvinui add use-media-query</code>
         </div>
       </div>
 

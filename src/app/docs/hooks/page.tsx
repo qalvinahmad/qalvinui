@@ -1,8 +1,7 @@
 "use client";
 
-import React from "react";
 import Link from "next/link";
-import { ArrowRight, Code2, Copy, Sparkles, Smartphone } from "lucide-react";
+import { ArrowRight, Copy, Sparkles, Smartphone } from "lucide-react";
 
 export default function HooksIndexPage() {
   const hooks = [

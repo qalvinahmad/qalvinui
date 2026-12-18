@@ -1,14 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
-import { Check, Copy, ExternalLink, Calendar, MapPin, Sparkles } from "lucide-react";
+import { useState } from "react";
+import { Check, Copy, ExternalLink, Calendar, MapPin } from "lucide-react";
 import {
   PreviewCard,
   PreviewCardTrigger,
   PreviewCardPopup,
 } from "@/components/ui/preview-card";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { toast } from "sonner";
 
 function CodeBlock({ code }: { code: string }) {
@@ -163,7 +162,7 @@ export function PreviewCardDemo() {
       <div className="space-y-4">
         <h2 id="installation" className="text-2xl font-bold tracking-tight">Installation</h2>
         <div className="relative rounded-lg border bg-muted/50 p-4 font-mono text-sm">
-          <code>npx @alvinahmad/ui add preview-card</code>
+          <code>npx @alvinahmad/qalvinui add preview-card</code>
         </div>
       </div>
 

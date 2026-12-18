@@ -255,17 +255,22 @@ function AttachmentChip({
 }) {
   const { file } = attachment;
   const isImage = file.type.startsWith("image/");
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const previewRef = useRef<HTMLImageElement>(null);
 
   // Object URLs are created after mount and revoked on unmount, so a
-  // removed chip doesn't keep its image in memory.
+  // removed chip doesn't keep its image in memory. The URL is attached to the
+  // <img> imperatively; it never needs to be part of render output.
   useEffect(() => {
-    if (!isImage) {
+    const img = previewRef.current;
+    if (!(isImage && img)) {
       return;
     }
     const url = URL.createObjectURL(file);
-    setPreviewUrl(url);
-    return () => URL.revokeObjectURL(url);
+    img.src = url;
+    return () => {
+      img.removeAttribute("src");
+      URL.revokeObjectURL(url);
+    };
   }, [file, isImage]);
 
   return (
@@ -282,13 +287,14 @@ function AttachmentChip({
       transition={{ duration: 0.2, ease: EASE_OUT }}
     >
       <span className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md bg-black/5 text-black/50 dark:bg-white/10 dark:text-white/60">
-        {previewUrl ? (
+        {isImage ? (
           // biome-ignore lint/performance/noImgElement: object URL preview, nothing to optimise
+          // eslint-disable-next-line @next/next/no-img-element -- local object-URL preview; next/image cannot optimise blob: URLs
           <img
             alt=""
             className="size-full object-cover"
             height={36}
-            src={previewUrl}
+            ref={previewRef}
             width={36}
           />
         ) : (

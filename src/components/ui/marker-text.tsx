@@ -454,7 +454,9 @@ export function MarkerText({
   const [reduced, setReduced] = useState(false);
   const measureRef = useRef<() => void>(() => undefined);
   const onDrawnRef = useRef(onDrawn);
-  onDrawnRef.current = onDrawn;
+  useLayoutEffect(() => {
+    onDrawnRef.current = onDrawn;
+  });
   const maskId = useId().replace(/:/g, "");
 
   const visible = show ?? seen;
@@ -499,9 +501,12 @@ export function MarkerText({
     });
     setStrokes(next);
   }, [gap]);
-  measureRef.current = measure;
+  useLayoutEffect(() => {
+    measureRef.current = measure;
+  });
 
-  const registry = useRef<Registry>({
+  // Stable for the component's lifetime (lazy state initialiser).
+  const [registry] = useState<Registry>(() => ({
     add: (id, entry) => {
       entries.current.set(id, entry);
       measureRef.current();
@@ -510,7 +515,7 @@ export function MarkerText({
         measureRef.current();
       };
     },
-  });
+  }));
 
   useEffect(() => {
     const root = rootRef.current;
@@ -541,9 +546,17 @@ export function MarkerText({
 
   // Draw on the frame after the hidden state has painted, so going from
   // hidden to shown always runs the transition, even on a replay.
-  useEffect(() => {
+  // Disarm as soon as the text is hidden (adjusted during render), so the
+  // next reveal starts from the hidden state again.
+  const [wasVisible, setWasVisible] = useState(visible);
+  if (visible !== wasVisible) {
+    setWasVisible(visible);
     if (!visible) {
       setArmed(false);
+    }
+  }
+  useEffect(() => {
+    if (!visible) {
       return;
     }
     let second = 0;
@@ -557,10 +570,12 @@ export function MarkerText({
   }, [visible]);
 
   const totalRef = useRef(0);
-  totalRef.current = strokes.reduce(
-    (end, s) => Math.max(end, s.delay + s.duration),
-    0
-  );
+  useLayoutEffect(() => {
+    totalRef.current = strokes.reduce(
+      (end, s) => Math.max(end, s.delay + s.duration),
+      0
+    );
+  });
   const hasStrokes = strokes.length > 0;
 
   // Reports once per draw. Re-measuring mid-draw (a resize) doesn't restart
@@ -630,7 +645,7 @@ export function MarkerText({
   );
 
   return (
-    <MarkerContext.Provider value={registry.current}>
+    <MarkerContext.Provider value={registry}>
       <Tag className={cn("relative isolate", className)} ref={rootRef}>
         {layer(true)}
         {children}

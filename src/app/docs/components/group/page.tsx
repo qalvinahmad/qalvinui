@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
-import { Check, Copy, ExternalLink, FileText, Image, MoreHorizontal, Search, Settings } from "lucide-react";
-import { Group, GroupSeparator, GroupText, ButtonGroup } from "@/components/ui/group";
+import { useState } from "react";
+import { Check, Copy, ExternalLink, FileText, ImageIcon, MoreHorizontal } from "lucide-react";
+import { Group, GroupText } from "@/components/ui/group";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
@@ -125,7 +125,7 @@ export function GroupDemo() {
                 <FileText className="h-4 w-4" /> Files
               </Button>
               <Button variant="outline" size="sm" className="gap-2">
-                <Image className="h-4 w-4" /> Media
+                <ImageIcon className="h-4 w-4" /> Media
               </Button>
               <Button variant="outline" size="sm" className="px-2.5">
                 <MoreHorizontal className="h-4 w-4" />
@@ -141,7 +141,7 @@ export function GroupDemo() {
       <div className="space-y-4">
         <h2 id="installation" className="text-2xl font-bold tracking-tight">Installation</h2>
         <div className="relative rounded-lg border bg-muted/50 p-4 font-mono text-sm">
-          <code>npx @alvinahmad/ui add group</code>
+          <code>npx @alvinahmad/qalvinui add group</code>
         </div>
       </div>
 

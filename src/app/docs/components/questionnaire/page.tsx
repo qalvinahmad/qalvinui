@@ -28,7 +28,7 @@ function CodeBlock({ code, language = "tsx" }: { code: string; language?: string
           {copied ? <Check className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}
         </button>
       </div>
-      <pre className="overflow-x-auto">
+      <pre className="overflow-x-auto" data-language={language}>
         <code className="text-foreground/80">{code}</code>
       </pre>
     </div>
@@ -160,10 +160,10 @@ export function questionnaire() {
                   <TabsTrigger value="bun" className="rounded-none border-b-2 border-transparent data-[state=active]:border-foreground bg-transparent px-0 pb-3 pt-2 font-semibold shadow-none">bun</TabsTrigger>
                 </TabsList>
               </div>
-              <TabsContent value="pnpm" className="mt-4"><CodeBlock code="pnpm dlx @alvinahmad/ui add questionnaire" language="bash" /></TabsContent>
-              <TabsContent value="npm" className="mt-4"><CodeBlock code="npx @alvinahmad/ui add questionnaire" language="bash" /></TabsContent>
-              <TabsContent value="yarn" className="mt-4"><CodeBlock code="npx @alvinahmad/ui add questionnaire" language="bash" /></TabsContent>
-              <TabsContent value="bun" className="mt-4"><CodeBlock code="bunx @alvinahmad/ui add questionnaire" language="bash" /></TabsContent>
+              <TabsContent value="pnpm" className="mt-4"><CodeBlock code="pnpm dlx @alvinahmad/qalvinui add questionnaire" language="bash" /></TabsContent>
+              <TabsContent value="npm" className="mt-4"><CodeBlock code="npx @alvinahmad/qalvinui add questionnaire" language="bash" /></TabsContent>
+              <TabsContent value="yarn" className="mt-4"><CodeBlock code="npx @alvinahmad/qalvinui add questionnaire" language="bash" /></TabsContent>
+              <TabsContent value="bun" className="mt-4"><CodeBlock code="bunx @alvinahmad/qalvinui add questionnaire" language="bash" /></TabsContent>
             </Tabs>
           </TabsContent>
           <TabsContent value="manual" className="mt-6 space-y-6">

@@ -416,7 +416,7 @@ function ApprovalCard({
               onChange={(event) => setAlways(event.target.checked)}
               type="checkbox"
             />
-            Don't ask again for <code className="font-mono">{call.tool}</code>
+            Don&apos;t ask again for <code className="font-mono">{call.tool}</code>
           </label>
         )}
         <div className="ml-auto flex items-center gap-1.5">

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Flame, Sparkles, Layers, Sliders, RefreshCw, Plus, Minus } from "lucide-react";
+import { Check, Copy, Flame, Sparkles } from "lucide-react";
 import { Liquid } from "@/components/ui/liquid-gooey";
 import { cn } from "@/lib/utils";
 
@@ -26,7 +26,7 @@ function CodeBlock({ code, language = "tsx" }: { code: string; language?: string
           {copied ? <Check className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}
         </button>
       </div>
-      <pre className="overflow-x-auto">
+      <pre className="overflow-x-auto" data-language={language}>
         <code className="text-foreground/80">{code}</code>
       </pre>
     </div>
@@ -45,7 +45,7 @@ export default function LiquidGooeyDocPage() {
   const [isSplit, setIsSplit] = useState(false);
   const [distance, setDistance] = useState(40);
   const [blur, setBlur] = useState(8);
-  const [contrast, setContrast] = useState(20);
+  const contrast = 20;
   const [fillColor, setFillColor] = useState("#6366f1");
 
   const usageCode = `import { Liquid } from "@/components/ui/liquid-gooey";
@@ -294,7 +294,7 @@ export function LiquidGooeyDemo() {
               <tr>
                 <td className="px-4 py-3 font-mono text-foreground font-semibold">fill</td>
                 <td className="px-4 py-3 font-mono text-xs">string</td>
-                <td className="px-4 py-3 font-mono text-xs">"#fff"</td>
+                <td className="px-4 py-3 font-mono text-xs">&quot;#fff&quot;</td>
                 <td className="px-4 py-3">Fill color of the merged liquid silhouette.</td>
               </tr>
               <tr>

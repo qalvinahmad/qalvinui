@@ -18,6 +18,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useLayoutEffect,
 } from "react";
 import { cn } from "@/lib/utils";
 
@@ -205,7 +206,9 @@ export default function TearButton({
   });
 
   const latest = useRef({ onConfirm });
-  latest.current = { onConfirm };
+  useLayoutEffect(() => {
+    latest.current = { onConfirm };
+  });
 
   const hinge = useCallback(() => {
     const rect = rootRef.current?.getBoundingClientRect();
@@ -314,7 +317,7 @@ export default function TearButton({
   );
 
   const tick = useCallback(
-    (now: number) => {
+    function tick(now: number) {
       const s = sim.current;
       s.raf = 0;
       const elapsed = s.last ? Math.min((now - s.last) / 1000, 0.05) : STEP;

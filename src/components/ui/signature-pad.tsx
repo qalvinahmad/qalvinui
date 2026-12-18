@@ -17,6 +17,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useLayoutEffect,
 } from "react";
 import { cn } from "@/lib/utils";
 
@@ -190,7 +191,9 @@ export default function SignaturePad({
   });
 
   const latest = useRef({ onChange });
-  latest.current = { onChange };
+  useLayoutEffect(() => {
+    latest.current = { onChange };
+  });
 
   const context = useCallback(() => {
     const ctx = canvasRef.current?.getContext("2d");
@@ -302,7 +305,7 @@ export default function SignaturePad({
   }, []);
 
   const tick = useCallback(
-    (now: number) => {
+    function tick(now: number) {
       const s = sim.current;
       s.raf = 0;
       const elapsed = s.last ? Math.min((now - s.last) / 1000, 0.05) : STEP;

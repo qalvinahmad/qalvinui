@@ -165,13 +165,21 @@ export function SiteHeader() {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  // Focus input when search opens
-  useEffect(() => {
+  // Reset the query whenever the search opens (adjust state during render).
+  const [wasSearchOpen, setWasSearchOpen] = useState(isSearchOpen);
+  if (isSearchOpen !== wasSearchOpen) {
+    setWasSearchOpen(isSearchOpen);
     if (isSearchOpen) {
-      setTimeout(() => inputRef.current?.focus(), 100);
       setSearchQuery("");
       setSelectedIndex(0);
     }
+  }
+
+  // Focus input when search opens
+  useEffect(() => {
+    if (!isSearchOpen) return;
+    const t = setTimeout(() => inputRef.current?.focus(), 100);
+    return () => clearTimeout(t);
   }, [isSearchOpen]);
 
   // Handle keyboard navigation in search results
@@ -400,7 +408,7 @@ export function SiteHeader() {
                     <div className="px-2 py-1 text-xs font-medium text-muted-foreground">
                       {category}
                     </div>
-                    {items.map((item, index) => {
+                    {items.map((item) => {
                       const Icon = item.icon;
                       const globalIndex = filteredItems.indexOf(item);
                       return (

@@ -19,6 +19,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useLayoutEffect,
 } from "react";
 import { cn } from "@/lib/utils";
 
@@ -284,10 +285,14 @@ export default function UptimeCard({
     last: 0,
     reduceMotion: false,
   });
-  if (sim.current.weights.length !== days) {
-    sim.current.weights = new Float64Array(days).fill(1);
-    sim.current.target = new Float64Array(days).fill(1);
-  }
+  // Resize the per-day buffers when the range changes (after commit; the
+  // simulation only reads them from effects and animation frames).
+  useLayoutEffect(() => {
+    if (sim.current.weights.length !== days) {
+      sim.current.weights = new Float64Array(days).fill(1);
+      sim.current.target = new Float64Array(days).fill(1);
+    }
+  }, [days]);
 
   const end = Date.parse(`${endDate}T00:00:00Z`);
   const dateOf = useCallback(
@@ -315,7 +320,7 @@ export default function UptimeCard({
   }, []);
 
   const tick = useCallback(
-    (now: number) => {
+    function tick(now: number) {
       const s = sim.current;
       s.raf = 0;
       const dt = s.last ? Math.min((now - s.last) / 1000, 1 / 30) : 1 / 60;
@@ -454,11 +459,11 @@ export default function UptimeCard({
       ? "Hover a day to see what happened"
       : `${formatDay(dateOf(shownDay))} · ${describeDay(incidentsOn(services, shownDay))}`;
   // The log keeps showing the last pinned day while it collapses.
-  const lastPinned = useRef<number | null>(null);
-  if (pinned !== null) {
-    lastPinned.current = pinned;
+  const [lastPinned, setLastPinned] = useState<number | null>(null);
+  if (pinned !== null && pinned !== lastPinned) {
+    setLastPinned(pinned);
   }
-  const logDay = pinned ?? lastPinned.current;
+  const logDay = pinned ?? lastPinned;
   const pinnedIncidents = logDay === null ? [] : incidentsOn(services, logDay);
 
   return (

@@ -350,7 +350,7 @@ export default function LiquidGauge({
   }, []);
 
   const tick = useCallback(
-    (now: number) => {
+    function tick(now: number) {
       const s = sim.current;
       s.raf = 0;
       const elapsed = s.last ? Math.min((now - s.last) / 1000, 0.05) : STEP;

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle2,
@@ -9,18 +8,14 @@ import {
   Zap,
   Shield,
   Layers,
-  ChevronRight,
   TrendingUp,
   Star,
-  Users,
   Code2,
   Terminal,
-  ExternalLink,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Switch } from "@/components/ui/switch";
 
 interface TemplateProps {
   primaryColor?: string;

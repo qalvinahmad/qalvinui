@@ -27,6 +27,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import { cn } from "@/lib/utils";
 
@@ -58,6 +59,9 @@ const pretendSend = () =>
   });
 const BUTTON_HEIGHT = 36;
 const APPLE_PLATFORM = /Mac|iPhone|iPad/;
+/** The platform never changes, so there is nothing to subscribe to. */
+const noopSubscribe = () => () => {};
+
 const isMac = () =>
   typeof navigator !== "undefined" && APPLE_PLATFORM.test(navigator.platform);
 
@@ -117,7 +121,12 @@ export default function MorphPopover({
   const id = useId();
   const [phase, setPhase] = useState<Phase>("idle");
   const [value, setValue] = useState("");
-  const [shortcut, setShortcut] = useState("Ctrl");
+  // "Ctrl" on the server and during hydration, then the real platform's key.
+  const shortcut = useSyncExternalStore(
+    noopSubscribe,
+    () => (isMac() ? "⌘" : "Ctrl"),
+    () => "Ctrl"
+  );
   const [size, setSize] = useState<{ idle: number; sent: number } | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -125,12 +134,6 @@ export default function MorphPopover({
   const sentSizer = useRef<HTMLSpanElement>(null);
   const wasOpen = useRef(false);
   const expanded = phase === "open" || phase === "sending";
-
-  useEffect(() => {
-    if (isMac()) {
-      setShortcut("⌘");
-    }
-  }, []);
 
   // The closed shapes are as wide as their content, measured off-screen.
   useLayoutEffect(() => {

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import FlowField from "@/components/ui/flow-field";
 import { InstallTabs } from "@/components/docs/install-tabs";
-import { Sparkles, Layers, Code, Eye } from "lucide-react";
+import { Code, Eye } from "lucide-react";
 
 export default function FlowFieldDocPage() {
   const [tab, setTab] = useState<"preview" | "code">("preview");

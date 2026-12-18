@@ -18,6 +18,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useLayoutEffect,
 } from "react";
 import { cn } from "@/lib/utils";
 
@@ -319,11 +320,15 @@ export default function ActivityTerrain({
     reduceMotion: false,
   });
   const cellsRef = useRef(cells);
-  cellsRef.current = cells;
-  if (sim.current.bumps.length !== cells.length) {
-    sim.current.bumps = new Float64Array(cells.length);
-    sim.current.bumpSpeeds = new Float64Array(cells.length);
-  }
+  // Sync the latest cells into the simulation after commit (refs are not
+  // written during render); layout effects run before the next frame draws.
+  useLayoutEffect(() => {
+    cellsRef.current = cells;
+    if (sim.current.bumps.length !== cells.length) {
+      sim.current.bumps = new Float64Array(cells.length);
+      sim.current.bumpSpeeds = new Float64Array(cells.length);
+    }
+  }, [cells]);
 
   // How tall each column stands right now: the rise travels as a wave out
   // from the origin, and each column overshoots a touch as it lands.
@@ -545,7 +550,7 @@ export default function ActivityTerrain({
   }, []);
 
   const tick = useCallback(
-    (now: number) => {
+    function tick(now: number) {
       const s = sim.current;
       s.raf = 0;
       const dt = s.last ? Math.min((now - s.last) / 1000, 1 / 30) : 1 / 60;

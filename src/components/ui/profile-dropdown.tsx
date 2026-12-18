@@ -43,6 +43,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  useEffectEvent,
 } from "react";
 import { cn } from "@/lib/utils";
 
@@ -648,7 +649,9 @@ export default function ProfileDropdown({
   const mainRef = useRef<HTMLDivElement>(null);
   const accountsRef = useRef<HTMLDivElement>(null);
   const phaseRef = useRef<Phase>("closed");
-  phaseRef.current = phase;
+  useLayoutEffect(() => {
+    phaseRef.current = phase;
+  });
   const openIntent = useRef<{
     focus: "first" | "last" | "menu";
     resume: boolean;
@@ -728,8 +731,8 @@ export default function ProfileDropdown({
 
   // Opening: size the clip to the trigger, then spring it out to the menu.
   // A keyboard open skips straight to the end.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: runs once per open
-  useLayoutEffect(() => {
+  // Runs once per open (keyed on openSeq below); reads the latest state.
+  const onOpened = useEffectEvent(() => {
     const trigger = triggerRef.current;
     const main = mainRef.current;
     if (openSeq === 0 || phaseRef.current !== "open" || !trigger || !main) {
@@ -758,11 +761,13 @@ export default function ProfileDropdown({
       menu: main.querySelector<HTMLElement>("[role=menu]"),
     };
     targets[openIntent.current.focus]?.focus({ preventScroll: true });
+  });
+  useLayoutEffect(() => {
+    onOpened();
   }, [openSeq]);
 
   // Switching pages: push sideways and spring the height to the new page.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: keyed on page
-  useEffect(() => {
+  const onPageChanged = useEffectEvent(() => {
     const el = pageEl(page);
     if (phaseRef.current !== "open" || !el) {
       return;
@@ -789,45 +794,48 @@ export default function ProfileDropdown({
         preventScroll: true,
       });
     }
+  });
+  useEffect(() => {
+    onPageChanged();
   }, [page]);
 
   // Keep the height in step if a page's content changes size while open.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: observers read refs
+  const onPagesResized = useEffectEvent(() => {
+    const el = pageEl(page);
+    if (!el || phaseRef.current !== "open") {
+      return;
+    }
+    const next = el.offsetHeight;
+    if (Math.abs(next - targetH.current) < 0.5) {
+      return;
+    }
+    targetH.current = next;
+    animate(h, next, reduced ? INSTANT : SPRING);
+  });
   useEffect(() => {
     if (phase !== "open") {
       return;
     }
-    const observer = new ResizeObserver(() => {
-      const el = pageEl(page);
-      if (!el || phaseRef.current !== "open") {
-        return;
-      }
-      const next = el.offsetHeight;
-      if (Math.abs(next - targetH.current) < 0.5) {
-        return;
-      }
-      targetH.current = next;
-      animate(h, next, reduced ? INSTANT : SPRING);
-    });
+    const observer = new ResizeObserver(() => onPagesResized());
     for (const el of [mainRef.current, accountsRef.current]) {
       if (el) {
         observer.observe(el);
       }
     }
     return () => observer.disconnect();
-  }, [phase, page]);
+  }, [phase]);
 
   // A press anywhere outside closes, with the morph.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: closeMenu reads refs
+  const onOutsidePress = useEffectEvent((event: globalThis.PointerEvent) => {
+    if (!wrapperRef.current?.contains(event.target as Node)) {
+      closeMenu("pointer", false);
+    }
+  });
   useEffect(() => {
     if (phase !== "open") {
       return;
     }
-    const onDown = (event: globalThis.PointerEvent) => {
-      if (!wrapperRef.current?.contains(event.target as Node)) {
-        closeMenu("pointer", false);
-      }
-    };
+    const onDown = (event: globalThis.PointerEvent) => onOutsidePress(event);
     document.addEventListener("pointerdown", onDown, true);
     return () => document.removeEventListener("pointerdown", onDown, true);
   }, [phase]);

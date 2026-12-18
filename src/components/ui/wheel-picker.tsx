@@ -26,6 +26,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useLayoutEffect,
 } from "react";
 import { cn } from "@/lib/utils";
 
@@ -151,7 +152,9 @@ export default function WheelPicker({
   // column changed in the meantime, merging into that render's `value`
   // would undo it, so merge into the latest selection instead.
   const latestValue = useRef(value);
-  latestValue.current = value;
+  useLayoutEffect(() => {
+    latestValue.current = value;
+  });
 
   const select = (columnId: string, optionValue: string) => {
     const current = latestValue.current;
@@ -439,7 +442,9 @@ function WheelColumnView({
   // reads the latest props through a ref, so a re-render mid-scroll (the
   // drum crossing a row) can't drop the pending settle.
   const wheel = useRef({ loop, count, goTo, clampIndex });
-  wheel.current = { loop, count, goTo, clampIndex };
+  useLayoutEffect(() => {
+    wheel.current = { loop, count, goTo, clampIndex };
+  });
   useEffect(() => {
     const node = columnRef.current;
     if (!node) {

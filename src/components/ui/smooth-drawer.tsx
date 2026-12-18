@@ -114,12 +114,13 @@ const fadeVariants = {
 
 function RollingAmount({ value, format }: { value: number; format: string }) {
   const reduceMotion = useReducedMotion();
-  const previous = useRef(value);
-  const direction = value >= previous.current ? 1 : -1;
-
-  useEffect(() => {
-    previous.current = value;
-  }, [value]);
+  // Roll direction relative to the previous value (adjusted during render).
+  const [previous, setPrevious] = useState(value);
+  const [direction, setDirection] = useState(1);
+  if (value !== previous) {
+    setPrevious(value);
+    setDirection(value > previous ? 1 : -1);
+  }
 
   const chars = format.split("");
 
@@ -278,10 +279,9 @@ export default function SmoothDrawer({
   return (
     <Drawer
       activeSnapPoint={snapPoints[expanded ? 1 : 0]}
-      fadeFromIndex={0}
       onOpenChange={handleOpenChange}
       open={isOpen}
-      setActiveSnapPoint={(point: any) => setSnap(point === 1)}
+      setActiveSnapPoint={(point: string | number | null) => setSnap(point === 1)}
       snapPoints={snapPoints}
     >
       <DrawerTrigger asChild>

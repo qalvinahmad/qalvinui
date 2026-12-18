@@ -19,11 +19,15 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import { cn } from "@/lib/utils";
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 const STROKE = 1.5;
+/** The platform never changes, so there is nothing to subscribe to. */
+const noopSubscribe = () => () => {};
+
 const APPLE_PLATFORM = /Mac|iPhone|iPad/;
 
 type Phase = "idle" | "pending" | "done";
@@ -85,7 +89,12 @@ export default function UndoButton({
   const [phase, setPhase] = useState<Phase>("idle");
   const [seconds, setSeconds] = useState(Math.ceil(duration / 1000));
   const [width, setWidth] = useState<number>();
-  const [isMac, setIsMac] = useState(true);
+  // ⌘ on the server and during hydration, then the real platform.
+  const isMac = useSyncExternalStore(
+    noopSubscribe,
+    () => APPLE_PLATFORM.test(navigator.platform),
+    () => true
+  );
   const reduceMotion = useReducedMotion();
 
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -96,11 +105,9 @@ export default function UndoButton({
   const remainingRef = useRef(1);
 
   const callbacks = useRef({ onAction, onCommit, onUndo });
-  callbacks.current = { onAction, onCommit, onUndo };
-
   useEffect(() => {
-    setIsMac(APPLE_PLATFORM.test(navigator.platform));
-  }, []);
+    callbacks.current = { onAction, onCommit, onUndo };
+  });
 
   // The button's width follows its label, so the pill grows into
   // "Archived | Undo 5" instead of jumping.
@@ -157,7 +164,6 @@ export default function UndoButton({
     elapsedRef.current = 0;
     remainingRef.current = 1;
     paint();
-    setSeconds(Math.ceil(duration / 1000));
 
     let frame = 0;
     let last = performance.now();
@@ -211,6 +217,7 @@ export default function UndoButton({
 
   const handleClick = () => {
     if (phase === "idle") {
+      setSeconds(Math.ceil(duration / 1000));
       setPhase("pending");
       callbacks.current.onAction?.();
     } else if (phase === "pending") {

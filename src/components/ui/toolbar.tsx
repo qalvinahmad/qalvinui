@@ -965,9 +965,13 @@ export function Toolbar({
   const fromSize = useRef<{ w: number; h: number } | null>(null);
   const mountedRef = useRef(false);
   const edgeRef = useRef(edge);
-  edgeRef.current = edge;
+  useLayoutEffect(() => {
+    edgeRef.current = edge;
+  });
   const reducedRef = useRef(reduced);
-  reducedRef.current = reduced;
+  useLayoutEffect(() => {
+    reducedRef.current = reduced;
+  });
 
   const cx = useMotionValue(0);
   const cy = useMotionValue(0);
@@ -996,7 +1000,9 @@ export function Toolbar({
     }
   };
   const selectRef = useRef(select);
-  selectRef.current = select;
+  useLayoutEffect(() => {
+    selectRef.current = select;
+  });
 
   const shortcutMap = useMemo(() => {
     const map = new Map<string, string>();
@@ -1008,7 +1014,9 @@ export function Toolbar({
     return map;
   }, [leaves]);
   const keysRef = useRef({ shortcutMap, shortcuts });
-  keysRef.current = { shortcutMap, shortcuts };
+  useLayoutEffect(() => {
+    keysRef.current = { shortcutMap, shortcuts };
+  });
 
   // Single-key shortcuts. Keyboard actions never animate.
   useEffect(() => {

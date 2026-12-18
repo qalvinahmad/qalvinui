@@ -20,6 +20,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import { cn } from "@/lib/utils";
 
@@ -45,6 +46,16 @@ interface CommandButtonProps extends ComponentProps<"button"> {
 }
 
 const APPLE_PLATFORM = /mac|iphone|ipad|ipod/i;
+
+/** The platform never changes, so there is nothing to subscribe to. */
+const noopSubscribe = () => () => {};
+
+const readIsMac = () => {
+  const platform =
+    (navigator as Navigator & { userAgentData?: { platform?: string } })
+      .userAgentData?.platform ?? navigator.platform;
+  return APPLE_PLATFORM.test(platform);
+};
 const MODIFIERS = new Set<Modifier>(["mod", "ctrl", "alt", "shift"]);
 
 const parseShortcut = (shortcut: string): ParsedShortcut => {
@@ -191,25 +202,26 @@ export default function CommandButton({
   ...props
 }: CommandButtonProps) {
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const [isMac, setIsMac] = useState(true);
-  const [platformKnown, setPlatformKnown] = useState(false);
+  // null on the server and during hydration, then the real platform.
+  const platformIsMac = useSyncExternalStore(
+    noopSubscribe,
+    readIsMac,
+    () => null
+  );
+  const isMac = platformIsMac ?? true;
+  const platformKnown = platformIsMac !== null;
   const [held, setHeld] = useState<{ modifiers: Modifier[]; key: boolean }>({
     modifiers: [],
     key: false,
   });
   const parsed = parseShortcut(shortcut);
   const parsedRef = useRef(parsed);
-  parsedRef.current = parsed;
+  useEffect(() => {
+    parsedRef.current = parsed;
+  });
 
   // The platform is unknown on the server, so the caps render invisible and
   // fade in once it is read, instead of swapping ⌘ for Ctrl in view.
-  useEffect(() => {
-    const platform =
-      (navigator as Navigator & { userAgentData?: { platform?: string } })
-        .userAgentData?.platform ?? navigator.platform;
-    setIsMac(APPLE_PLATFORM.test(platform));
-    setPlatformKnown(true);
-  }, []);
 
   useEffect(() => {
     if (!global) {

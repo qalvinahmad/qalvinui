@@ -378,6 +378,9 @@ function useStepTimes(steps: AgentStep[]) {
       }
     }
     if (changed) {
+      // Wall-clock timestamps are taken when a status change commits; reading
+      // the clock during render would be impure, so this has to live here.
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- syncs from the external clock, guarded by `changed`
       setTimes(finished);
     }
   }, [steps, times]);

@@ -32,6 +32,7 @@ import {
   useId,
   useRef,
   useState,
+  useLayoutEffect,
 } from "react";
 import { cn } from "@/lib/utils";
 
@@ -171,9 +172,13 @@ export default function MarkingMenu({
 
   // Live mirrors for pointer handlers, which must not wait for a render.
   const openRef = useRef(open);
-  openRef.current = open;
+  useLayoutEffect(() => {
+    openRef.current = open;
+  });
   const selectedRef = useRef(selected);
-  selectedRef.current = selected;
+  useLayoutEffect(() => {
+    selectedRef.current = selected;
+  });
 
   // The highlight swings round to the picked slice on a spring, always the
   // short way.
@@ -281,7 +286,7 @@ export default function MarkingMenu({
   );
 
   // The stroke the pointer leaves while pressed, eaten from its tail.
-  const drawTrail = useCallback(() => {
+  const drawTrail = useCallback(function drawTrail() {
     trailFrame.current = 0;
     const now = performance.now();
     const points = trailPoints.current;

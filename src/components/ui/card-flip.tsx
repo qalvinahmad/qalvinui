@@ -20,6 +20,7 @@ import {
   useId,
   useRef,
   useState,
+  useLayoutEffect,
 } from "react";
 import { cn } from "@/lib/utils";
 
@@ -194,7 +195,9 @@ export default function CardFlip({
 
   // Latest props for the imperative handlers.
   const latest = useRef({ axis, isFlipped, isControlled, onFlippedChange });
-  latest.current = { axis, isFlipped, isControlled, onFlippedChange };
+  useLayoutEffect(() => {
+    latest.current = { axis, isFlipped, isControlled, onFlippedChange };
+  });
   const backVisibleRef = useRef(backVisible);
 
   const render = useCallback(() => {
@@ -230,7 +233,7 @@ export default function CardFlip({
   }, []);
 
   const step = useCallback(
-    (now: number) => {
+    function step(now: number) {
       const s = sim.current;
       const dt = Math.min(0.05, (now - s.last) / 1000);
       s.last = now;

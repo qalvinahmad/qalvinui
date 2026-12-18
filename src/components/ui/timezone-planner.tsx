@@ -28,6 +28,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useLayoutEffect,
 } from "react";
 import { cn } from "@/lib/utils";
 
@@ -494,13 +495,17 @@ export default function TimezonePlanner({
   const lastRef = useRef(0);
   const glideRef = useRef<ReturnType<typeof animate> | null>(null);
   const onChangeRef = useRef(onChange);
-  onChangeRef.current = onChange;
+  useLayoutEffect(() => {
+    onChangeRef.current = onChange;
+  });
 
   // Offsets depend on the day (DST) and "now" on the clock, so both wait for
   // the browser rather than differ between server and client.
   const dateKey = date?.getTime();
   const peopleRef = useRef(people);
-  peopleRef.current = people;
+  useLayoutEffect(() => {
+    peopleRef.current = people;
+  });
   // Keyed on the zones, so a new array with the same people doesn't rebuild.
   const zonesKey = people.map((person) => person.timeZone).join("|");
   // biome-ignore lint/correctness/useExhaustiveDependencies: rebuilds when the zones change, not the array

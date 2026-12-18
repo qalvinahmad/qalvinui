@@ -3,7 +3,7 @@
 import { useState } from "react";
 import CardStack from "@/components/ui/card-stack";
 import { InstallTabs } from "@/components/docs/install-tabs";
-import { Sparkles, Layers, Code, Eye } from "lucide-react";
+import { Code, Eye } from "lucide-react";
 
 export default function CardStackDocPage() {
   const [tab, setTab] = useState<"preview" | "code">("preview");

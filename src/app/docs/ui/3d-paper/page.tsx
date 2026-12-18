@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ThreeDPaper, ThreeDPaperVariant } from "@/components/ui/three-d-paper";
 import { InstallTabs } from "@/components/docs/install-tabs";
-import { Eye, Code, FileText, Sparkles, Award } from "lucide-react";
+import { Eye, Code, Award } from "lucide-react";
 
 export default function ThreeDPaperDocPage() {
   const [tab, setTab] = useState<"preview" | "code">("preview");

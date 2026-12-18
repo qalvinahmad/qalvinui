@@ -151,6 +151,8 @@ interface Preview {
   y: number;
   /** Opens under the chip when there is no room above it on screen. */
   below: boolean;
+  /** Card width, measured against the container when the preview is placed. */
+  width: number;
 }
 
 /**
@@ -256,6 +258,7 @@ export default function AICitations({
         ? rect.bottom - (root?.top ?? 0) + 8
         : rect.top - (root?.top ?? 0) - 8,
       below,
+      width,
     };
   };
 
@@ -402,10 +405,7 @@ export default function AICitations({
                 // card's bottom when it hangs above, its top when below.
                 // Either way it grows from there, toward the chip.
                 transformOrigin: "50% 0%",
-                width: Math.min(
-                  CARD_WIDTH,
-                  rootRef.current?.offsetWidth ?? CARD_WIDTH
-                ),
+                width: preview.width,
               }}
               transition={{
                 opacity: { duration: 0.14, ease: EASE_OUT },

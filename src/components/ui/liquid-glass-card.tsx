@@ -759,11 +759,17 @@ export function NowPlaying({
 
   // Read through refs so the loop is set up once and never restarted.
   const listRef = React.useRef(list);
-  listRef.current = list;
+  React.useLayoutEffect(() => {
+    listRef.current = list;
+  });
   const trackIndexRef = React.useRef(trackIndex);
-  trackIndexRef.current = trackIndex;
+  React.useLayoutEffect(() => {
+    trackIndexRef.current = trackIndex;
+  });
   const onTrackChangeRef = React.useRef(onTrackChange);
-  onTrackChangeRef.current = onTrackChange;
+  React.useLayoutEffect(() => {
+    onTrackChangeRef.current = onTrackChange;
+  });
 
   const loadTrack = React.useCallback((index: number) => {
     const all = listRef.current;

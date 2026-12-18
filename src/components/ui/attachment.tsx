@@ -1,6 +1,6 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
-import { Paperclip, FileText, Download, X } from "lucide-react";
+import { FileText, Download, X } from "lucide-react";
 
 export interface AttachmentProps extends React.HTMLAttributes<HTMLDivElement> {
   filename: string;

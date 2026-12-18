@@ -27,6 +27,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useLayoutEffect,
 } from "react";
 import { cn } from "@/lib/utils";
 
@@ -76,7 +77,9 @@ export function AddToCartButton({
   const reduceMotion = Boolean(useReducedMotion());
 
   const valueRef = useRef(value);
-  valueRef.current = value;
+  useLayoutEffect(() => {
+    valueRef.current = value;
+  });
   const holdRef = useRef<ReturnType<typeof setTimeout>>(undefined);
   // A touch press waiting to turn out a tap, a hold, or the start of a scroll.
   const touchRef = useRef<number | null>(null);
@@ -142,7 +145,7 @@ export function AddToCartButton({
     }
   };
 
-  const startHold = (delta: number) => (event: PointerEvent) => {
+  const startHold = (delta: number, event: PointerEvent) => {
     if (event.button !== 0) {
       return;
     }
@@ -274,7 +277,7 @@ export function AddToCartButton({
               onClick={keyStep(-1)}
               onLostPointerCapture={stopHold}
               onPointerCancel={stopHold}
-              onPointerDown={startHold(-1)}
+              onPointerDown={(event) => startHold(-1, event)}
               onPointerUp={endPress}
               transition={fade}
               type="button"
@@ -321,7 +324,7 @@ export function AddToCartButton({
               onClick={keyStep(1)}
               onLostPointerCapture={stopHold}
               onPointerCancel={stopHold}
-              onPointerDown={startHold(1)}
+              onPointerDown={(event) => startHold(1, event)}
               onPointerUp={endPress}
               ref={plusRef}
               type="button"
@@ -498,11 +501,14 @@ export default function CartButton({
     summary = `Subtotal · ${count} ${count === 1 ? "item" : "items"}`;
   }
 
-  const lastTotal = useRef(total);
-  const direction = total >= lastTotal.current ? 1 : -1;
-  useEffect(() => {
-    lastTotal.current = total;
-  }, [total]);
+  // Which way the total rolls: compared with the previous total (adjusted
+  // during render, so the very render that shows the new total knows it).
+  const [lastTotal, setLastTotal] = useState(total);
+  const [direction, setDirection] = useState(1);
+  if (total !== lastTotal) {
+    setLastTotal(total);
+    setDirection(total > lastTotal ? 1 : -1);
+  }
 
   return (
     <div

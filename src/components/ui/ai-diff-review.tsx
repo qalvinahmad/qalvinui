@@ -256,14 +256,16 @@ const LINE_SIGNS: Record<DiffLine["type"], string> = {
 };
 
 function Hunk({ hunk }: { hunk: DiffHunk }) {
-  let number = hunk.start;
+  // New-file line numbers: removed lines have none, every other line counts.
+  const lineNumbers: (number | null)[] = [];
+  let next = hunk.start;
+  for (const line of hunk.lines) {
+    lineNumbers.push(line.type === "remove" ? null : next++);
+  }
   return (
     <div className="py-1">
       {hunk.lines.map((line, index) => {
-        const lineNumber = line.type === "remove" ? null : number;
-        if (line.type !== "remove") {
-          number += 1;
-        }
+        const lineNumber = lineNumbers[index];
         return (
           <motion.div
             animate={{ opacity: 1, y: 0 }}

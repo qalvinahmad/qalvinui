@@ -146,16 +146,13 @@ function useTweened(target: number, duration = 450) {
     const reduce = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (reduce) {
-      valueRef.current = target;
-      setValue(target);
-      return;
-    }
+    // With reduced motion the tween completes on the very first frame.
+    const dur = reduce ? 0 : duration;
     fromRef.current = valueRef.current;
     const start = performance.now();
     let frame = 0;
     const step = (now: number) => {
-      const t = Math.min(1, (now - start) / duration);
+      const t = dur <= 0 ? 1 : Math.min(1, (now - start) / dur);
       const eased = 1 - (1 - t) ** 3;
       valueRef.current = fromRef.current + (target - fromRef.current) * eased;
       setValue(valueRef.current);

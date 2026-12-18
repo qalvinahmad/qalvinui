@@ -11,17 +11,13 @@ import {
   AlertCircle,
   CornerUpLeft,
   Trash2,
-  ChevronDown,
   ArrowDown,
   Users,
-  Shield,
-  MoreVertical,
   Forward,
 } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 
 export type MemberId = "maya" | "jordan" | "alex" | "you";
@@ -396,7 +392,7 @@ export function ChatBlock() {
             </div>
           </div>
         ) : (
-          messages.map((msg, index) => {
+          messages.map((msg) => {
             const isMe = msg.author === "you";
             const member = CHAT_MEMBERS[msg.author];
             const repliedMessage = msg.replyTo

@@ -8,7 +8,8 @@ import {
   useMemo,
   useRef,
   useState,
-  type CSSProperties
+  useSyncExternalStore,
+  type CSSProperties,
 } from 'react';
 import {
   createCycle,
@@ -76,41 +77,39 @@ function detectTheme(): 'dark' | 'light' {
   return 'dark';
 }
 
+function subscribeTheme(onChange: () => void): () => void {
+  const mql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  mql?.addEventListener('change', onChange);
+
+  let mo: MutationObserver | null = null;
+  if (typeof MutationObserver !== 'undefined') {
+    mo = new MutationObserver(onChange);
+    mo.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class', 'style', 'data-theme']
+    });
+  }
+
+  return () => {
+    mql?.removeEventListener('change', onChange);
+    mo?.disconnect();
+  };
+}
+
 function useResolvedTheme(theme: ImageGenerationTheme): 'dark' | 'light' {
-  const [resolved, setResolved] = useState<'dark' | 'light'>(() => {
-    if (theme !== 'auto') return theme;
-    return detectTheme();
-  });
+  const detected = useSyncExternalStore(subscribeTheme, detectTheme, () => 'dark' as const);
+  return theme === 'auto' ? detected : theme;
+}
 
-  useEffect(() => {
-    if (theme !== 'auto') {
-      setResolved(theme);
-      return;
-    }
-    if (typeof window === 'undefined') return;
-
-    const update = (): void => setResolved(detectTheme());
-    update();
-
-    const mql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-    mql?.addEventListener('change', update);
-
-    let mo: MutationObserver | null = null;
-    if (typeof document !== 'undefined' && typeof MutationObserver !== 'undefined') {
-      mo = new MutationObserver(update);
-      mo.observe(document.documentElement, {
-        attributes: true,
-        attributeFilter: ['class', 'style', 'data-theme']
-      });
-    }
-
-    return () => {
-      mql?.removeEventListener('change', update);
-      mo?.disconnect();
-    };
-  }, [theme]);
-
-  return resolved;
+function resolveInitialDelayMs(
+  delay: number | readonly [number, number] | null | undefined
+): number | undefined {
+  if (delay == null) return undefined;
+  if (typeof delay === 'number') return Math.max(0, delay) * 1000;
+  const [min, max] = delay;
+  const lo = Math.max(0, Math.min(min, max));
+  const hi = Math.max(0, Math.max(min, max));
+  return (lo + Math.random() * (hi - lo)) * 1000;
 }
 
 function normaliseImages(input: string | string[] | undefined): string[] {
@@ -175,6 +174,20 @@ export const ImageGeneration = forwardRef<ImageGenerationHandle, ImageGeneration
   // pixel preset is swapped onto the instance for the churn's duration and
   // the authored preset is restored once the next image is fully visible.
   const [regenPresetName, setRegenPresetName] = useState<ImageGenerationPreset | null>(null);
+
+  const resolvedTheme = useResolvedTheme(theme);
+  const presetMode = useMemo(() => PRESETS[preset].modes[resolvedTheme], [preset, resolvedTheme]);
+  // Effective background colour (override > preset). Drives both the wrapper's
+  // CSS background and the shader's `u_cardBg` uniform so contrast logic in
+  // the shader stays in sync with the actual host card surface.
+  const cardBg = cardBgProp ?? presetMode.cardBg;
+
+  // Live refs for the imperative `triggerRegenerate` (its handle is created
+  // once with empty deps, so it must read current values through refs).
+  const presetModeRef = useRef(presetMode);
+  const presetRef = useRef(preset);
+  const resolvedThemeRef = useRef(resolvedTheme);
+  const pausedRef = useRef(paused);
 
   useImperativeHandle(
     forwardedRef,
@@ -241,23 +254,6 @@ export const ImageGeneration = forwardRef<ImageGenerationHandle, ImageGeneration
     excludeSrcsRef.current = excludeSrcs;
   }, [excludeSrcs]);
 
-  const resolvedTheme = useResolvedTheme(theme);
-  const presetMode = useMemo(() => PRESETS[preset].modes[resolvedTheme], [preset, resolvedTheme]);
-  // Effective background colour (override > preset). Drives both the wrapper's
-  // CSS background and the shader's `u_cardBg` uniform so contrast logic in
-  // the shader stays in sync with the actual host card surface.
-  const cardBg = cardBgProp ?? presetMode.cardBg;
-
-  // Live refs for the imperative `triggerRegenerate` (its handle is created
-  // once with empty deps, so it must read current values through refs).
-  const presetModeRef = useRef(presetMode);
-  presetModeRef.current = presetMode;
-  const presetRef = useRef(preset);
-  presetRef.current = preset;
-  const resolvedThemeRef = useRef(resolvedTheme);
-  resolvedThemeRef.current = resolvedTheme;
-  const pausedRef = useRef(paused);
-  pausedRef.current = paused;
 
   // Normalised image pool + refs holding the latest cycle inputs so the
   // mount-only lifecycle effect can read them when constructing the cycle.
@@ -268,26 +264,20 @@ export const ImageGeneration = forwardRef<ImageGenerationHandle, ImageGeneration
   const revealDelayRangeRef = useRef(revealDelayRange);
   const revealHoldMsRef = useRef(revealHoldMs);
   const revealFadeOutMsRef = useRef(revealFadeOutMs);
-  imagesArrRef.current = imagesArr;
-  revealDelayRangeRef.current = revealDelayRange;
-  revealHoldMsRef.current = revealHoldMs;
-  revealFadeOutMsRef.current = revealFadeOutMs;
 
-  // Resolve `revealInitialDelay` into a stable ms value at mount time.
-  // Range tuples randomise ONCE here so re-renders never reseed the value.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: intentional one-shot resolution at mount
-  const initialDelayMsRef = useRef<number | undefined>(
-    useMemo(() => {
-      if (revealInitialDelay == null) return undefined;
-      if (typeof revealInitialDelay === 'number') {
-        return Math.max(0, revealInitialDelay) * 1000;
-      }
-      const [min, max] = revealInitialDelay;
-      const lo = Math.max(0, Math.min(min, max));
-      const hi = Math.max(0, Math.max(min, max));
-      return (lo + Math.random() * (hi - lo)) * 1000;
-    }, [])
-  );
+  // Sync the latest render values into the refs after commit (refs must not be
+  // written during render). Declared before the lifecycle layout effect so it
+  // always sees current values.
+  useLayoutEffect(() => {
+    presetModeRef.current = presetMode;
+    presetRef.current = preset;
+    resolvedThemeRef.current = resolvedTheme;
+    pausedRef.current = paused;
+    imagesArrRef.current = imagesArr;
+    revealDelayRangeRef.current = revealDelayRange;
+    revealHoldMsRef.current = revealHoldMs;
+    revealFadeOutMsRef.current = revealFadeOutMs;
+  });
 
   // Lifecycle: create instance + reveal on mount, destroy on unmount.
   // biome-ignore lint/correctness/useExhaustiveDependencies: stable lifecycle effect; preset / theme syncs handled separately
@@ -354,7 +344,9 @@ export const ImageGeneration = forwardRef<ImageGenerationHandle, ImageGeneration
       delayRange: revealDelayRangeRef.current,
       holdMs: revealHoldMsRef.current,
       fadeOutMs: revealFadeOutMsRef.current,
-      initialDelayMs: initialDelayMsRef.current,
+      // Resolved once per mount; range tuples randomise here so re-renders
+      // never reseed the value.
+      initialDelayMs: resolveInitialDelayMs(revealInitialDelay),
       onPhase: (e) => {
         // A fully-visible image ends any regenerate churn — restore the
         // preset palette / consumer-provided colors and the authored preset.
@@ -467,6 +459,7 @@ export const ImageGeneration = forwardRef<ImageGenerationHandle, ImageGeneration
       if (i) destroyInstance(i);
       instanceRef.current = null;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- mount-only lifecycle of the imperative WebGL instance; prop changes are applied by the sync effects below
   }, []);
 
   // Sync preset/theme to the instance + force a one-shot repaint so paused

@@ -33,6 +33,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import { cn } from "@/lib/utils";
 
@@ -422,15 +423,16 @@ const readSelection = (
   return to - from < 2 ? null : { p, start: from, end: to };
 };
 
+/** The platform never changes, so there is nothing to subscribe to. */
+const noopSubscribe = () => () => {};
+
 /** ⌘ on Apple devices, Ctrl elsewhere. Starts as ⌘ so the server render matches. */
 const useModKey = () => {
-  const [mod, setMod] = useState("⌘");
-  useEffect(() => {
-    if (!APPLE.test(navigator.userAgent)) {
-      setMod("Ctrl ");
-    }
-  }, []);
-  return mod;
+  return useSyncExternalStore(
+    noopSubscribe,
+    () => (APPLE.test(navigator.userAgent) ? "⌘" : "Ctrl "),
+    () => "⌘"
+  );
 };
 
 const stepDelay = (op: Op) => {
@@ -534,12 +536,18 @@ export default function AIInlineEdit({
     if (phase !== "streaming") {
       return;
     }
-    if (reduceMotion || head >= ops.length) {
-      setHead(ops.length);
-      setPhase("review");
-      return;
-    }
-    const id = setTimeout(() => setHead((h) => h + 1), stepDelay(ops[head]));
+    // Every step (including the final one that flips to review) happens in a
+    // timer callback; with reduced motion the whole diff lands on the next tick.
+    const finished = reduceMotion || head + 1 >= ops.length;
+    const delay = reduceMotion || head >= ops.length ? 0 : stepDelay(ops[head]);
+    const id = setTimeout(() => {
+      if (finished) {
+        setHead(ops.length);
+        setPhase("review");
+      } else {
+        setHead(head + 1);
+      }
+    }, delay);
     return () => clearTimeout(id);
   }, [phase, head, ops, reduceMotion]);
 

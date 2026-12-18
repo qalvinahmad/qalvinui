@@ -22,6 +22,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useLayoutEffect,
 } from "react";
 import { cn } from "@/lib/utils";
 
@@ -677,6 +678,7 @@ const RailCard = ({
         {item.image ? (
           <div className={cn(LAYER_CLASS, "[--rail-depth:8%]")}>
             {/* biome-ignore lint/performance/noImgElement: a plain img keeps the component free of next/image config */}
+            {/* eslint-disable-next-line @next/next/no-img-element -- distributed component: arbitrary image hosts would need next/image remotePatterns in every consumer app */}
             <img
               alt={item.imageAlt ?? ""}
               className="h-full w-full object-cover"
@@ -823,7 +825,9 @@ function useMomentumRail(
     caught: false,
   });
   const onIndexRef = useRef(onIndex);
-  onIndexRef.current = onIndex;
+  useLayoutEffect(() => {
+    onIndexRef.current = onIndex;
+  });
 
   // Write a virtual position: the in-range part scrolls natively, the rest
   // becomes a damped translate on the track (the rubber band).
@@ -857,7 +861,7 @@ function useMomentumRail(
   );
 
   const step = useCallback(
-    (now: number) => {
+    function step(now: number) {
       const s = state.current;
       const dt = Math.min((now - s.last) / 1000, 1 / 30);
       s.last = now;

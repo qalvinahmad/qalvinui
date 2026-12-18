@@ -180,6 +180,7 @@ function SeatAvatar({ seat, index }: { seat: Seat; index: number }) {
   if (seat.avatarUrl) {
     return (
       // biome-ignore lint/performance/noImgElement: plain <img> keeps the component framework-agnostic and works with any avatar host.
+      // eslint-disable-next-line @next/next/no-img-element -- distributed component: avatars come from arbitrary hosts (no next/image config needed)
       <img
         alt=""
         className={cn(base, "bg-zinc-100 object-cover dark:bg-zinc-800")}

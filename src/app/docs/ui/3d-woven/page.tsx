@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { ThreeDWoven, WovenCloth } from "@/components/ui/three-d-woven";
+import { ThreeDWoven } from "@/components/ui/three-d-woven";
 import { InstallTabs } from "@/components/docs/install-tabs";
-import { Eye, Code, Sparkles, Feather } from "lucide-react";
+import { Eye, Code } from "lucide-react";
 
 export default function ThreeDWovenDocPage() {
   const [tab, setTab] = useState<"preview" | "code">("preview");

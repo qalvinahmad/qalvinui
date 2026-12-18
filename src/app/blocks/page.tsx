@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -10,18 +10,12 @@ import {
   Maximize,
   Minimize2,
   RotateCw,
-  LayoutDashboard,
-  Settings,
-  Users,
-  FileText,
-  PieChart,
   Copy,
   Check,
   CreditCard,
   Sparkles,
   Lock,
   UserPlus,
-  Compass,
   Layers,
   MessageSquare,
 } from "lucide-react";
@@ -264,10 +258,10 @@ export default function BlocksPage() {
                 </div>
                 <div className="flex items-center gap-2 pl-2">
                   <button
-                    onClick={() => copyToClipboard("npx @alvinahmad/ui add shining-text", "shining-cmd")}
+                    onClick={() => copyToClipboard("npx @alvinahmad/qalvinui add shining-text", "shining-cmd")}
                     className="inline-flex items-center gap-2 rounded-md border bg-muted/50 px-3 py-1.5 text-xs text-muted-foreground font-mono hover:bg-muted/80 transition-colors cursor-pointer"
                   >
-                    <span className="text-foreground">{">_"}</span> npx @alvinahmad/ui add shining-text
+                    <span className="text-foreground">{">_"}</span> npx @alvinahmad/qalvinui add shining-text
                     {copiedId === "shining-cmd" ? (
                       <Check className="h-3.5 w-3.5 text-emerald-500" />
                     ) : (
@@ -382,10 +376,10 @@ export default function BlocksPage() {
                 </div>
                 <div className="flex items-center gap-2 pl-2">
                   <button
-                    onClick={() => copyToClipboard("npx @alvinahmad/ui add interactive-checkout", "checkout-cmd")}
+                    onClick={() => copyToClipboard("npx @alvinahmad/qalvinui add interactive-checkout", "checkout-cmd")}
                     className="inline-flex items-center gap-2 rounded-md border bg-muted/50 px-3 py-1.5 text-xs text-muted-foreground font-mono hover:bg-muted/80 transition-colors cursor-pointer"
                   >
-                    <span className="text-foreground">{">_"}</span> npx @alvinahmad/ui add interactive-checkout
+                    <span className="text-foreground">{">_"}</span> npx @alvinahmad/qalvinui add interactive-checkout
                     {copiedId === "checkout-cmd" ? (
                       <Check className="h-3.5 w-3.5 text-emerald-500" />
                     ) : (
@@ -500,10 +494,10 @@ export default function BlocksPage() {
                 </div>
                 <div className="flex items-center gap-2 pl-2">
                   <button
-                    onClick={() => copyToClipboard("npx @alvinahmad/ui add thinking-orb", "orb-cmd")}
+                    onClick={() => copyToClipboard("npx @alvinahmad/qalvinui add thinking-orb", "orb-cmd")}
                     className="inline-flex items-center gap-2 rounded-md border bg-muted/50 px-3 py-1.5 text-xs text-muted-foreground font-mono hover:bg-muted/80 transition-colors cursor-pointer"
                   >
-                    <span className="text-foreground">{">_"}</span> npx @alvinahmad/ui add thinking-orb
+                    <span className="text-foreground">{">_"}</span> npx @alvinahmad/qalvinui add thinking-orb
                     {copiedId === "orb-cmd" ? (
                       <Check className="h-3.5 w-3.5 text-emerald-500" />
                     ) : (
@@ -618,10 +612,10 @@ export default function BlocksPage() {
                 </div>
                 <div className="flex items-center gap-2 pl-2">
                   <button
-                    onClick={() => copyToClipboard("npx @alvinahmad/ui add metal-fx", "metal-cmd")}
+                    onClick={() => copyToClipboard("npx @alvinahmad/qalvinui add metal-fx", "metal-cmd")}
                     className="inline-flex items-center gap-2 rounded-md border bg-muted/50 px-3 py-1.5 text-xs text-muted-foreground font-mono hover:bg-muted/80 transition-colors cursor-pointer"
                   >
-                    <span className="text-foreground">{">_"}</span> npx @alvinahmad/ui add metal-fx
+                    <span className="text-foreground">{">_"}</span> npx @alvinahmad/qalvinui add metal-fx
                     {copiedId === "metal-cmd" ? (
                       <Check className="h-3.5 w-3.5 text-emerald-500" />
                     ) : (
@@ -736,10 +730,10 @@ export default function BlocksPage() {
                 </div>
                 <div className="flex items-center gap-2 pl-2">
                   <button
-                    onClick={() => copyToClipboard("npx @alvinahmad/ui add sticky-slides-block", "slides-cmd")}
+                    onClick={() => copyToClipboard("npx @alvinahmad/qalvinui add sticky-slides-block", "slides-cmd")}
                     className="inline-flex items-center gap-2 rounded-md border bg-muted/50 px-3 py-1.5 text-xs text-muted-foreground font-mono hover:bg-muted/80 transition-colors cursor-pointer"
                   >
-                    <span className="text-foreground">{">_"}</span> npx @alvinahmad/ui add sticky-slides-block
+                    <span className="text-foreground">{">_"}</span> npx @alvinahmad/qalvinui add sticky-slides-block
                     {copiedId === "slides-cmd" ? (
                       <Check className="h-3.5 w-3.5 text-emerald-500" />
                     ) : (
@@ -971,10 +965,10 @@ export default function BlocksPage() {
                 </div>
                 <div className="flex items-center gap-2 pl-2">
                   <button
-                    onClick={() => copyToClipboard("npx @alvinahmad/ui add dashboard-01", "dash-cmd")}
+                    onClick={() => copyToClipboard("npx @alvinahmad/qalvinui add dashboard-01", "dash-cmd")}
                     className="inline-flex items-center gap-2 rounded-md border bg-muted/50 px-3 py-1.5 text-xs text-muted-foreground font-mono hover:bg-muted/80 transition-colors cursor-pointer"
                   >
-                    <span className="text-foreground">{">_"}</span> npx @alvinahmad/ui add dashboard-01
+                    <span className="text-foreground">{">_"}</span> npx @alvinahmad/qalvinui add dashboard-01
                     {copiedId === "dash-cmd" ? (
                       <Check className="h-3.5 w-3.5 text-emerald-500" />
                     ) : (
@@ -1088,10 +1082,10 @@ export default function BlocksPage() {
                 </div>
                 <div className="flex items-center gap-2 pl-2">
                   <button
-                    onClick={() => copyToClipboard("npx @alvinahmad/ui add sidebar-07", "sidebar-cmd")}
+                    onClick={() => copyToClipboard("npx @alvinahmad/qalvinui add sidebar-07", "sidebar-cmd")}
                     className="inline-flex items-center gap-2 rounded-md border bg-muted/50 px-3 py-1.5 text-xs text-muted-foreground font-mono hover:bg-muted/80 transition-colors cursor-pointer"
                   >
-                    <span className="text-foreground">{">_"}</span> npx @alvinahmad/ui add sidebar-07
+                    <span className="text-foreground">{">_"}</span> npx @alvinahmad/qalvinui add sidebar-07
                     {copiedId === "sidebar-cmd" ? (
                       <Check className="h-3.5 w-3.5 text-emerald-500" />
                     ) : (
@@ -1205,10 +1199,10 @@ export default function BlocksPage() {
                 </div>
                 <div className="flex items-center gap-2 pl-2">
                   <button
-                    onClick={() => copyToClipboard("npx @alvinahmad/ui add login-01", "login-cmd")}
+                    onClick={() => copyToClipboard("npx @alvinahmad/qalvinui add login-01", "login-cmd")}
                     className="inline-flex items-center gap-2 rounded-md border bg-muted/50 px-3 py-1.5 text-xs text-muted-foreground font-mono hover:bg-muted/80 transition-colors cursor-pointer"
                   >
-                    <span className="text-foreground">{">_"}</span> npx @alvinahmad/ui add login-01
+                    <span className="text-foreground">{">_"}</span> npx @alvinahmad/qalvinui add login-01
                     {copiedId === "login-cmd" ? (
                       <Check className="h-3.5 w-3.5 text-emerald-500" />
                     ) : (
@@ -1322,10 +1316,10 @@ export default function BlocksPage() {
                 </div>
                 <div className="flex items-center gap-2 pl-2">
                   <button
-                    onClick={() => copyToClipboard("npx @alvinahmad/ui add signup-01", "signup-cmd")}
+                    onClick={() => copyToClipboard("npx @alvinahmad/qalvinui add signup-01", "signup-cmd")}
                     className="inline-flex items-center gap-2 rounded-md border bg-muted/50 px-3 py-1.5 text-xs text-muted-foreground font-mono hover:bg-muted/80 transition-colors cursor-pointer"
                   >
-                    <span className="text-foreground">{">_"}</span> npx @alvinahmad/ui add signup-01
+                    <span className="text-foreground">{">_"}</span> npx @alvinahmad/qalvinui add signup-01
                     {copiedId === "signup-cmd" ? (
                       <Check className="h-3.5 w-3.5 text-emerald-500" />
                     ) : (

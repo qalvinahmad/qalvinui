@@ -205,7 +205,7 @@ function MirroredItem({
     ro.observe(el)
     ro.observe(group)
     return () => ro.disconnect()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [ctx, radiusKey])
 
   // Content and blob are animated by ONE JS clock — no CSS transition on the
@@ -252,7 +252,7 @@ function MirroredItem({
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [x, y, scale, duration, easing, delay])
 
   return (
@@ -273,14 +273,14 @@ function MirroredItem({
       {ctx.portal &&
         box &&
         createPortal(
-          renderBlob(
-            box,
-            {
+          <BlobShape
+            box={box}
+            style={{
               transformBox: 'fill-box',
               transformOrigin: 'center',
               willChange: 'transform',
-            },
-            el => {
+            }}
+            setRef={el => {
               blobRef.current = el
               // The blob (re)mounts whenever the measured box changes; catch
               // it up to the currently rendered value immediately.
@@ -289,19 +289,23 @@ function MirroredItem({
                 el.style.transform =
                   `translate(${c.x}px, ${c.y}px)` + (c.s !== 1 ? ` scale(${c.s})` : '')
               }
-            },
-          ),
+            }}
+          />,
           ctx.portal,
         )}
     </>
   )
 }
 
-function renderBlob(
-  box: BlobBox,
-  style: CSSProperties,
-  setRef: (el: SVGGraphicsElement | null) => void,
-) {
+function BlobShape({
+  box,
+  style,
+  setRef,
+}: {
+  box: BlobBox
+  style: CSSProperties
+  setRef: (el: SVGGraphicsElement | null) => void
+}) {
   const [tl, tr, br, bl] = box.r
   const uniform = tl === tr && tr === br && br === bl
   if (uniform) {
@@ -436,7 +440,7 @@ function ObservedItem({
       blend,
       dynamics: hasDynamics ? dynamics : undefined,
     })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [ctx, radiusKey, blendKey, effectKey, blobInset, bridgeGrow])
 
   // `active` / `releaseMs` / `fadeMs` / `strength` / `sink` are pushed

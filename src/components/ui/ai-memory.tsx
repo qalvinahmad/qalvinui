@@ -202,36 +202,48 @@ export default function AIMemory({
     if (!(last?.role === "assistant" && pending)) {
       return;
     }
-    if (shown < words.length && !reduceMotion) {
-      const id = setTimeout(() => setShown((n) => n + 1), 45);
-      return () => clearTimeout(id);
-    }
-    const change = pending;
-    setPending(null);
-    setShown(Number.POSITIVE_INFINITY);
-    if (!(change.memory && enabled)) {
-      return;
-    }
-    const { text, group, replaces } = change.memory;
-    const id = uid("mem");
-    const old = rows.find((r) => r.id === replaces && r.state === "live");
-    const next: Row = { id, text, group, saved: "Today", state: "new" };
-    if (old) {
-      // Strike the old fact first; the new one slides in under it.
-      setRows((list) =>
-        list.map((r) => (r.id === old.id ? { ...r, state: "replaced" } : r))
+    const finish = () => {
+      const change = pending;
+      setPending(null);
+      setShown(Number.POSITIVE_INFINITY);
+      if (!(change.memory && enabled)) {
+        return;
+      }
+      const { text, group, replaces } = change.memory;
+      const id = uid("mem");
+      const old = rows.find((r) => r.id === replaces && r.state === "live");
+      const next: Row = { id, text, group, saved: "Today", state: "new" };
+      if (old) {
+        // Strike the old fact first; the new one slides in under it.
+        setRows((list) =>
+          list.map((r) => (r.id === old.id ? { ...r, state: "replaced" } : r))
+        );
+        setIncoming({ row: next, after: old.id });
+      } else {
+        setRows((list) => [...list, next]);
+      }
+      setMessages((list) =>
+        list.map((m) =>
+          m.id === last.id
+            ? { ...m, saved: id, savedText: text, replaced: old?.text }
+            : m
+        )
       );
-      setIncoming({ row: next, after: old.id });
-    } else {
-      setRows((list) => [...list, next]);
-    }
-    setMessages((list) =>
-      list.map((m) =>
-        m.id === last.id
-          ? { ...m, saved: id, savedText: text, replaced: old?.text }
-          : m
-      )
+    };
+    // One word per tick; the tick that shows the last word also saves the
+    // memory. With reduced motion (or nothing left to show) it saves at once.
+    const streamingWord = shown < words.length && !reduceMotion;
+    const id = setTimeout(
+      () => {
+        if (streamingWord && shown + 1 < words.length) {
+          setShown(shown + 1);
+        } else {
+          finish();
+        }
+      },
+      streamingWord ? 45 : 0
     );
+    return () => clearTimeout(id);
   }, [last, pending, shown, words, reduceMotion, enabled, rows]);
 
   // The replacement lands once the strike has had a beat to read.

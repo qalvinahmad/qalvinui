@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ThreeDSketchbook } from "@/components/ui/three-d-sketchbook";
 import { InstallTabs } from "@/components/docs/install-tabs";
-import { Eye, Code, BookOpen } from "lucide-react";
+import { Eye, Code } from "lucide-react";
 
 export default function ThreeDSketchbookDocPage() {
   const [tab, setTab] = useState<"preview" | "code">("preview");

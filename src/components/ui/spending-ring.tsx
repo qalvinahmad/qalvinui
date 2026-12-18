@@ -218,7 +218,7 @@ export default function SpendingRing({
   }, [spans]);
 
   const tick = useCallback(
-    (now: number) => {
+    function tick(now: number) {
       const s = sim.current;
       s.raf = 0;
       if (s.drag) {

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import LocationPicker from "@/components/ui/location-picker";
 import { InstallTabs } from "@/components/docs/install-tabs";
-import { Sparkles, Layers, Code, Eye } from "lucide-react";
+import { Code, Eye } from "lucide-react";
 
 export default function LocationPickerDocPage() {
   const [tab, setTab] = useState<"preview" | "code">("preview");

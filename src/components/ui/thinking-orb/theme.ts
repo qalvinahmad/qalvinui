@@ -1,9 +1,9 @@
 // Theme resolution: explicit prop → ancestor data-theme/.dark|.light
 // class (watched live) → prefers-color-scheme (subscribed live).
-// SSR-safe: everything runs in effects; the pre-mount fallback is dark.
+// SSR-safe: the server/hydration snapshot is dark; the client re-reads after mount.
 
 import type { RefObject } from 'react';
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import type { OrbTheme } from './types';
 
 function ancestorTheme(el: Element | null): boolean | null {
@@ -23,61 +23,56 @@ function systemDark(): boolean {
   return typeof matchMedia === 'undefined' || matchMedia('(prefers-color-scheme: dark)').matches;
 }
 
+function subscribeTheme(onChange: () => void): () => void {
+  // live OS/browser theme switches
+  const mq = typeof matchMedia !== 'undefined' ? matchMedia('(prefers-color-scheme: dark)') : null;
+  mq?.addEventListener('change', onChange);
+
+  // live app-level toggles: watch class/data-theme flips on ancestors
+  let mo: MutationObserver | null = null;
+  if (typeof MutationObserver !== 'undefined') {
+    mo = new MutationObserver(onChange);
+    mo.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class', 'data-theme'],
+      subtree: true
+    });
+  }
+
+  return () => {
+    mq?.removeEventListener('change', onChange);
+    mo?.disconnect();
+  };
+}
+
 /** Resolve the effective dark/light substrate for a mounted element. */
 export function useResolvedDark(theme: OrbTheme, hostRef: RefObject<Element | null>): boolean {
-  const [dark, setDark] = useState(true);
+  const auto = useSyncExternalStore(
+    subscribeTheme,
+    // Read on the client only (after mount the host element is attached;
+    // useSyncExternalStore re-checks the snapshot after commit).
+    () => ancestorTheme(hostRef.current) ?? systemDark(),
+    () => true
+  );
+  if (theme === 'dark') return true;
+  if (theme === 'light') return false;
+  return auto;
+}
 
-  useEffect(() => {
-    if (theme === 'dark') {
-      setDark(true);
-      return;
-    }
-    if (theme === 'light') {
-      setDark(false);
-      return;
-    }
+const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 
-    const resolve = () => {
-      const fromTree = ancestorTheme(hostRef.current);
-      setDark(fromTree ?? systemDark());
-    };
-    resolve();
-
-    // live OS/browser theme switches
-    const mq = typeof matchMedia !== 'undefined' ? matchMedia('(prefers-color-scheme: dark)') : null;
-    const onMq = () => resolve();
-    mq?.addEventListener('change', onMq);
-
-    // live app-level toggles: watch class/data-theme flips on ancestors
-    let mo: MutationObserver | null = null;
-    if (typeof MutationObserver !== 'undefined' && hostRef.current) {
-      mo = new MutationObserver(resolve);
-      mo.observe(document.documentElement, {
-        attributes: true,
-        attributeFilter: ['class', 'data-theme'],
-        subtree: true
-      });
-    }
-
-    return () => {
-      mq?.removeEventListener('change', onMq);
-      mo?.disconnect();
-    };
-  }, [theme, hostRef]);
-
-  return dark;
+function subscribeReducedMotion(onChange: () => void): () => void {
+  if (typeof matchMedia === 'undefined') return () => {};
+  const mq = matchMedia(REDUCED_MOTION);
+  mq.addEventListener('change', onChange);
+  return () => mq.removeEventListener('change', onChange);
 }
 
 /** Live `prefers-reduced-motion` — reduced users get a static frame. */
 export function useReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    if (typeof matchMedia === 'undefined') return;
-    const mq = matchMedia('(prefers-reduced-motion: reduce)');
-    setReduced(mq.matches);
-    const on = (e: MediaQueryListEvent) => setReduced(e.matches);
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  }, []);
-  return reduced;
+  return useSyncExternalStore(
+    subscribeReducedMotion,
+    () => typeof matchMedia !== 'undefined' && matchMedia(REDUCED_MOTION).matches,
+    () => false
+  );
 }

@@ -34,6 +34,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import { cn } from "@/lib/utils";
 
@@ -134,15 +135,16 @@ const uid = (prefix: string) => {
   return `${prefix}-${counter}`;
 };
 
-const useModKey = () => {
-  const [mod, setMod] = useState("⌘");
-  useEffect(() => {
-    if (!APPLE.test(navigator.userAgent)) {
-      setMod("Ctrl");
-    }
-  }, []);
-  return mod;
-};
+/** The platform never changes, so there is nothing to subscribe to. */
+const noopSubscribe = () => () => {};
+
+/** ⌘ on Apple devices, Ctrl elsewhere. Starts as ⌘ so the server render matches. */
+const useModKey = () =>
+  useSyncExternalStore(
+    noopSubscribe,
+    () => (APPLE.test(navigator.userAgent) ? "⌘" : "Ctrl"),
+    () => "⌘"
+  );
 
 const startRun = (text: string, respond: (t: string) => AgentResponse) => {
   const { steps, reply } = respond(text);

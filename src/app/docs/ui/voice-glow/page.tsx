@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { Check, Copy, Waves, Mic, MicOff, Radio, Volume2, Sparkles, Send } from "lucide-react";
+import { Check, Copy, Mic, MicOff, Radio, Send } from "lucide-react";
 import { VoiceBeam } from "@/components/ui/voice-glow";
 import { useMicrophone } from "@/components/ui/voice-glow/useMicrophone";
 import type { VoiceBeamType } from "@/components/ui/voice-glow/types";
@@ -29,7 +29,7 @@ function CodeBlock({ code, language = "tsx" }: { code: string; language?: string
           {copied ? <Check className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}
         </button>
       </div>
-      <pre className="overflow-x-auto">
+      <pre className="overflow-x-auto" data-language={language}>
         <code className="text-foreground/80">{code}</code>
       </pre>
     </div>
@@ -44,14 +44,13 @@ export default function VoiceGlowDocPage() {
   const [inputText, setInputText] = useState("");
   const [useRealMic, setUseRealMic] = useState(false);
   const mic = useMicrophone();
+  // The simulated level only drives the beam while listening; otherwise it is silent.
+  const simulatedLevel = isListening ? audioLevel : 0;
   const animFrameRef = useRef<number | null>(null);
 
   // When listening is active, simulate human speech cadence unless using real microphone
   useEffect(() => {
-    if (!isListening || useRealMic) {
-      if (!useRealMic) setAudioLevel(0);
-      return;
-    }
+    if (!isListening || useRealMic) return;
 
     let t = 0;
     const loop = () => {
@@ -156,7 +155,7 @@ export function VoiceGlowDemo() {
                   type={voiceType}
                   active={isListening}
                   stream={useRealMic ? mic.stream : null}
-                  level={useRealMic ? undefined : audioLevel}
+                  level={useRealMic ? undefined : simulatedLevel}
                   className="w-full"
                 >
                   <div className="relative flex items-center gap-3 px-4 py-3 bg-zinc-900/95 backdrop-blur-md rounded-2xl border border-zinc-800 shadow-2xl">
@@ -227,7 +226,7 @@ export function VoiceGlowDemo() {
                   />
                   <span>
                     {isListening
-                      ? `Voice Stream Active • Level: ${Math.round(audioLevel * 100)}%`
+                      ? `Voice Stream Active • Level: ${Math.round(simulatedLevel * 100)}%`
                       : "Microphone Standby"}
                   </span>
                 </div>
@@ -332,8 +331,8 @@ export function VoiceGlowDemo() {
               </tr>
               <tr>
                 <td className="px-4 py-3 font-mono text-foreground font-semibold">type</td>
-                <td className="px-4 py-3 font-mono text-xs">"default" | "pill" | "mobile"</td>
-                <td className="px-4 py-3 font-mono text-xs">"default"</td>
+                <td className="px-4 py-3 font-mono text-xs">&quot;default&quot; | &quot;pill&quot; | &quot;mobile&quot;</td>
+                <td className="px-4 py-3 font-mono text-xs">&quot;default&quot;</td>
                 <td className="px-4 py-3">Host preset geometry (chat input box, recording pill, or bottom screen wave).</td>
               </tr>
               <tr>

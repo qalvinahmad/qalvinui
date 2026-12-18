@@ -14,7 +14,7 @@ export default function McpServerPage() {
           The Model Context Protocol (MCP) is an open standard that allows AI assistants (such as Claude Desktop, Cursor, Continue, and Antigravity) to safely interact with external tools and component registries.
         </p>
         <p className="text-muted-foreground">
-          The Qalvin UI MCP server is built directly into the library. You don't need to install any separate external package — simply run it via <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">npx</code> or <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">pnpm dlx</code>.
+          The Qalvin UI MCP server is built directly into the library. You don&apos;t need to install any separate external package — simply run it via <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">npx</code> or <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">pnpm dlx</code>.
         </p>
       </div>
 
@@ -109,7 +109,7 @@ export default function McpServerPage() {
       <div className="space-y-4">
         <h2 className="text-2xl font-semibold tracking-tight">Supported Platforms</h2>
         <ul className="space-y-2 text-muted-foreground list-disc pl-6">
-          <li><strong className="text-foreground font-semibold">Claude Desktop:</strong> Anthropic's native desktop application</li>
+          <li><strong className="text-foreground font-semibold">Claude Desktop:</strong> Anthropic&apos;s native desktop application</li>
           <li><strong className="text-foreground font-semibold">Cursor & Windsurf:</strong> AI IDEs with native MCP configuration</li>
           <li><strong className="text-foreground font-semibold">Continue.dev:</strong> Open-source VS Code and JetBrains AI assistant</li>
           <li><strong className="text-foreground font-semibold">Antigravity:</strong> Google Antigravity developer environment</li>

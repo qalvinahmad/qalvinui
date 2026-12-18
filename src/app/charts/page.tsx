@@ -876,7 +876,7 @@ export function TooltipShowcase() {
             <button
               onClick={() =>
                 copyToClipboard(
-                  `npx @alvinahmad/ui add chart`,
+                  `npx @alvinahmad/qalvinui add chart`,
                   "featured-copy"
                 )
               }

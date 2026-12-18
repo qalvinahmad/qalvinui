@@ -15,10 +15,10 @@ export function InstallTabs({ slug, className = "" }: InstallTabsProps) {
   const [copied, setCopied] = useState(false);
 
   const commands: Record<TabKey, string> = {
-    agent: `> Add the ${slug} component from Qalvin UI to this project with npx @alvinahmad/ui add ${slug}, then show me how to use it.`,
-    bun: `bunx --bun @alvinahmad/ui add ${slug}`,
-    npm: `npx @alvinahmad/ui add ${slug}`,
-    pnpm: `pnpm dlx @alvinahmad/ui add ${slug}`,
+    agent: `> Add the ${slug} component from Qalvin UI to this project with npx @alvinahmad/qalvinui add ${slug}, then show me how to use it.`,
+    bun: `bunx --bun @alvinahmad/qalvinui add ${slug}`,
+    npm: `npx @alvinahmad/qalvinui add ${slug}`,
+    pnpm: `pnpm dlx @alvinahmad/qalvinui add ${slug}`,
   };
 
   const tabs: Array<{ key: TabKey; label: string; icon?: React.ReactNode }> = [

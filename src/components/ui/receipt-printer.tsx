@@ -16,6 +16,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useLayoutEffect,
 } from "react";
 import { cn } from "@/lib/utils";
 
@@ -240,7 +241,9 @@ export default function ReceiptPrinter({
   });
 
   const callbacks = useRef({ onPrint, onTear });
-  callbacks.current = { onPrint, onTear };
+  useLayoutEffect(() => {
+    callbacks.current = { onPrint, onTear };
+  });
 
   const setPhaseBoth = useCallback((next: Phase) => {
     sim.current.phase = next;
@@ -387,7 +390,7 @@ export default function ReceiptPrinter({
   }, [setPhaseBoth]);
 
   const tick = useCallback(
-    (now: number) => {
+    function tick(now: number) {
       const s = sim.current;
       s.raf = 0;
       const elapsed = s.last ? Math.min((now - s.last) / 1000, 0.05) : STEP;

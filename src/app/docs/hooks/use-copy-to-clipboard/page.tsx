@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { Check, Copy, ExternalLink, Sparkles, Terminal, CheckCircle2 } from "lucide-react";
+import { useState } from "react";
+import { Check, Copy, Sparkles } from "lucide-react";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -39,7 +39,7 @@ function CodeBlock({ code }: { code: string }) {
 export default function UseCopyToClipboardDocPage() {
   const [tab, setTab] = useState<"preview" | "code">("preview");
   const [copiedMarkdown, setCopiedMarkdown] = useState(false);
-  const [customText, setCustomText] = useState("pnpm dlx @alvinahmad/ui add button");
+  const [customText, setCustomText] = useState("pnpm dlx @alvinahmad/qalvinui add button");
 
   const { isCopied, copy, copiedText } = useCopyToClipboard({
     timeout: 2500,
@@ -64,7 +64,7 @@ export function CopySnippet() {
   return (
     <Button
       variant="outline"
-      onClick={() => copy("pnpm dlx @alvinahmad/ui init")}
+      onClick={() => copy("pnpm dlx @alvinahmad/qalvinui init")}
       className="gap-2"
     >
       {isCopied ? <Check className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}
@@ -156,7 +156,7 @@ export function CopySnippet() {
       <div className="space-y-4">
         <h2 id="installation" className="text-2xl font-bold tracking-tight">Installation</h2>
         <div className="relative rounded-lg border bg-muted/50 p-4 font-mono text-sm">
-          <code>pnpm dlx @alvinahmad/ui add use-copy-to-clipboard</code>
+          <code>pnpm dlx @alvinahmad/qalvinui add use-copy-to-clipboard</code>
         </div>
       </div>
 

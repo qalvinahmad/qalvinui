@@ -337,15 +337,15 @@ export default function StayPicker({
   const daysIn = new Date(Date.UTC(view.year, view.month + 1, 0)).getUTCDate();
   const lead = (new Date(first * DAY_MS).getUTCDay() + 6) % 7;
   const rows = Math.ceil((lead + daysIn) / 7);
-  const nights = new Map<number, Night>();
-  const nightOf = (day: number) => {
-    let night = nights.get(day);
-    if (!night) {
-      night = getNight(isoOf(day));
-      nights.set(day, night);
-    }
-    return night;
-  };
+  // Night data for the visible month, looked up once per render; days
+  // outside it (a stay running past the month) are read on demand.
+  const nights = new Map<number, Night>(
+    Array.from({ length: daysIn }, (_, i) => {
+      const day = first + i;
+      return [day, getNight(isoOf(day))] as const;
+    })
+  );
+  const nightOf = (day: number) => nights.get(day) ?? getNight(isoOf(day));
 
   const days = Array.from({ length: daysIn }, (_, i) => first + i);
   const prices = days
@@ -371,7 +371,7 @@ export default function StayPicker({
   const picking = start !== null && end === null;
   const shownEnd =
     picking && hover !== null && hover > start
-      ? settle(start, hover, false)
+      ? settleStay(start, hover, minNights, (d) => nightOf(d).blocked).end
       : end;
 
   const begin = (day: number) => {

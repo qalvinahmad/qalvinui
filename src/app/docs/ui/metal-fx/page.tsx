@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Sparkles, Layers, Cpu, ShieldCheck, Zap } from "lucide-react";
+import { Check, Copy, Sparkles, Cpu, Zap } from "lucide-react";
 import { MetalFx } from "@/components/ui/metal-fx";
 import type { MetalFxPreset, MetalFxVariant } from "@/components/ui/metal-fx/types";
 import { cn } from "@/lib/utils";
@@ -27,7 +27,7 @@ function CodeBlock({ code, language = "tsx" }: { code: string; language?: string
           {copied ? <Check className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}
         </button>
       </div>
-      <pre className="overflow-x-auto">
+      <pre className="overflow-x-auto" data-language={language}>
         <code className="text-foreground/80">{code}</code>
       </pre>
     </div>
@@ -225,14 +225,14 @@ export function MetalFxDemo() {
             <tbody className="divide-y text-muted-foreground">
               <tr>
                 <td className="px-4 py-3 font-mono text-foreground font-semibold">preset</td>
-                <td className="px-4 py-3 font-mono text-xs">"chromatic" | "silver" | "gold"</td>
-                <td className="px-4 py-3 font-mono text-xs">"chromatic"</td>
+                <td className="px-4 py-3 font-mono text-xs">&quot;chromatic&quot; | &quot;silver&quot; | &quot;gold&quot;</td>
+                <td className="px-4 py-3 font-mono text-xs">&quot;chromatic&quot;</td>
                 <td className="px-4 py-3">Metal shader material profile.</td>
               </tr>
               <tr>
                 <td className="px-4 py-3 font-mono text-foreground font-semibold">variant</td>
-                <td className="px-4 py-3 font-mono text-xs">"button" | "circle"</td>
-                <td className="px-4 py-3 font-mono text-xs">"button"</td>
+                <td className="px-4 py-3 font-mono text-xs">&quot;button&quot; | &quot;circle&quot;</td>
+                <td className="px-4 py-3 font-mono text-xs">&quot;button&quot;</td>
                 <td className="px-4 py-3">Controls sampling scale and border ring profile.</td>
               </tr>
               <tr>

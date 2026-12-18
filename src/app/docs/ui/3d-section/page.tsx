@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ThreeDSection, ThreeDLayer } from "@/components/ui/three-d-section";
 import { InstallTabs } from "@/components/docs/install-tabs";
-import { Eye, Code, Layers, Sparkles, Move3d } from "lucide-react";
+import { Eye, Code, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function ThreeDSectionDocPage() {

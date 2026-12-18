@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Toolbar from "@/components/ui/toolbar";
 import { InstallTabs } from "@/components/docs/install-tabs";
-import { Sparkles, Layers, Code, Eye } from "lucide-react";
+import { Code, Eye } from "lucide-react";
 
 export default function ToolbarDocPage() {
   const [tab, setTab] = useState<"preview" | "code">("preview");

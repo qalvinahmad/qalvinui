@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Box, Sparkles } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import { BorderBeam } from "@/components/ui/border-beam";
 
 function CodeBlock({ code, language = "tsx" }: { code: string; language?: string }) {
@@ -25,7 +25,7 @@ function CodeBlock({ code, language = "tsx" }: { code: string; language?: string
           {copied ? <Check className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}
         </button>
       </div>
-      <pre className="overflow-x-auto">
+      <pre className="overflow-x-auto" data-language={language}>
         <code className="text-foreground/80">{code}</code>
       </pre>
     </div>

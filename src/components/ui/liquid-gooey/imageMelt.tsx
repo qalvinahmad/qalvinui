@@ -366,7 +366,14 @@ function MeltPair({
 export function ImageMeltLayer({ registry }: { registry: ImageMeltRegistry }) {
   const { getGroup } = useGooeyContext()
   const [, bump] = useState(0)
-  const [geoms, setGeoms] = useState<{ a: CardGeom; b: CardGeom } | null>(null)
+  // Measured geometry, tagged with the elements it was measured for so a
+  // stale measurement is never drawn for a different (or re-activated) pair.
+  const [geoms, setGeoms] = useState<{
+    a: CardGeom
+    b: CardGeom
+    elA: HTMLElement
+    elB: HTMLElement
+  } | null>(null)
   const keyRef = useRef('')
 
   useEffect(() => registry.subscribe(() => bump(v => v + 1)), [registry])
@@ -375,31 +382,32 @@ export function ImageMeltLayer({ registry }: { registry: ImageMeltRegistry }) {
   const active = pair.length === 2
 
   useEffect(() => {
-    if (!active) {
-      setGeoms(null)
-      keyRef.current = ''
-      return
-    }
+    if (!active) return
+    const elA = pair[0].el
+    const elB = pair[1].el
     let raf = 0
     const tick = () => {
       const group = getGroup()
       if (group) {
-        const a = readGeom(group, pair[0].el)
-        const b = readGeom(group, pair[1].el)
+        const a = readGeom(group, elA)
+        const b = readGeom(group, elB)
         const key = geomKey(a) + '|' + geomKey(b)
         if (key !== keyRef.current) {
           keyRef.current = key
-          setGeoms({ a, b })
+          setGeoms({ a, b, elA, elB })
         }
       }
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
+    return () => {
+      cancelAnimationFrame(raf)
+      keyRef.current = ''
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active, pair[0]?.el, pair[1]?.el, getGroup])
 
-  if (!active || !geoms) return null
+  if (!active || !geoms || geoms.elA !== pair[0].el || geoms.elB !== pair[1].el) return null
   const group = getGroup()
   const w = group?.offsetWidth ?? 0
   const h = group?.offsetHeight ?? 0

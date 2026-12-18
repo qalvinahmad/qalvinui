@@ -53,7 +53,7 @@ export function TabsTrigger({
   children,
   className,
   ...props
-}: any) {
+}: React.ButtonHTMLAttributes<HTMLButtonElement> & { value: string }) {
   const { activeTab, setActiveTab } = useTabs();
   const isActive = activeTab === value;
   
@@ -78,7 +78,12 @@ export function TabsTrigger({
   );
 }
 
-export function TabsContent({ value, children, className, ...props }: any) {
+export function TabsContent({
+  value,
+  children,
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement> & { value: string }) {
   const { activeTab } = useTabs();
   const isActive = activeTab === value;
   

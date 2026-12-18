@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { Copy, Check, Sparkles, Palette, CheckCircle2 } from "lucide-react";
+import { useState } from "react";
+import { Check, Palette } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 

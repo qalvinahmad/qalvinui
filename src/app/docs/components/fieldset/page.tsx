@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { Check, Copy, ExternalLink, Shield } from "lucide-react";
+import { useState } from "react";
+import { Check, Copy, ExternalLink } from "lucide-react";
 import { Fieldset, FieldsetLegend } from "@/components/ui/fieldset";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -142,7 +142,7 @@ export function FieldsetDemo() {
       <div className="space-y-4">
         <h2 id="installation" className="text-2xl font-bold tracking-tight">Installation</h2>
         <div className="relative rounded-lg border bg-muted/50 p-4 font-mono text-sm">
-          <code>npx @alvinahmad/ui add fieldset</code>
+          <code>npx @alvinahmad/qalvinui add fieldset</code>
         </div>
       </div>
 

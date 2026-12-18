@@ -3,7 +3,7 @@
 import { useState } from "react";
 import AI_Input_Search from "@/components/ui/ai-input-search";
 import { InstallTabs } from "@/components/docs/install-tabs";
-import { Sparkles, Layers, Code, Eye } from "lucide-react";
+import { Code, Eye } from "lucide-react";
 
 export default function AI_Input_SearchDocPage() {
   const [tab, setTab] = useState<"preview" | "code">("preview");

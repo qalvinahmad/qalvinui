@@ -3,7 +3,7 @@
 import { useState } from "react";
 import AI_Prompt from "@/components/ui/ai-prompt";
 import { InstallTabs } from "@/components/docs/install-tabs";
-import { Sparkles, Layers, Code, Eye } from "lucide-react";
+import { Code, Eye } from "lucide-react";
 
 export default function AI_PromptDocPage() {
   const [tab, setTab] = useState<"preview" | "code">("preview");

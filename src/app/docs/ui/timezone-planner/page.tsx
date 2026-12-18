@@ -3,7 +3,7 @@
 import { useState } from "react";
 import TimezonePlanner from "@/components/ui/timezone-planner";
 import { InstallTabs } from "@/components/docs/install-tabs";
-import { Sparkles, Layers, Code, Eye } from "lucide-react";
+import { Code, Eye } from "lucide-react";
 
 export default function TimezonePlannerDocPage() {
   const [tab, setTab] = useState<"preview" | "code">("preview");

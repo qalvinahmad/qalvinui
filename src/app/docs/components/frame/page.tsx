@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { Check, Copy, ExternalLink, Sparkles, Layers, Sliders } from "lucide-react";
+import { useState } from "react";
+import { Check, Copy } from "lucide-react";
 import { Frame, FramePanel, FrameHeader, FrameTitle, FrameDescription, FrameFooter } from "@/components/ui/frame";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -132,7 +132,7 @@ export function FrameDemo() {
       <div className="space-y-4">
         <h2 id="installation" className="text-2xl font-bold tracking-tight">Installation</h2>
         <div className="relative rounded-lg border bg-muted/50 p-4 font-mono text-sm">
-          <code>npx @alvinahmad/ui add frame</code>
+          <code>npx @alvinahmad/qalvinui add frame</code>
         </div>
       </div>
 

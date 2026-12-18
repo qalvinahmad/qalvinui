@@ -63,14 +63,14 @@ export default function ApiReferencePage() {
             <tbody>
               <tr className="border-b">
                 <td className="p-3 font-mono text-sm">variant</td>
-                <td className="p-3 font-mono text-sm">"default" | "secondary" | "outline" | "ghost" | "destructive" | "link"</td>
-                <td className="p-3 font-mono text-sm">"default"</td>
+                <td className="p-3 font-mono text-sm">&quot;default&quot; | &quot;secondary&quot; | &quot;outline&quot; | &quot;ghost&quot; | &quot;destructive&quot; | &quot;link&quot;</td>
+                <td className="p-3 font-mono text-sm">&quot;default&quot;</td>
                 <td className="p-3 text-sm text-muted-foreground">Button variant</td>
               </tr>
               <tr className="border-b">
                 <td className="p-3 font-mono text-sm">size</td>
-                <td className="p-3 font-mono text-sm">"default" | "sm" | "lg" | "icon"</td>
-                <td className="p-3 font-mono text-sm">"default"</td>
+                <td className="p-3 font-mono text-sm">&quot;default&quot; | &quot;sm&quot; | &quot;lg&quot; | &quot;icon&quot;</td>
+                <td className="p-3 font-mono text-sm">&quot;default&quot;</td>
                 <td className="p-3 text-sm text-muted-foreground">Button size</td>
               </tr>
               <tr className="border-b">
@@ -105,8 +105,8 @@ export default function ApiReferencePage() {
             <tbody>
               <tr className="border-b">
                 <td className="p-3 font-mono text-sm">type</td>
-                <td className="p-3 font-mono text-sm">"text" | "password" | "email" | "number" | ...</td>
-                <td className="p-3 font-mono text-sm">"text"</td>
+                <td className="p-3 font-mono text-sm">&quot;text&quot; | &quot;password&quot; | &quot;email&quot; | &quot;number&quot; | ...</td>
+                <td className="p-3 font-mono text-sm">&quot;text&quot;</td>
                 <td className="p-3 text-sm text-muted-foreground">Input type</td>
               </tr>
               <tr className="border-b">

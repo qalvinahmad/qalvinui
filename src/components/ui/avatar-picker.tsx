@@ -32,8 +32,10 @@ import {
   useCallback,
   useEffect,
   useId,
+  useMemo,
   useRef,
   useState,
+  useLayoutEffect,
 } from "react";
 import { cn } from "@/lib/utils";
 
@@ -435,40 +437,46 @@ function MorphingFace({
   morph = true,
   ...rest
 }: Omit<FaceArtProps, "face"> & { seed: string; morph?: boolean }) {
-  const [face, setFace] = useState(() => createFace(seed));
-  const shownRef = useRef(face);
-  // The seed whose face is fully on screen, or null mid-morph. Lets the
-  // effect skip a no-op morph on mount and after every spin lands, each of
-  // which would otherwise re-render the face every frame for nothing.
-  const settledRef = useRef<string | null>(seed);
   const reduceMotion = useReducedMotion();
+  const animated = morph && !reduceMotion;
+  // The seed whose face is fully on screen. While a morph runs it still names
+  // the old seed, so the first frame after a change never flashes the target.
+  const [settled, setSettled] = useState(seed);
+  // Without animation the new face simply replaces the old one.
+  if (!animated && settled !== seed) {
+    setSettled(seed);
+  }
+  // The in-between face while a morph runs, null otherwise.
+  const [morphFace, setMorphFace] = useState<Face | null>(null);
+  const morphRef = useRef<Face | null>(null);
+  const settledFace = useMemo(() => createFace(settled), [settled]);
+  const face = (animated && morphFace) || settledFace;
 
   useEffect(() => {
-    if (settledRef.current === seed) {
+    if (!animated) {
+      morphRef.current = null;
+      return;
+    }
+    if (settled === seed) {
       return;
     }
     const target = createFace(seed);
-    if (!morph || reduceMotion) {
-      shownRef.current = target;
-      settledRef.current = seed;
-      setFace(target);
-      return;
-    }
-    const from = shownRef.current;
-    settledRef.current = null;
+    const from = morphRef.current ?? createFace(settled);
     const controls = animate(0, 1, {
       ...MORPH,
       onUpdate: (t) => {
         const next = lerpFace(from, target, t);
-        shownRef.current = next;
-        setFace(next);
+        morphRef.current = next;
+        setMorphFace(next);
       },
       onComplete: () => {
-        settledRef.current = seed;
+        morphRef.current = null;
+        setMorphFace(null);
+        setSettled(seed);
       },
     });
     return () => controls.stop();
-  }, [seed, morph, reduceMotion]);
+  }, [seed, settled, animated]);
 
   return <FaceArt face={face} {...rest} />;
 }
@@ -592,9 +600,11 @@ function useLivingEyes(
     };
     let timer = 0;
     let open = 0;
+    let blinked: SVGGElement | null = null;
     const blink = () => {
       const g = blinkRef.current;
       if (g) {
+        blinked = g;
         g.style.transform = "scaleY(0.1)";
         open = window.setTimeout(() => {
           g.style.transform = "";
@@ -607,8 +617,8 @@ function useLivingEyes(
     return () => {
       window.clearTimeout(timer);
       window.clearTimeout(open);
-      if (blinkRef.current) {
-        blinkRef.current.style.transform = "";
+      if (blinked) {
+        blinked.style.transform = "";
       }
       window.removeEventListener("pointermove", onMove);
     };
@@ -701,7 +711,9 @@ function useSpinner(onLand: (steps: number) => void) {
   const controls = useRef<AnimationPlaybackControls | null>(null);
   const stepRef = useRef(0);
   const onLandRef = useRef(onLand);
-  onLandRef.current = onLand;
+  useLayoutEffect(() => {
+    onLandRef.current = onLand;
+  });
 
   useMotionValueEvent(angle, "change", (a) => {
     const s = Math.round(a / 180);
@@ -890,20 +902,18 @@ export default function AvatarPicker({
   const displayName = value?.displayName ?? internalName;
   const variant = value?.variant ?? slots[selected] ?? 0;
   const latest = useRef({ displayName, variant, selected });
-  latest.current = { displayName, variant, selected };
+  useLayoutEffect(() => {
+    latest.current = { displayName, variant, selected };
+  });
 
   // Keep the selected slot in step with a controlled variant.
   const controlledVariant = value?.variant;
-  useEffect(() => {
-    if (controlledVariant === undefined) {
-      return;
-    }
+  // (Adjusted during render; the guard makes it settle after one pass.)
+  if (controlledVariant !== undefined && slots[selected] !== controlledVariant) {
     setSlots((prev) =>
-      prev[selected] === controlledVariant
-        ? prev
-        : prev.map((v, i) => (i === selected ? controlledVariant : v))
+      prev.map((v, i) => (i === selected ? controlledVariant : v))
     );
-  }, [controlledVariant, selected]);
+  }
 
   const emit = (next: AvatarValue, announce: boolean) => {
     const seed = avatarSeed(next.displayName, next.variant);

@@ -27,6 +27,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useLayoutEffect,
 } from "react";
 import { cn } from "@/lib/utils";
 
@@ -265,8 +266,10 @@ export default function CardStack({
   const focusTop = useRef(false);
   const closeRef = useRef<HTMLButtonElement>(null);
   const onChangeRef = useRef(onChange);
-  onChangeRef.current = onChange;
-  reduced.current = reduceMotion === true;
+  useLayoutEffect(() => {
+    onChangeRef.current = onChange;
+    reduced.current = reduceMotion === true;
+  });
 
   const write = useCallback((index: number, depth: number) => {
     const node = nodes.current[index];
@@ -331,7 +334,7 @@ export default function CardStack({
   );
 
   const tick = useCallback(
-    (now: number) => {
+    function tick(now: number) {
       const dt = Math.min((now - last.current) / 1000, 1 / 30);
       last.current = now;
       let active = false;

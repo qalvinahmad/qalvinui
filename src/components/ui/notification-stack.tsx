@@ -177,15 +177,14 @@ export default function NotificationStack({
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [pinned, setPinned] = useState(false);
-  const [leaving, setLeaving] = useState<Set<string>>(() => new Set());
+  // Cards on their way out, with the y they sat at when they started leaving.
+  const [leaving, setLeaving] = useState<Map<string, number>>(() => new Map());
 
   const listRef = useRef<HTMLOListElement>(null);
   const swipeRefs = useRef(new Map<string, HTMLDivElement>());
   const drag = useRef<Drag | null>(null);
   const suppressClick = useRef(false);
   const timers = useRef<number[]>([]);
-  // Where each card last sat, so a leaving card slides out from there.
-  const lastY = useRef(new Map<string, number>());
   // Live horizontal offset of each card, and its running animation frame.
   const swipeX = useRef(new Map<string, number>());
   const frames = useRef(new Map<string, number>());
@@ -267,6 +266,15 @@ export default function NotificationStack({
     running += heightOf(item.id) + GAP;
   }
 
+  // Where a laid-out card rests: stacked under each other when expanded,
+  // otherwise bottom-aligned so a strip of each card behind peeks out.
+  const restingYOf = (id: string, depth: number) => {
+    const scale = expanded ? 1 : 1 - depth * 0.05;
+    return expanded
+      ? offsets[depth]
+      : frontHeight + depth * PEEK - heightOf(id) * scale;
+  };
+
   const stopFrame = (id: string) => {
     const frame = frames.current.get(id);
     if (frame !== undefined) {
@@ -292,8 +300,10 @@ export default function NotificationStack({
     onDone?: () => void
   ) => {
     stopFrame(id);
-    let last = performance.now();
+    let last: number | null = null;
     const tick = (now: number) => {
+      // The first frame steps as if one 60Hz frame had passed.
+      last ??= now - 1000 / 60;
       // Clamp the step so a dropped frame or a background tab can't fling
       // the simulation.
       const dt = Math.min((now - last) / 1000, 1 / 30);
@@ -331,10 +341,9 @@ export default function NotificationStack({
 
   const finishDismiss = (id: string) => {
     setItems((prev) => prev.filter((item) => item.id !== id));
-    lastY.current.delete(id);
     swipeX.current.delete(id);
     setLeaving((prev) => {
-      const next = new Set(prev);
+      const next = new Map(prev);
       next.delete(id);
       return next;
     });
@@ -351,7 +360,10 @@ export default function NotificationStack({
       return;
     }
     dismissed.current.add(id);
-    setLeaving((prev) => new Set(prev).add(id));
+    // Freeze the card where it currently rests, so it slides out from there.
+    const depth = laidOut.findIndex((card) => card.id === id);
+    const fromY = depth === -1 ? 0 : restingYOf(id, depth);
+    setLeaving((prev) => new Map(prev).set(id, fromY));
     const node = swipeRefs.current.get(id);
 
     // Keyboard and button dismissals keep focus in the stack: it moves to
@@ -574,13 +586,9 @@ export default function NotificationStack({
           const scale = expanded || isLeaving ? 1 : 1 - depth * 0.05;
           // Bottom-align the cards behind so a strip of each peeks out below
           // the front card, whatever their own heights.
-          const restingY = expanded
-            ? offsets[depth]
-            : frontHeight + depth * PEEK - heightOf(item.id) * scale;
-          const y = isLeaving ? (lastY.current.get(item.id) ?? 0) : restingY;
-          if (!isLeaving) {
-            lastY.current.set(item.id, restingY);
-          }
+          const y = isLeaving
+            ? (leaving.get(item.id) ?? 0)
+            : restingYOf(item.id, depth);
 
           return (
             <li
@@ -657,7 +665,7 @@ export default function NotificationStack({
 
       {laidOut.length === 0 && (
         <p className="py-6 text-center text-sm text-zinc-500 dark:text-zinc-400">
-          You're all caught up.
+          You&apos;re all caught up.
         </p>
       )}
     </div>

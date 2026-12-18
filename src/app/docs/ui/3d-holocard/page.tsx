@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ThreeDHolocard } from "@/components/ui/three-d-holocard";
 import { InstallTabs } from "@/components/docs/install-tabs";
-import { Eye, Code, Sparkles } from "lucide-react";
+import { Eye, Code } from "lucide-react";
 
 export default function ThreeDHolocardDocPage() {
   const [tab, setTab] = useState<"preview" | "code">("preview");

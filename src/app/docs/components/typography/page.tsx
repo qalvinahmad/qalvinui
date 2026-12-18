@@ -26,7 +26,7 @@ function CodeBlock({ code, language = "tsx" }: { code: string; language?: string
           {copied ? <Check className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}
         </button>
       </div>
-      <pre className="overflow-x-auto">
+      <pre className="overflow-x-auto" data-language={language}>
         <code className="text-foreground/80">{code}</code>
       </pre>
     </div>
@@ -36,10 +36,10 @@ function CodeBlock({ code, language = "tsx" }: { code: string; language?: string
 function TypographyDemo() {
   return (
     <div className="space-y-4 max-w-md text-left">
-      <h1 className="scroll-m-20 text-3xl font-extrabold tracking-tight">The King's Plan</h1>
+      <h1 className="scroll-m-20 text-3xl font-extrabold tracking-tight">The King&apos;s Plan</h1>
       <p className="text-sm text-muted-foreground">The king, seeing how much happier his subjects were, realized the error of his ways.</p>
       <blockquote className="mt-2 border-l-2 pl-4 italic text-xs text-muted-foreground">
-        "After all," he said, "everyone enjoys a good joke, so it's only fair that they should have some fun."
+        &quot;After all,&quot; he said, &quot;everyone enjoys a good joke, so it&apos;s only fair that they should have some fun.&quot;
       </blockquote>
     </div>
   );
@@ -158,10 +158,10 @@ export function typography() {
                   <TabsTrigger value="bun" className="rounded-none border-b-2 border-transparent data-[state=active]:border-foreground bg-transparent px-0 pb-3 pt-2 font-semibold shadow-none">bun</TabsTrigger>
                 </TabsList>
               </div>
-              <TabsContent value="pnpm" className="mt-4"><CodeBlock code="pnpm dlx @alvinahmad/ui add typography" language="bash" /></TabsContent>
-              <TabsContent value="npm" className="mt-4"><CodeBlock code="npx @alvinahmad/ui add typography" language="bash" /></TabsContent>
-              <TabsContent value="yarn" className="mt-4"><CodeBlock code="npx @alvinahmad/ui add typography" language="bash" /></TabsContent>
-              <TabsContent value="bun" className="mt-4"><CodeBlock code="bunx @alvinahmad/ui add typography" language="bash" /></TabsContent>
+              <TabsContent value="pnpm" className="mt-4"><CodeBlock code="pnpm dlx @alvinahmad/qalvinui add typography" language="bash" /></TabsContent>
+              <TabsContent value="npm" className="mt-4"><CodeBlock code="npx @alvinahmad/qalvinui add typography" language="bash" /></TabsContent>
+              <TabsContent value="yarn" className="mt-4"><CodeBlock code="npx @alvinahmad/qalvinui add typography" language="bash" /></TabsContent>
+              <TabsContent value="bun" className="mt-4"><CodeBlock code="bunx @alvinahmad/qalvinui add typography" language="bash" /></TabsContent>
             </Tabs>
           </TabsContent>
           <TabsContent value="manual" className="mt-6 space-y-6">

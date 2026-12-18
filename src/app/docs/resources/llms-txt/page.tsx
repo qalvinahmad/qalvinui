@@ -11,10 +11,10 @@ Qalvin UI provides 40+ accessible UI components, interactive blocks, creative We
 
 ## CLI & Installation
 
-- Initialize project: \`pnpm dlx @alvinahmad/ui init\`
-- Add component: \`pnpm dlx @alvinahmad/ui add [component-name]\`
-- Add skill: \`pnpm dlx @alvinahmad/ui skills add [skill-name]\`
-- Start MCP server: \`pnpm dlx @alvinahmad/ui mcp\`
+- Initialize project: \`pnpm dlx @alvinahmad/qalvinui init\`
+- Add component: \`pnpm dlx @alvinahmad/qalvinui add [component-name]\`
+- Add skill: \`pnpm dlx @alvinahmad/qalvinui skills add [skill-name]\`
+- Start MCP server: \`pnpm dlx @alvinahmad/qalvinui mcp\`
 
 ## Core Components
 

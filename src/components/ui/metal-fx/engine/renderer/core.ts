@@ -11,7 +11,7 @@
  *      makes higher rates imperceptible.
  */
 import { CANONICAL_GL_SIZE, GL_DPR_CAP } from '../perfConfig';
-import { PRESETS, type PresetMode, type PresetName, type PresetTheme } from '../presets';
+import { PRESETS, type PresetMode } from '../presets';
 import { compileShader, FRAG_SHADER_SRC, linkProgram, VERT_SHADER_SRC } from '../shaders';
 export const CANONICAL_PILL_W = 140;
 export const CANONICAL_PILL_H = 40;

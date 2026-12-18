@@ -3,8 +3,7 @@
 import { useState } from "react";
 import { ThreeDHero } from "@/components/ui/three-d-hero";
 import { InstallTabs } from "@/components/docs/install-tabs";
-import { Eye, Code, Sparkles } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Eye, Code } from "lucide-react";
 
 export default function ThreeDHeroDocPage() {
   const [tab, setTab] = useState<"preview" | "code">("preview");

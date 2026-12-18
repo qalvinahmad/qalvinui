@@ -691,8 +691,8 @@ export default function CardField({
 
   // How far to slide the number so only its last group shows.
   useLayoutEffect(() => {
+    // Only measured while collapsed; expanded, the shift is ignored (see below).
     if (!collapsed) {
-      setShift(0);
       return;
     }
     const last = groupRefs.current[groups.length - 1];
@@ -899,7 +899,7 @@ export default function CardField({
             groupRefs={groupRefs}
             groups={groups}
             hideGhost={collapsed || (number.length === 0 && focus !== "number")}
-            shift={shift}
+            shift={collapsed ? shift : 0}
             slide={slide}
             spec={spec}
             typedLength={number.length}

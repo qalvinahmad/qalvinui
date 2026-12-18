@@ -25,6 +25,7 @@ import { type KeyboardEvent, type PointerEvent, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 const MAX = 45;
+const MIN = -MAX;
 // Ruler spacing: px per degree.
 const PX = 9;
 // A throw keeps going for this long, in seconds of its release speed.
@@ -293,7 +294,7 @@ export default function PhotoStraighten({
       <div
         aria-label="Straighten"
         aria-valuemax={MAX}
-        aria-valuemin={-MAX}
+        aria-valuemin={MIN}
         aria-valuenow={value}
         aria-valuetext={formatAngle(value)}
         className="relative mt-2 h-12 cursor-ew-resize touch-none overflow-hidden rounded-lg outline-none [mask-image:linear-gradient(to_right,transparent,black_20%,black_80%,transparent)] focus-visible:ring-2 focus-visible:ring-zinc-400"

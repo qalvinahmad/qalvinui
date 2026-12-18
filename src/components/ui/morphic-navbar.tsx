@@ -28,9 +28,10 @@ import {
   type PointerEvent,
   type Ref,
   useEffect,
-  useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
+  useLayoutEffect,
 } from "react";
 import { cn } from "@/lib/utils";
 
@@ -363,32 +364,20 @@ function Segment({
   );
 }
 
+function subscribeScroll(onChange: () => void) {
+  window.addEventListener("scroll", onChange, { passive: true });
+  return () => window.removeEventListener("scroll", onChange);
+}
+
 /** True once the page has scrolled past `COMPACT_AFTER`, when enabled. */
 function useScrolledPast(enabled: boolean) {
-  const [past, setPast] = useState(false);
-  useEffect(() => {
-    if (!enabled) {
-      setPast(false);
-      return;
-    }
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      setPast(window.scrollY > COMPACT_AFTER);
-    };
-    const onScroll = () => {
-      if (!frame) {
-        frame = requestAnimationFrame(update);
-      }
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(frame);
-    };
-  }, [enabled]);
-  return past;
+  // The snapshot is a boolean, so scrolling only re-renders when it flips.
+  const past = useSyncExternalStore(
+    subscribeScroll,
+    () => window.scrollY > COMPACT_AFTER,
+    () => false
+  );
+  return enabled && past;
 }
 
 /** Opened by the chevron; folds again after another `COMPACT_AFTER` of scroll. */
@@ -457,12 +446,20 @@ export function MorphicNavbar({
 
   const highlightIndex = previewIndex ?? activeIndex;
 
-  // One spring-driven offset per link, rebuilt only when the count changes.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: the first split only seeds new values; later moves animate them
-  const xs = useMemo(
-    () => splitOffsets(count, activeIndex, null).map((x) => motionValue(x)),
-    [count]
-  );
+  // One spring-driven offset per link, rebuilt only when the count changes
+  // (adjusted during render). The split only seeds new values; later moves
+  // animate them.
+  const [offsetSet, setOffsetSet] = useState(() => ({
+    count,
+    xs: splitOffsets(count, activeIndex, null).map((x) => motionValue(x)),
+  }));
+  if (offsetSet.count !== count) {
+    setOffsetSet({
+      count,
+      xs: splitOffsets(count, activeIndex, null).map((x) => motionValue(x)),
+    });
+  }
+  const xs = offsetSet.xs;
   const fold = useMotionValue(0);
   const chevronX = useMotionValue(0);
   const chevronTransform = useTransform(
@@ -477,11 +474,15 @@ export function MorphicNavbar({
   const suppressClickRef = useRef(false);
   const reduceMotion = useReducedMotion();
   const reduceRef = useRef(false);
-  reduceRef.current = reduceMotion === true;
+  useLayoutEffect(() => {
+    reduceRef.current = reduceMotion === true;
+  });
 
   const live = { activeIndex, highlightIndex, hoverIndex, folded, count };
   const liveRef = useRef(live);
-  liveRef.current = live;
+  useLayoutEffect(() => {
+    liveRef.current = live;
+  });
 
   // Measures the links' natural (untransformed) positions.
   useEffect(() => {
@@ -509,41 +510,43 @@ export function MorphicNavbar({
 
   /** Sends every offset towards where the current state says it belongs. */
   const retargetRef = useRef<(instant: boolean) => void>(() => undefined);
-  retargetRef.current = (instant) => {
-    const state = liveRef.current;
-    const drag = dragRef.current;
-    const jump = instant || reduceRef.current;
-    const to = (value: MotionValue<number>, target: number) => {
-      if (jump) {
-        value.jump(target);
-      } else {
-        animate(value, target, SPRING);
-      }
-    };
-    const layout = layoutRef.current;
-    let targets: number[];
-    let chevron: number;
-    if (state.folded && layout) {
-      const result = foldedOffsets(layout, state.activeIndex);
-      targets = result.xs;
-      chevron = result.chevron;
-    } else {
-      const focus = drag?.scrubbing ? drag.focus : state.highlightIndex;
-      targets = splitOffsets(
-        state.count,
-        focus,
-        drag?.scrubbing ? null : state.hoverIndex
-      );
-      // Unfolded, the chevron waits tucked behind the active link.
-      const anchor = Math.max(0, state.activeIndex);
-      chevron = (layout?.centers[anchor] ?? 0) + (targets[anchor] ?? 0);
-    }
-    for (const [i, value] of xs.entries()) {
-      to(value, targets[i] ?? 0);
-    }
-    to(chevronX, round2(chevron - CHEVRON_SIZE / 2));
-    to(fold, state.folded ? 1 : 0);
-  };
+  useLayoutEffect(() => {
+    retargetRef.current = (instant: boolean) => {
+        const state = liveRef.current;
+        const drag = dragRef.current;
+        const jump = instant || reduceRef.current;
+        const to = (value: MotionValue<number>, target: number) => {
+          if (jump) {
+            value.jump(target);
+          } else {
+            animate(value, target, SPRING);
+          }
+        };
+        const layout = layoutRef.current;
+        let targets: number[];
+        let chevron: number;
+        if (state.folded && layout) {
+          const result = foldedOffsets(layout, state.activeIndex);
+          targets = result.xs;
+          chevron = result.chevron;
+        } else {
+          const focus = drag?.scrubbing ? drag.focus : state.highlightIndex;
+          targets = splitOffsets(
+            state.count,
+            focus,
+            drag?.scrubbing ? null : state.hoverIndex
+          );
+          // Unfolded, the chevron waits tucked behind the active link.
+          const anchor = Math.max(0, state.activeIndex);
+          chevron = (layout?.centers[anchor] ?? 0) + (targets[anchor] ?? 0);
+        }
+        for (const [i, value] of xs.entries()) {
+          to(value, targets[i] ?? 0);
+        }
+        to(chevronX, round2(chevron - CHEVRON_SIZE / 2));
+        to(fold, state.folded ? 1 : 0);
+      };
+  });
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: these are the inputs retarget reads through liveRef
   useEffect(() => {

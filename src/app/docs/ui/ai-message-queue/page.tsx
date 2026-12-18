@@ -3,7 +3,7 @@
 import { useState } from "react";
 import AIMessageQueue from "@/components/ui/ai-message-queue";
 import { InstallTabs } from "@/components/docs/install-tabs";
-import { Sparkles, Layers, Code, Eye } from "lucide-react";
+import { Code, Eye } from "lucide-react";
 
 export default function AIMessageQueueDocPage() {
   const [tab, setTab] = useState<"preview" | "code">("preview");

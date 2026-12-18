@@ -25,6 +25,7 @@ import {
 import {
   type KeyboardEvent,
   type ReactNode,
+  type RefObject,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -95,18 +96,20 @@ function Title({
   text,
   origin,
   direction,
-  panel,
+  panelRef,
 }: {
   text: string;
   origin: Origin | null;
   direction: 1 | -1;
-  panel: HTMLElement | null;
+  /** The panel the title is positioned against (read after commit). */
+  panelRef: RefObject<HTMLElement | null>;
 }) {
   const [scope, run] = useAnimate<HTMLSpanElement>();
   const reduced = useReducedMotion();
 
   useLayoutEffect(() => {
     const el = scope.current;
+    const panel = panelRef.current;
     if (!(el && panel)) {
       return;
     }
@@ -127,13 +130,16 @@ function Title({
       origin.top + origin.height / 2 - (own.top - box.top + own.height / 2);
     // Placed at the row before the first frame, so it never flashes in the
     // header first.
-    el.style.transform = `translateX(${dx}px) translateY(${dy}px) scale(${scale})`;
+    el.style.setProperty(
+      "transform",
+      `translateX(${dx}px) translateY(${dy}px) scale(${scale})`
+    );
     run(
       el,
       { x: [dx, 0], y: [dy, 0], scale: [scale, 1], opacity: [1, 1] },
       PUSH
     );
-  }, [scope, run, origin, direction, panel, reduced]);
+  }, [scope, run, origin, direction, panelRef, reduced]);
 
   return (
     <motion.span
@@ -430,7 +436,7 @@ export function StackPanel({ pages, root, className }: StackPanelProps) {
               direction={direction}
               key={`${top}-${stack.length}`}
               origin={origin}
-              panel={panelRef.current}
+              panelRef={panelRef}
               text={pages[top]?.title ?? ""}
             />
           </AnimatePresence>

@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Zap, Sparkles, RefreshCw } from "lucide-react";
-import { ImageGeneration } from "@/components/ui/img-fx";
+import { Check, Copy, Sparkles } from "lucide-react";
+import { ImageGeneration, type PresetName } from "@/components/ui/img-fx";
 import { cn } from "@/lib/utils";
 
 function CodeBlock({ code, language = "tsx" }: { code: string; language?: string }) {
@@ -26,22 +26,22 @@ function CodeBlock({ code, language = "tsx" }: { code: string; language?: string
           {copied ? <Check className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}
         </button>
       </div>
-      <pre className="overflow-x-auto">
+      <pre className="overflow-x-auto" data-language={language}>
         <code className="text-foreground/80">{code}</code>
       </pre>
     </div>
   );
 }
 
-const PRESETS = [
+const PRESETS: { id: PresetName; label: string; desc: string }[] = [
   { id: "pixels-organic", label: "Chromium Flow", desc: "Organic fluid pixel mosaic melt" },
   { id: "pixels-mechanic", label: "Nebula Mechanic", desc: "Structured quantum grid crystallization" },
   { id: "sweep-gradient", label: "Gradient Sweep", desc: "Silky soft directional gradient reveal" },
-];
+] satisfies { id: PresetName; label: string; desc: string }[];
 
 export default function ImageFxDocPage() {
   const [tab, setTab] = useState<"preview" | "code">("preview");
-  const [preset, setPreset] = useState<string>("pixels-organic");
+  const [preset, setPreset] = useState<PresetName>("pixels-organic");
 
   const usageCode = `import { ImageGeneration } from "@/components/ui/img-fx";
 
@@ -107,7 +107,7 @@ export function ImageGenerationDemo() {
               <div className="relative w-72 h-72 rounded-2xl overflow-hidden border border-border/60 shadow-xl bg-zinc-950">
                 <ImageGeneration
                   key={preset}
-                  preset={preset as any}
+                  preset={preset}
                   theme="auto"
                   className="w-full h-full"
                 >
@@ -184,7 +184,7 @@ export function ImageGenerationDemo() {
               <tr>
                 <td className="px-4 py-3 font-mono text-foreground font-semibold">preset</td>
                 <td className="px-4 py-3 font-mono text-xs">PresetName</td>
-                <td className="px-4 py-3 font-mono text-xs">"pixels-organic"</td>
+                <td className="px-4 py-3 font-mono text-xs">&quot;pixels-organic&quot;</td>
                 <td className="px-4 py-3">Mosaic shader choreography profile.</td>
               </tr>
               <tr>
@@ -195,8 +195,8 @@ export function ImageGenerationDemo() {
               </tr>
               <tr>
                 <td className="px-4 py-3 font-mono text-foreground font-semibold">theme</td>
-                <td className="px-4 py-3 font-mono text-xs">"auto" | "light" | "dark"</td>
-                <td className="px-4 py-3 font-mono text-xs">"auto"</td>
+                <td className="px-4 py-3 font-mono text-xs">&quot;auto&quot; | &quot;light&quot; | &quot;dark&quot;</td>
+                <td className="px-4 py-3 font-mono text-xs">&quot;auto&quot;</td>
                 <td className="px-4 py-3">Color theme mode for mosaic backgrounds.</td>
               </tr>
               <tr>

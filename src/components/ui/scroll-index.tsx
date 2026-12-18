@@ -581,7 +581,7 @@ function SampleArticle() {
       </p>
       <h2 className={h2}>Accessibility</h2>
       <p className={p}>
-        Keyboard first. If a component can't be used without a mouse, it is not
+        Keyboard first. If a component can&apos;t be used without a mouse, it is not
         finished. Test with a screen reader before review, not after launch, and
         treat reduced motion as a real setting.
       </p>
@@ -594,7 +594,7 @@ function SampleArticle() {
         Every release gets a short note: what changed, why, and what to do about
         it, in that order.
       </p>
-      <h2 className={h2}>What's next</h2>
+      <h2 className={h2}>What&apos;s next</h2>
       <p className={p}>
         Theming per product, a token pipeline that feeds design and code from
         the same file, and fewer components, not more.

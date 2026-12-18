@@ -22,7 +22,7 @@ import {
   effectiveCellSize,
   effectivePaletteColor,
   type Instance,
-  type SharedRenderer
+  type SharedRenderer,
 } from './renderer';
 
 /** Side length of the square buffer used to evaluate the reveal mask shape
@@ -1337,7 +1337,6 @@ function paintBoilFrame(
   // nearest-neighbour upscale, so each chunky cell's colour morphs smoothly
   // to the new image's colour at that spot. No smooth base during the churn
   // stages — dropped cells stay transparent so the shader shows through.
-  const { sx, sy, sw, sh } = computeCoverSourceRect(img, targetW, targetH);
   pixCtx.globalCompositeOperation = 'source-over';
   pixCtx.clearRect(0, 0, gridX, gridY);
   pixCtx.imageSmoothingEnabled = true;

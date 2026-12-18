@@ -23,7 +23,7 @@ export interface UseCopyToClipboardReturn {
  * ```tsx
  * const { isCopied, copy } = useCopyToClipboard();
  * return (
- *   <button onClick={() => copy("pnpm dlx @alvinahmad/ui init")}>
+ *   <button onClick={() => copy("pnpm dlx @alvinahmad/qalvinui init")}>
  *     {isCopied ? "Copied!" : "Copy Command"}
  *   </button>
  * );

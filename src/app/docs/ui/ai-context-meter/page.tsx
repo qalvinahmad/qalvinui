@@ -3,7 +3,7 @@
 import { useState } from "react";
 import AIContextMeter from "@/components/ui/ai-context-meter";
 import { InstallTabs } from "@/components/docs/install-tabs";
-import { Sparkles, Layers, Code, Eye } from "lucide-react";
+import { Code, Eye } from "lucide-react";
 
 export default function AIContextMeterDocPage() {
   const [tab, setTab] = useState<"preview" | "code">("preview");

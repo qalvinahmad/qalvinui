@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Minus, Plus, ShoppingCart, X, CreditCard, CheckCircle2, Loader2, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import NumberFlow from "@number-flow/react";
 import { toast } from "sonner";
 
 export interface Product {

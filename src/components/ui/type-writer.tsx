@@ -182,11 +182,9 @@ export default function TypewriterTitle({
   // Reduced motion: show the final phrase, no typing loop. Keyed on the
   // phrase itself so new `sequences` still update the text.
   const finalText = sequences.at(-1)?.text ?? "";
-  useEffect(() => {
-    if (shouldReduceMotion) {
-      setScreen({ text: finalText, selected: 0 });
-    }
-  }, [shouldReduceMotion, finalText]);
+  const shown: Screen = shouldReduceMotion
+    ? { text: finalText, selected: 0 }
+    : screen;
 
   useEffect(() => {
     if (shouldReduceMotion) {
@@ -373,8 +371,8 @@ export default function TypewriterTitle({
     isRunning,
   ]);
 
-  const kept = screen.text.slice(0, screen.text.length - screen.selected);
-  const selected = screen.text.slice(kept.length);
+  const kept = shown.text.slice(0, shown.text.length - shown.selected);
+  const selected = shown.text.slice(kept.length);
 
   return (
     <Component

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ThreeDBookShowcase } from "@/components/ui/three-d-book-showcase";
 import { InstallTabs } from "@/components/docs/install-tabs";
-import { Eye, Code, BookOpen, Sparkles } from "lucide-react";
+import { Eye, Code } from "lucide-react";
 
 export default function ThreeDBookShowcaseDocPage() {
   const [tab, setTab] = useState<"preview" | "code">("preview");

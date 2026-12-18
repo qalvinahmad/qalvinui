@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { Check, Copy, ExternalLink, Calendar, Grid, List } from "lucide-react";
+import { useState } from "react";
+import { Check, Copy, ExternalLink } from "lucide-react";
 import {
   SegmentedControl,
   SegmentedControlItem,
@@ -132,7 +132,7 @@ export function SegmentedControlDemo() {
       <div className="space-y-4">
         <h2 id="installation" className="text-2xl font-bold tracking-tight">Installation</h2>
         <div className="relative rounded-lg border bg-muted/50 p-4 font-mono text-sm">
-          <code>npx @alvinahmad/ui add segmented-control</code>
+          <code>npx @alvinahmad/qalvinui add segmented-control</code>
         </div>
       </div>
 

@@ -1,22 +1,18 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
-  Terminal,
   Layers,
   Sparkles,
   Palette,
   Bot,
   Copy,
   Check,
-  Code2,
-  Cpu,
   BookOpen,
 } from "lucide-react";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
 
 function CliBlock({ command }: { command: string }) {
   const [copied, setCopied] = useState(false);
@@ -63,11 +59,11 @@ export default function DocsPage() {
         <p className="text-sm text-muted-foreground">
           Initialize Qalvin UI in any modern Next.js, Vite, or React application with a single CLI command:
         </p>
-        <CliBlock command="pnpm dlx @alvinahmad/ui init" />
+        <CliBlock command="pnpm dlx @alvinahmad/qalvinui init" />
         <p className="text-sm text-muted-foreground mt-2">
           Add any UI component directly into your workspace source code:
         </p>
-        <CliBlock command="pnpm dlx @alvinahmad/ui add button autocomplete composer group" />
+        <CliBlock command="pnpm dlx @alvinahmad/qalvinui add button autocomplete composer group" />
       </div>
 
       {/* Key Architectural Pillars */}

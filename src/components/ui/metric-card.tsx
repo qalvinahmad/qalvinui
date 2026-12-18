@@ -501,15 +501,17 @@ export default function MetricCard({
 
   const last = info.current.length - 1;
 
+  // `info.current` is the current period's series (not a React ref).
+  const series = info.current;
   const pinned = useMemo(
     () =>
       events
         .map((e) => ({
           ...e,
-          at: info.current.findIndex((p) => p.date === e.date),
+          at: series.findIndex((p) => p.date === e.date),
         }))
         .filter((e) => e.at >= 0),
-    [events, info.current]
+    [events, series]
   );
 
   const indexAt = useCallback(

@@ -488,7 +488,8 @@ export default function ShapeHero({
   const rootRef = useRef<HTMLElement>(null);
   const layerRef = useRef<HTMLDivElement>(null);
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: restarts the drop when the set of shapes changes, not on every new array.
+  // Restarts the drop when the set of shapes changes, not on every new array.
+  const shapesKey = shapes.map((shape) => shape.id).join("|");
   useEffect(() => {
     const root = rootRef.current;
     const layer = layerRef.current;
@@ -639,7 +640,7 @@ export default function ShapeHero({
       layer.removeEventListener("pointerup", onUp);
       layer.removeEventListener("pointercancel", onUp);
     };
-  }, [shapes.map((shape) => shape.id).join("|"), fill]);
+  }, [shapesKey, fill]);
 
   return (
     <section

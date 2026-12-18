@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ThreeDGlassButton } from "@/components/ui/three-d-glass-button";
 import { InstallTabs } from "@/components/docs/install-tabs";
-import { Eye, Code, Sparkles } from "lucide-react";
+import { Eye, Code } from "lucide-react";
 
 export default function ThreeDGlassButtonDocPage() {
   const [tab, setTab] = useState<"preview" | "code">("preview");
@@ -108,7 +108,7 @@ export function GlassAiButtonDemo() {
               <tr>
                 <td className="p-3 font-mono text-xs">height</td>
                 <td className="p-3 font-mono text-xs text-muted-foreground">string | number</td>
-                <td className="p-3 font-mono text-xs">"520px"</td>
+                <td className="p-3 font-mono text-xs">&quot;520px&quot;</td>
                 <td className="p-3 text-muted-foreground">Tinggi container kanvas tombol kaca.</td>
               </tr>
               <tr>

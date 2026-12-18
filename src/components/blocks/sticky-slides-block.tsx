@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { StickySlides, DEFAULT_STICKY_SLIDES } from "@/components/ui/sticky-slides";
-import { Layers, Smartphone, Monitor, Tablet, ArrowDown } from "lucide-react";
+import { StickySlides } from "@/components/ui/sticky-slides";
+import { ArrowDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface StickySlidesBlockProps {
@@ -10,9 +9,7 @@ export interface StickySlidesBlockProps {
   forceMode?: "desktop" | "tablet" | "mobile";
 }
 
-export function StickySlidesBlock({ className, forceMode }: StickySlidesBlockProps) {
-  const isMobile = forceMode === "mobile";
-  const [slideMode, setSlideMode] = useState<"viewport" | "container">("container");
+export function StickySlidesBlock({ className }: StickySlidesBlockProps) {
 
   return (
     <div className={cn("w-full max-w-4xl mx-auto space-y-4", className)}>

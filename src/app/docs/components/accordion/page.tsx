@@ -2,8 +2,7 @@
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/custom-tabs";
 import { useState } from "react";
-import { ChevronDown, Check, Copy } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { Check, Copy } from "lucide-react";
 
 function CodeBlock({ code, language = "tsx" }: { code: string; language?: string }) {
   const [copied, setCopied] = useState(false);
@@ -26,7 +25,7 @@ function CodeBlock({ code, language = "tsx" }: { code: string; language?: string
           {copied ? <Check className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}
         </button>
       </div>
-      <pre className="overflow-x-auto">
+      <pre className="overflow-x-auto" data-language={language}>
         <code className="text-foreground/80">{code}</code>
       </pre>
     </div>
@@ -257,16 +256,16 @@ export { Accordion, AccordionItem, AccordionTrigger, AccordionContent }
                 <TabsTrigger value="bun">bun</TabsTrigger>
               </TabsList>
               <TabsContent value="pnpm">
-                <CodeBlock code="pnpm dlx @alvinahmad/ui add accordion" language="bash" />
+                <CodeBlock code="pnpm dlx @alvinahmad/qalvinui add accordion" language="bash" />
               </TabsContent>
               <TabsContent value="npm">
-                <CodeBlock code="npx @alvinahmad/ui add accordion" language="bash" />
+                <CodeBlock code="npx @alvinahmad/qalvinui add accordion" language="bash" />
               </TabsContent>
               <TabsContent value="yarn">
-                <CodeBlock code="npx @alvinahmad/ui add accordion" language="bash" />
+                <CodeBlock code="npx @alvinahmad/qalvinui add accordion" language="bash" />
               </TabsContent>
               <TabsContent value="bun">
-                <CodeBlock code="bunx --bun @alvinahmad/ui add accordion" language="bash" />
+                <CodeBlock code="bunx --bun @alvinahmad/qalvinui add accordion" language="bash" />
               </TabsContent>
             </Tabs>
           </TabsContent>

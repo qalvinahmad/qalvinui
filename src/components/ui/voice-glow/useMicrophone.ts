@@ -111,6 +111,9 @@ export function useMicrophone(options: UseMicrophoneOptions = {}): UseMicrophone
   }, []);
 
   useEffect(() => {
+    // Opt-in: requesting the microphone is a side effect on an external
+    // system (permission prompt + MediaStream), which is what effects are for.
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- start() flips state to 'requesting' before awaiting getUserMedia
     if (autoStart) void start();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoStart]);

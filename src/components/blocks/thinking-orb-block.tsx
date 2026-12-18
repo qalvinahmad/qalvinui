@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
-import { ThinkingOrb, type OrbSize } from "@/components/ui/thinking-orb";
-import { Sparkles, Bot, Zap, RefreshCw } from "lucide-react";
+import { useState } from "react";
+import { ThinkingOrb, type OrbSize, type OrbState } from "@/components/ui/thinking-orb";
+import { Sparkles, Bot } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const ORB_STATES = [
@@ -21,7 +21,7 @@ export interface ThinkingOrbBlockProps {
 }
 
 export function ThinkingOrbBlock({ className, forceMode }: ThinkingOrbBlockProps) {
-  const [selectedState, setSelectedState] = useState<string>("working");
+  const [selectedState, setSelectedState] = useState<OrbState>("working");
   const [speed, setSpeed] = useState<number>(1);
   const [size, setSize] = useState<OrbSize>(64);
 
@@ -44,7 +44,7 @@ export function ThinkingOrbBlock({ className, forceMode }: ThinkingOrbBlockProps
             <div className="absolute w-32 h-32 rounded-full bg-primary/20 blur-2xl animate-pulse pointer-events-none" />
             <ThinkingOrb
               key={`${selectedState}-${speed}-${size}`}
-              state={selectedState as any}
+              state={selectedState}
               size={size}
               speed={speed}
               theme="auto"

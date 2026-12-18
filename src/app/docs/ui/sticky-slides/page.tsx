@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Layers, ArrowDown, FileCode, Sparkles } from "lucide-react";
+import { Check, Copy, Layers } from "lucide-react";
 import { StickySlides } from "@/components/ui/sticky-slides";
 import { cn } from "@/lib/utils";
 
@@ -26,7 +26,7 @@ function CodeBlock({ code, language = "tsx" }: { code: string; language?: string
           {copied ? <Check className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}
         </button>
       </div>
-      <pre className="overflow-x-auto">
+      <pre className="overflow-x-auto" data-language={language}>
         <code className="text-foreground/80">{code}</code>
       </pre>
     </div>
@@ -252,8 +252,8 @@ export const slides: SlideData[] = [
               <tr>
                 <td className="px-4 py-3 font-mono text-foreground font-semibold">slideHeightClass</td>
                 <td className="px-4 py-3 font-mono text-xs">string</td>
-                <td className="px-4 py-3 font-mono text-xs">"h-screen"</td>
-                <td className="px-4 py-3">Tailwind height utility class for each sticky slide ("h-screen", "h-[500px]").</td>
+                <td className="px-4 py-3 font-mono text-xs">&quot;h-screen&quot;</td>
+                <td className="px-4 py-3">Tailwind height utility class for each sticky slide (&quot;h-screen&quot;, &quot;h-[500px]&quot;).</td>
               </tr>
               <tr>
                 <td className="px-4 py-3 font-mono text-foreground font-semibold">showIndicators</td>

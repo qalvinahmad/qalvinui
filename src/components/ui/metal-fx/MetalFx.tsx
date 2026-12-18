@@ -1,11 +1,13 @@
 import {
   forwardRef,
+  useCallback,
   useEffect,
   useImperativeHandle,
   useLayoutEffect,
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
   type CSSProperties,
 } from 'react';
 import type { MetalFxInstance } from './engine/renderer/core';
@@ -49,33 +51,28 @@ setGlowCallback((inst, nowMs) => {
   updateGlow(entry.handles, inst, nowMs, inst.opacityMul, entry.themeRef.current);
 });
 
+const DARK_SCHEME = '(prefers-color-scheme: dark)';
+
+function subscribeColorScheme(onChange: () => void): () => void {
+  if (typeof window === 'undefined' || !window.matchMedia) return () => {};
+  const mql = window.matchMedia(DARK_SCHEME);
+  mql.addEventListener('change', onChange);
+  return () => mql.removeEventListener('change', onChange);
+}
+
+function readColorScheme(): 'dark' | 'light' {
+  if (typeof window === 'undefined' || !window.matchMedia) return 'dark';
+  return window.matchMedia(DARK_SCHEME).matches ? 'dark' : 'light';
+}
+
 /**
  * Resolves 'auto' theme to 'dark' | 'light' and keeps it in sync with
- * the OS preference via matchMedia.
- *
- * The useState initialiser runs synchronously so the resolved value is
- * available on the first render (no flash). The useEffect then attaches
- * the MQL listener and calls update() immediately to handle the case
- * where the OS preference changed between SSR and hydration.
+ * the OS preference via matchMedia (useSyncExternalStore: 'dark' on the
+ * server and during hydration, then the live client value).
  */
 function useResolvedTheme(theme: MetalFxTheme): 'dark' | 'light' {
-  const [resolved, setResolved] = useState<'dark' | 'light'>(() => {
-    if (theme !== 'auto') return theme;
-    if (typeof window === 'undefined' || !window.matchMedia) return 'dark';
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  });
-
-  useEffect(() => {
-    if (theme !== 'auto') { setResolved(theme); return; }
-    if (typeof window === 'undefined' || !window.matchMedia) return;
-    const mql = window.matchMedia('(prefers-color-scheme: dark)');
-    const update = () => setResolved(mql.matches ? 'dark' : 'light');
-    update();
-    mql.addEventListener('change', update);
-    return () => mql.removeEventListener('change', update);
-  }, [theme]);
-
-  return resolved;
+  const system = useSyncExternalStore(subscribeColorScheme, readColorScheme, () => 'dark' as const);
+  return theme === 'auto' ? system : theme;
 }
 
 /**
@@ -123,15 +120,17 @@ export const MetalFx = forwardRef<HTMLDivElement, MetalFxProps>(function MetalFx
 
   const [ready, setReady] = useState(false);
   const resolvedTheme = useResolvedTheme(theme);
-  // Write during render (not in an effect) so the glow callback always sees
-  // the up-to-date theme on the very next tick.
-  themeRef.current = resolvedTheme;
+  // Sync in a layout effect (before paint) so the glow callback, which runs on
+  // the next animation frame, always sees the up-to-date theme.
+  useLayoutEffect(() => {
+    themeRef.current = resolvedTheme;
+  }, [resolvedTheme]);
   const shape: 'pill' | 'circle' = variant === 'circle' ? 'circle' : 'pill';
   const glowEnabled = !disableGlow;
 
   useImperativeHandle(forwardedRef, () => rootRef.current as HTMLDivElement, []);
 
-  const resolveRadius = (w: number, h: number) => {
+  const resolveRadius = useCallback((w: number, h: number) => {
     // variant='circle' is the user's explicit promise that the wrapped
     // element should render as a circle. Always pick min(w,h)/2 so the
     // engine produces a true circle even when the child's CSS border-radius
@@ -151,7 +150,7 @@ export const MetalFx = forwardRef<HTMLDivElement, MetalFxProps>(function MetalFx
           return initialWrapperRadiusRef.current;
         })();
     return Math.min(raw, Math.min(w, h) / 2);
-  };
+  }, [shape, borderRadius]);
 
   useEffect(() => { setSharedPreset(preset, resolvedTheme); }, [preset, resolvedTheme]);
   // `paused` is per-instance: it freezes only this instance's 2D canvas while
@@ -279,6 +278,10 @@ export const MetalFx = forwardRef<HTMLDivElement, MetalFxProps>(function MetalFx
       glowHandlesRef.current = null;
       if (glowHost) glowHost.innerHTML = '';
     };
+    // Lifecycle of the imperative GL instance: created per shape, then kept.
+    // paused / scale / shaderScale / ringCssPx / radius changes are applied by
+    // the dedicated sync effects instead of tearing the instance down.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- mount-per-shape lifecycle; other props are re-synced by their own effects
   }, [shape]);
 
   // strength=1 maps directly to a full-opacity composite (opacityMul=1) for
@@ -308,9 +311,8 @@ export const MetalFx = forwardRef<HTMLDivElement, MetalFxProps>(function MetalFx
 
   // Separate from the main lifecycle effect so borderRadius / variant / theme
   // changes re-sync the radius without destroying and recreating the instance.
-  // biome-ignore covers shape, which is derived from variant and identical to
-  // inst.kind — adding it would be correct but redundant.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: trigger deps for radius re-sync
+  // resolvedTheme / variant are trigger deps: a theme or variant switch can
+  // change the wrapped element's computed radius.
   useEffect(() => {
     const root = rootRef.current;
     const inst = instanceRef.current;
@@ -319,7 +321,7 @@ export const MetalFx = forwardRef<HTMLDivElement, MetalFxProps>(function MetalFx
     updateInstance(inst, { cornerRadius });
     root.style.setProperty('--mfx-radius', `${cornerRadius}px`);
     root.style.borderRadius = `${cornerRadius}px`;
-  }, [borderRadius, resolvedTheme, variant, shape]);
+  }, [resolveRadius, resolvedTheme, variant]);
 
   // --mfx-strength is consumed by downstream CSS (e.g. content opacity rules).
   // Spread style last so consumer inline styles can still override other props.

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import CarouselCards from "@/components/ui/carousel-cards";
 import { InstallTabs } from "@/components/docs/install-tabs";
-import { Sparkles, Layers, Code, Eye } from "lucide-react";
+import { Code, Eye } from "lucide-react";
 
 export default function CarouselCardsDocPage() {
   const [tab, setTab] = useState<"preview" | "code">("preview");

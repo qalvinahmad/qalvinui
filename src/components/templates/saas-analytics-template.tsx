@@ -1,24 +1,13 @@
 "use client";
 
-import { useState } from "react";
 import {
-  TrendingUp,
-  CreditCard,
-  Zap,
   ArrowUpRight,
   ArrowDownRight,
-  Shield,
-  Layers,
-  Sparkles,
-  PieChart,
-  Activity,
-  CheckCircle2,
   RefreshCw,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
+import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 
 interface TemplateProps {
   primaryColor?: string;
@@ -29,7 +18,6 @@ export function SaaSAnalyticsTemplate({
   primaryColor = "#2563eb",
   fontFamily,
 }: TemplateProps) {
-  const [billingCycle, setBillingCycle] = useState("annual");
 
   const planTiers = [
     { name: "Starter Tier ($0/mo)", count: 3200, pct: 45, color: "#71717a" },

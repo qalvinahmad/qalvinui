@@ -28,6 +28,7 @@ import {
   useId,
   useRef,
   useState,
+  useLayoutEffect,
 } from "react";
 import { cn } from "@/lib/utils";
 
@@ -339,7 +340,9 @@ export default function DetentDial({
   // past it never changes the value by accident. The listener is attached
   // once and reads the latest props through a ref.
   const wheelStep = useRef({ disabled, step, stepBy });
-  wheelStep.current = { disabled, step, stepBy };
+  useLayoutEffect(() => {
+    wheelStep.current = { disabled, step, stepBy };
+  });
   useEffect(() => {
     const knob = knobRef.current;
     if (!knob) {
@@ -401,6 +404,15 @@ export default function DetentDial({
     };
   }
 
+  // Tick lengths as rendered; the frame loop below only rewrites ticks that
+  // differ from what is on screen, so the cache is synced after each commit.
+  const renderedLengths = Array.from({ length: tickCount + 1 }, (_, i) =>
+    tickLength(i, rotation.get())
+  );
+  useLayoutEffect(() => {
+    tickLengths.current = renderedLengths;
+  });
+
   // Written straight to the lines each frame; no re-render while turning.
   useMotionValueEvent(rotation, "change", (indicatorAngle) => {
     for (let i = 0; i <= tickCount; i++) {
@@ -434,11 +446,9 @@ export default function DetentDial({
         viewBox={`0 0 ${size} ${size}`}
         width={size}
       >
-        {Array.from({ length: tickCount + 1 }, (_, i) => {
+        {renderedLengths.map((length, i) => {
           const lit = i <= activeTick;
           const current = i === activeTick;
-          const length = tickLength(i, rotation.get());
-          tickLengths.current[i] = length;
           const { a, b } = tickGeometry(i, length);
           return (
             <line

@@ -1066,7 +1066,7 @@ export default function AgentStatus() {
     name: "Install",
     path: "Terminal",
     description: "ThinkingOrb uses pure HTML5 canvas without external 3D libraries.",
-    code: `npx @alvinahmad/ui add thinking-orb
+    code: `npx @alvinahmad/qalvinui add thinking-orb
 
 # Dependencies: Pure React & Canvas (0 runtime dependencies!)`,
   },
@@ -1114,7 +1114,7 @@ export default function MetalButtonDemo() {
     name: "Install",
     path: "Terminal",
     description: "Install MetalFx shader effect.",
-    code: `npx @alvinahmad/ui add metal-fx
+    code: `npx @alvinahmad/qalvinui add metal-fx
 
 # Native WebGL shader (Runs on all modern browsers with hardware acceleration)`,
   },

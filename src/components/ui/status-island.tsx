@@ -525,10 +525,10 @@ export default function StatusIslandDemo({
   }, []);
 
   const run = useCallback(
-    (
+    function run(
       id: string,
       options: { speed: number; failAt?: number; onDone: () => void }
-    ) => {
+    ) {
       let progress = 0;
       const timer = window.setInterval(() => {
         progress = Math.min(

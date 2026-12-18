@@ -111,13 +111,13 @@ export const BorderBeam = forwardRef<HTMLDivElement, BorderBeamProps>(
       return () => observer.disconnect();
     }, [customBorderRadius, children]);
 
-    useEffect(() => {
-      if (active && !isActive && !isFading) {
-        setIsActive(true);
-      } else if (!active && isActive && !isFading) {
-        setIsFading(true);
-      }
-    }, [active, isActive, isFading]);
+    // Follow the `active` prop (adjusted during render). Deactivation goes through
+    // a fading phase that the animationend handler completes.
+    if (active && !isActive && !isFading) {
+      setIsActive(true);
+    } else if (!active && isActive && !isFading) {
+      setIsFading(true);
+    }
 
     // Pause the (paint-heavy) animations while the element is scrolled offscreen.
     // This stops per-frame painting entirely for hidden instances without changing
@@ -142,10 +142,8 @@ export const BorderBeam = forwardRef<HTMLDivElement, BorderBeamProps>(
     // element (~350x140). Measure the actual wrapped element and scale the glow
     // per-axis so the halo grows/shrinks to fit any component it's applied to.
     useEffect(() => {
-      if (size !== 'pulse-outside') {
-        setPulseGlowScale({ x: 1, y: 1 });
-        return;
-      }
+      // The scale is only read for the pulse-outside variant (see mergedStyle).
+      if (size !== 'pulse-outside') return;
 
       const el = internalRef.current;
       if (!el) return;

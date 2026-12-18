@@ -3,7 +3,7 @@
 import { useState } from "react";
 import NowPlaying from "@/components/ui/liquid-glass-card";
 import { InstallTabs } from "@/components/docs/install-tabs";
-import { Sparkles, Layers, Code, Eye } from "lucide-react";
+import { Code, Eye } from "lucide-react";
 
 export default function NowPlayingDocPage() {
   const [tab, setTab] = useState<"preview" | "code">("preview");

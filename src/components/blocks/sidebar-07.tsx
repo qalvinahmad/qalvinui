@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import {
   LayoutDashboard,
   Users,
@@ -9,7 +9,6 @@ import {
   ChevronRight,
   PieChart,
   FolderGit2,
-  Bell,
   LogOut,
 } from "lucide-react";
 import { cn } from "@/lib/utils";

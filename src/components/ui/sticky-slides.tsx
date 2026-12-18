@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { ChevronDown } from "lucide-react";
 
@@ -62,6 +62,34 @@ export function StickySlides({
 }: StickySlidesProps) {
   const [activeSlide, setActiveSlide] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
+  const slideCount = slides.length;
+  const hasChildren = Boolean(children);
+
+  // Track which slide is on screen so the indicator follows the scroll.
+  useEffect(() => {
+    const el = containerRef.current;
+    if (hasChildren || !el || slideCount === 0) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const slideHeight = el.offsetHeight / slideCount;
+      if (slideHeight <= 0) return;
+      const scrolled = -el.getBoundingClientRect().top;
+      const index = Math.round(scrolled / slideHeight);
+      setActiveSlide(Math.min(slideCount - 1, Math.max(0, index)));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [hasChildren, slideCount]);
 
   // If custom children are provided, render them in relative sticky layout
   if (children) {

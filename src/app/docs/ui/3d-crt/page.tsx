@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ThreeDCrt, CrtVariant } from "@/components/ui/three-d-crt";
 import { InstallTabs } from "@/components/docs/install-tabs";
-import { Eye, Code, Monitor, Terminal } from "lucide-react";
+import { Eye, Code } from "lucide-react";
 
 export default function ThreeDCrtDocPage() {
   const [tab, setTab] = useState<"preview" | "code">("preview");
@@ -160,8 +160,8 @@ export function CrtDemo() {
             <tbody className="divide-y divide-border">
               <tr>
                 <td className="p-3 font-mono text-xs">variant</td>
-                <td className="p-3 font-mono text-xs text-muted-foreground">"terminal" | "cinematic" | "blue-screen" | "nintendo"</td>
-                <td className="p-3 font-mono text-xs">"terminal"</td>
+                <td className="p-3 font-mono text-xs text-muted-foreground">&quot;terminal&quot; | &quot;cinematic&quot; | &quot;blue-screen&quot; | &quot;nintendo&quot;</td>
+                <td className="p-3 font-mono text-xs">&quot;terminal&quot;</td>
                 <td className="p-3 text-muted-foreground">Preset tampilan tabung CRT retro.</td>
               </tr>
               <tr>
@@ -191,7 +191,7 @@ export function CrtDemo() {
               <tr>
                 <td className="p-3 font-mono text-xs">height</td>
                 <td className="p-3 font-mono text-xs text-muted-foreground">string | number</td>
-                <td className="p-3 font-mono text-xs">"640px"</td>
+                <td className="p-3 font-mono text-xs">&quot;640px&quot;</td>
                 <td className="p-3 text-muted-foreground">Tinggi container kanvas CRT.</td>
               </tr>
               <tr>

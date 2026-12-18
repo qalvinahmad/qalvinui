@@ -3,7 +3,7 @@
 import { useState } from "react";
 import AICitations from "@/components/ui/ai-citations";
 import { InstallTabs } from "@/components/docs/install-tabs";
-import { Sparkles, Layers, Code, Eye } from "lucide-react";
+import { Code, Eye } from "lucide-react";
 
 export default function AICitationsDocPage() {
   const [tab, setTab] = useState<"preview" | "code">("preview");

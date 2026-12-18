@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ThreeDWarpField, WarpFieldVariant } from "@/components/ui/three-d-warp-field";
 import { InstallTabs } from "@/components/docs/install-tabs";
-import { Eye, Code, Zap, Sparkles } from "lucide-react";
+import { Eye, Code } from "lucide-react";
 
 export default function ThreeDWarpFieldDocPage() {
   const [tab, setTab] = useState<"preview" | "code">("preview");

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import SwitchButton from "@/components/ui/switch-button";
 import { InstallTabs } from "@/components/docs/install-tabs";
-import { Sparkles, Layers, Code, Eye } from "lucide-react";
+import { Code, Eye } from "lucide-react";
 
 export default function SwitchButtonDocPage() {
   const [tab, setTab] = useState<"preview" | "code">("preview");

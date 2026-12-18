@@ -4,27 +4,16 @@ import { useState } from "react";
 import {
   Users,
   Building2,
-  DollarSign,
-  TrendingUp,
   Plus,
   Search,
-  Filter,
   Phone,
   Mail,
-  Calendar,
-  MoreVertical,
-  CheckCircle2,
-  Clock,
-  ArrowRight,
-  Sparkles,
-  Tag,
   Kanban,
   ListFilter,
-  ChevronRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Progress } from "@/components/ui/progress";
 

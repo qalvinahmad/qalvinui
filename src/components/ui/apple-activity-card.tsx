@@ -17,7 +17,7 @@ import {
   useInView,
   useReducedMotion,
 } from "framer-motion";
-import { type CSSProperties, useEffect, useId, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useId, useRef, useState, useMemo } from "react";
 import { cn } from "@/lib/utils";
 
 export interface ActivityData {
@@ -444,9 +444,14 @@ export default function AppleActivityCard({
   const reduceMotion = useReducedMotion() ?? false;
   const [active, setActive] = useState<number | null>(null);
   // The legend's numbers, counted up by the ring that owns them.
-  const countRefs = useRef<{ current: HTMLSpanElement | null }[]>([]);
-  countRefs.current = activities.map(
-    (_, index) => countRefs.current[index] ?? { current: null }
+  // One stable holder per ring, recreated only when the ring count changes.
+  const ringCount = activities.length;
+  const countRefs = useMemo(
+    () =>
+      Array.from({ length: ringCount }, () => ({
+        current: null as HTMLSpanElement | null,
+      })),
+    [ringCount]
   );
 
   return (
@@ -479,7 +484,7 @@ export default function AppleActivityCard({
             >
               {activities.map((activity, index) => (
                 <CircleProgress
-                  countRef={countRefs.current[index]}
+                  countRef={countRefs[index]}
                   data={activity}
                   dimmed={active !== null && active !== index}
                   index={index}
@@ -500,7 +505,7 @@ export default function AppleActivityCard({
             <DetailedActivityInfo
               active={active}
               activities={activities}
-              countRefs={countRefs.current}
+              countRefs={countRefs}
               inView={inView}
               onActive={setActive}
             />

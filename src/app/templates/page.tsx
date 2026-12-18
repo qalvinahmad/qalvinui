@@ -9,8 +9,6 @@ import {
   Copy,
   Check,
   Sparkles,
-  ArrowRight,
-  ExternalLink,
   Sliders,
   Layout,
   LayoutDashboard,
@@ -25,10 +23,10 @@ import { AdminDashboardTemplate } from "@/components/templates/admin-dashboard-t
 import { CRMTemplate } from "@/components/templates/crm-template";
 import { SaaSAnalyticsTemplate } from "@/components/templates/saas-analytics-template";
 
+type TemplateId = "landing" | "admin" | "crm" | "saas";
+
 export default function TemplatesPage() {
-  const [selectedTemplate, setSelectedTemplate] = useState<
-    "landing" | "admin" | "crm" | "saas"
-  >("landing");
+  const [selectedTemplate, setSelectedTemplate] = useState<TemplateId>("landing");
   const [viewport, setViewport] = useState<"desktop" | "tablet" | "mobile">(
     "desktop"
   );
@@ -63,7 +61,7 @@ export default function TemplatesPage() {
       icon: LineChart,
       badge: "Analytics",
     },
-  ];
+  ] as const;
 
   const handleCopyCode = () => {
     const importMap = {
@@ -133,7 +131,7 @@ export default function TemplatesPage() {
             <button
               key={tpl.id}
               type="button"
-              onClick={() => setSelectedTemplate(tpl.id as any)}
+              onClick={() => setSelectedTemplate(tpl.id)}
               className={`flex flex-col text-left p-4 rounded-2xl border transition-all cursor-pointer relative ${
                 isSelected
                   ? "border-primary bg-primary/5 shadow-md ring-1 ring-primary/30"

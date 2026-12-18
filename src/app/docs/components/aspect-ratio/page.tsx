@@ -3,6 +3,7 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/custom-tabs";
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
+import Image from "next/image";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 
 function CodeBlock({ code, language = "tsx" }: { code: string; language?: string }) {
@@ -26,7 +27,7 @@ function CodeBlock({ code, language = "tsx" }: { code: string; language?: string
           {copied ? <Check className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}
         </button>
       </div>
-      <pre className="overflow-x-auto">
+      <pre className="overflow-x-auto" data-language={language}>
         <code className="text-foreground/80">{code}</code>
       </pre>
     </div>
@@ -37,10 +38,12 @@ function AspectRatioDemo() {
   return (
     <div className="w-[350px] overflow-hidden rounded-xl border">
       <AspectRatio ratio={16 / 9} className="bg-muted flex items-center justify-center">
-        <img
+        <Image
           src="https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?w=800&auto=format&fit=crop&q=80"
           alt="Photo by Drew Beamer"
-          className="h-full w-full object-cover"
+          fill
+          sizes="350px"
+          className="object-cover"
         />
       </AspectRatio>
     </div>
@@ -182,10 +185,10 @@ export { AspectRatio }
                   <TabsTrigger value="bun" className="rounded-none border-b-2 border-transparent data-[state=active]:border-foreground bg-transparent px-0 pb-3 pt-2 font-semibold shadow-none">bun</TabsTrigger>
                 </TabsList>
               </div>
-              <TabsContent value="pnpm" className="mt-4"><CodeBlock code="pnpm dlx @alvinahmad/ui add aspect-ratio" language="bash" /></TabsContent>
-              <TabsContent value="npm" className="mt-4"><CodeBlock code="npx @alvinahmad/ui add aspect-ratio" language="bash" /></TabsContent>
-              <TabsContent value="yarn" className="mt-4"><CodeBlock code="npx @alvinahmad/ui add aspect-ratio" language="bash" /></TabsContent>
-              <TabsContent value="bun" className="mt-4"><CodeBlock code="bunx @alvinahmad/ui add aspect-ratio" language="bash" /></TabsContent>
+              <TabsContent value="pnpm" className="mt-4"><CodeBlock code="pnpm dlx @alvinahmad/qalvinui add aspect-ratio" language="bash" /></TabsContent>
+              <TabsContent value="npm" className="mt-4"><CodeBlock code="npx @alvinahmad/qalvinui add aspect-ratio" language="bash" /></TabsContent>
+              <TabsContent value="yarn" className="mt-4"><CodeBlock code="npx @alvinahmad/qalvinui add aspect-ratio" language="bash" /></TabsContent>
+              <TabsContent value="bun" className="mt-4"><CodeBlock code="bunx @alvinahmad/qalvinui add aspect-ratio" language="bash" /></TabsContent>
             </Tabs>
           </TabsContent>
           <TabsContent value="manual" className="mt-6 space-y-6">

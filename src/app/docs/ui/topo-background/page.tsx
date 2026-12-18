@@ -3,7 +3,7 @@
 import { useState } from "react";
 import TopoBackground from "@/components/ui/topo-background";
 import { InstallTabs } from "@/components/docs/install-tabs";
-import { Sparkles, Layers, Code, Eye } from "lucide-react";
+import { Code, Eye } from "lucide-react";
 
 export default function TopoBackgroundDocPage() {
   const [tab, setTab] = useState<"preview" | "code">("preview");

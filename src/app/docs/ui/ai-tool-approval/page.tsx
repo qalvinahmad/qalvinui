@@ -3,7 +3,7 @@
 import { useState } from "react";
 import AIToolApproval from "@/components/ui/ai-tool-approval";
 import { InstallTabs } from "@/components/docs/install-tabs";
-import { Sparkles, Layers, Code, Eye } from "lucide-react";
+import { Code, Eye } from "lucide-react";
 
 export default function AIToolApprovalDocPage() {
   const [tab, setTab] = useState<"preview" | "code">("preview");
