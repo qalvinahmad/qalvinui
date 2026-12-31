@@ -6,7 +6,7 @@
  * @version: 2.0.0
  * @date: 2026-10-16
  * @license: MIT
- * @website: https://qalvinui.vercel.app
+ * @website: https://qalvinahmad.github.io/qalvinui/
  * @github: https://github.com/kokonut-labs/kokonutui
  *
  * Press and hold to confirm. The fill tracks the hold, drains back at a speed

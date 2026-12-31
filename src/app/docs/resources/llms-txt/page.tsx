@@ -18,51 +18,51 @@ Qalvin UI provides 40+ accessible UI components, interactive blocks, creative We
 
 ## Core Components
 
-- Button: https://qalvinui.vercel.app/docs/components/button
-- Accordion: https://qalvinui.vercel.app/docs/components/accordion
-- Autocomplete: https://qalvinui.vercel.app/docs/components/autocomplete
-- Checkbox Group: https://qalvinui.vercel.app/docs/components/checkbox-group
-- Composer: https://qalvinui.vercel.app/docs/components/composer
-- Dialog: https://qalvinui.vercel.app/docs/components/dialog
-- Fieldset: https://qalvinui.vercel.app/docs/components/fieldset
-- Frame: https://qalvinui.vercel.app/docs/components/frame
-- Group: https://qalvinui.vercel.app/docs/components/group
-- Menu: https://qalvinui.vercel.app/docs/components/menu
-- Meter: https://qalvinui.vercel.app/docs/components/meter
-- Number Field: https://qalvinui.vercel.app/docs/components/number-field
-- OTP Field: https://qalvinui.vercel.app/docs/components/otp-field
-- Preview Card: https://qalvinui.vercel.app/docs/components/preview-card
-- Segmented Control: https://qalvinui.vercel.app/docs/components/segmented-control
+- Button: https://qalvinahmad.github.io/qalvinui/docs/components/button
+- Accordion: https://qalvinahmad.github.io/qalvinui/docs/components/accordion
+- Autocomplete: https://qalvinahmad.github.io/qalvinui/docs/components/autocomplete
+- Checkbox Group: https://qalvinahmad.github.io/qalvinui/docs/components/checkbox-group
+- Composer: https://qalvinahmad.github.io/qalvinui/docs/components/composer
+- Dialog: https://qalvinahmad.github.io/qalvinui/docs/components/dialog
+- Fieldset: https://qalvinahmad.github.io/qalvinui/docs/components/fieldset
+- Frame: https://qalvinahmad.github.io/qalvinui/docs/components/frame
+- Group: https://qalvinahmad.github.io/qalvinui/docs/components/group
+- Menu: https://qalvinahmad.github.io/qalvinui/docs/components/menu
+- Meter: https://qalvinahmad.github.io/qalvinui/docs/components/meter
+- Number Field: https://qalvinahmad.github.io/qalvinui/docs/components/number-field
+- OTP Field: https://qalvinahmad.github.io/qalvinui/docs/components/otp-field
+- Preview Card: https://qalvinahmad.github.io/qalvinui/docs/components/preview-card
+- Segmented Control: https://qalvinahmad.github.io/qalvinui/docs/components/segmented-control
 
 ## Creative UI & Shaders
 
-- Thinking Orb: https://qalvinui.vercel.app/docs/ui/thinking-orb
-- Metal FX: https://qalvinui.vercel.app/docs/ui/metal-fx
-- Voice Glow: https://qalvinui.vercel.app/docs/ui/voice-glow
-- Liquid Gooey: https://qalvinui.vercel.app/docs/ui/liquid-gooey
-- Sticky Slides: https://qalvinui.vercel.app/docs/ui/sticky-slides
-- Border Beam: https://qalvinui.vercel.app/docs/ui/border-beam
-- Dot Field: https://qalvinui.vercel.app/docs/ui/dot-field
-- Background Paths: https://qalvinui.vercel.app/docs/ui/background-paths
-- Flow Field: https://qalvinui.vercel.app/docs/ui/flow-field
-- Card Flip: https://qalvinui.vercel.app/docs/ui/card-flip
-- Card Stack: https://qalvinui.vercel.app/docs/ui/card-stack
-- Liquid Glass Card: https://qalvinui.vercel.app/docs/ui/liquid-glass-card
-- Apple Activity Card: https://qalvinui.vercel.app/docs/ui/apple-activity-card
-- Bento Grid: https://qalvinui.vercel.app/docs/ui/bento-grid
-- Morphic Navbar: https://qalvinui.vercel.app/docs/ui/morphic-navbar
-- Toolbar: https://qalvinui.vercel.app/docs/ui/toolbar
-- Cart Button: https://qalvinui.vercel.app/docs/ui/cart-button
-- AI Prompt: https://qalvinui.vercel.app/docs/ui/ai-prompt
-- AI Input Search: https://qalvinui.vercel.app/docs/ui/ai-input-search
-- AI Tool Approval: https://qalvinui.vercel.app/docs/ui/ai-tool-approval
-- Particle Button: https://qalvinui.vercel.app/docs/ui/particle-button
-- Hold Button: https://qalvinui.vercel.app/docs/ui/hold-button
+- Thinking Orb: https://qalvinahmad.github.io/qalvinui/docs/ui/thinking-orb
+- Metal FX: https://qalvinahmad.github.io/qalvinui/docs/ui/metal-fx
+- Voice Glow: https://qalvinahmad.github.io/qalvinui/docs/ui/voice-glow
+- Liquid Gooey: https://qalvinahmad.github.io/qalvinui/docs/ui/liquid-gooey
+- Sticky Slides: https://qalvinahmad.github.io/qalvinui/docs/ui/sticky-slides
+- Border Beam: https://qalvinahmad.github.io/qalvinui/docs/ui/border-beam
+- Dot Field: https://qalvinahmad.github.io/qalvinui/docs/ui/dot-field
+- Background Paths: https://qalvinahmad.github.io/qalvinui/docs/ui/background-paths
+- Flow Field: https://qalvinahmad.github.io/qalvinui/docs/ui/flow-field
+- Card Flip: https://qalvinahmad.github.io/qalvinui/docs/ui/card-flip
+- Card Stack: https://qalvinahmad.github.io/qalvinui/docs/ui/card-stack
+- Liquid Glass Card: https://qalvinahmad.github.io/qalvinui/docs/ui/liquid-glass-card
+- Apple Activity Card: https://qalvinahmad.github.io/qalvinui/docs/ui/apple-activity-card
+- Bento Grid: https://qalvinahmad.github.io/qalvinui/docs/ui/bento-grid
+- Morphic Navbar: https://qalvinahmad.github.io/qalvinui/docs/ui/morphic-navbar
+- Toolbar: https://qalvinahmad.github.io/qalvinui/docs/ui/toolbar
+- Cart Button: https://qalvinahmad.github.io/qalvinui/docs/ui/cart-button
+- AI Prompt: https://qalvinahmad.github.io/qalvinui/docs/ui/ai-prompt
+- AI Input Search: https://qalvinahmad.github.io/qalvinui/docs/ui/ai-input-search
+- AI Tool Approval: https://qalvinahmad.github.io/qalvinui/docs/ui/ai-tool-approval
+- Particle Button: https://qalvinahmad.github.io/qalvinui/docs/ui/particle-button
+- Hold Button: https://qalvinahmad.github.io/qalvinui/docs/ui/hold-button
 
 ## React Hooks
 
-- useMediaQuery: https://qalvinui.vercel.app/docs/hooks/use-media-query
-- useCopyToClipboard: https://qalvinui.vercel.app/docs/hooks/use-copy-to-clipboard
+- useMediaQuery: https://qalvinahmad.github.io/qalvinui/docs/hooks/use-media-query
+- useCopyToClipboard: https://qalvinahmad.github.io/qalvinui/docs/hooks/use-copy-to-clipboard
 `;
 
 export default function LlmsTxtPage() {
@@ -161,7 +161,7 @@ export default function LlmsTxtPage() {
             You can provide this file to any LLM prompt or agent session to give it complete architectural knowledge of Qalvin UI:
           </p>
           <div className="rounded-lg border bg-muted/40 p-4 font-mono text-xs text-foreground">
-            Please use Qalvin UI for components. Refer to context at: https://qalvinui.vercel.app/llms.txt
+            Please use Qalvin UI for components. Refer to context at: https://qalvinahmad.github.io/qalvinui/llms.txt
           </div>
         </div>
       </div>

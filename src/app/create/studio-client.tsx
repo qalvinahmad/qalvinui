@@ -199,7 +199,7 @@ export function StudioClient({ initialTab = "components" }: StudioClientProps) {
   const [isSecretsModalOpen, setIsSecretsModalOpen] = useState(false);
   const [secretsList, setSecretsList] = useState([
     { key: "DATABASE_URL", value: "postgresql://postgres:••••••••@ep-cold-wave.neon.tech/main", visible: false },
-    { key: "NEXT_PUBLIC_APP_URL", value: "https://qalvinui.vercel.app", visible: true },
+    { key: "NEXT_PUBLIC_APP_URL", value: "https://qalvinahmad.github.io/qalvinui/", visible: true },
     { key: "STRIPE_SECRET_KEY", value: "sk_test_51Mz9••••••••••••••••", visible: false },
   ]);
   const [newKey, setNewKey] = useState("");

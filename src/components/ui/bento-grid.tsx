@@ -6,7 +6,7 @@
  * @version: 3.0.0
  * @date: 2026-10-14
  * @license: MIT
- * @website: https://qalvinui.vercel.app
+ * @website: https://qalvinahmad.github.io/qalvinui/
  * @github: https://github.com/kokonut-labs/kokonutui
  */
 
