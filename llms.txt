@@ -20,6 +20,7 @@ Qalvin UI provides 40+ accessible UI components, interactive blocks, creative We
 - [Composer](https://qalvinahmad.github.io/qalvinui/docs/components/composer): Rich AI chat and content composer with prompt input, actions bar, and attachments.
 - [Dialog](https://qalvinahmad.github.io/qalvinui/docs/components/dialog): Accessible modal dialog overlaid on primary content with backdrop blur.
 - [Fieldset](https://qalvinahmad.github.io/qalvinui/docs/components/fieldset): Form grouping primitive with accessible legend heading.
+- [Form](https://qalvinahmad.github.io/qalvinui/docs/components/form): Accessible form container with validation handling.
 - [Frame](https://qalvinahmad.github.io/qalvinui/docs/components/frame): Structural layout frame container for dashboards, canvas previews, and panels.
 - [Group](https://qalvinahmad.github.io/qalvinui/docs/components/group): Visual container for joining buttons, inputs, and controls seamlessly.
 - [Menu](https://qalvinahmad.github.io/qalvinui/docs/components/menu): Dropdown menus with sub-menus, checkboxes, radio items, and keyboard navigation.
