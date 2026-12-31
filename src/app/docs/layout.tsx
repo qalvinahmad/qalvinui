@@ -107,6 +107,7 @@ export default function DocsLayout({
     { title: "Empty", href: "/docs/components/empty" },
     { title: "Field", href: "/docs/components/field" },
     { title: "Fieldset", href: "/docs/components/fieldset", isNew: true },
+    { title: "Form", href: "/docs/components/form", isNew: true },
     { title: "Frame", href: "/docs/components/frame", isNew: true },
     { title: "Group", href: "/docs/components/group", isNew: true },
     { title: "Hover Card", href: "/docs/components/hover-card" },

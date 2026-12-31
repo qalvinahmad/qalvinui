@@ -25,6 +25,7 @@ Qalvin UI provides 40+ accessible UI components, interactive blocks, creative We
 - Composer: https://qalvinahmad.github.io/qalvinui/docs/components/composer
 - Dialog: https://qalvinahmad.github.io/qalvinui/docs/components/dialog
 - Fieldset: https://qalvinahmad.github.io/qalvinui/docs/components/fieldset
+- Form: https://qalvinahmad.github.io/qalvinui/docs/components/form
 - Frame: https://qalvinahmad.github.io/qalvinui/docs/components/frame
 - Group: https://qalvinahmad.github.io/qalvinui/docs/components/group
 - Menu: https://qalvinahmad.github.io/qalvinui/docs/components/menu
