@@ -13,49 +13,49 @@ Qalvin UI provides 40+ accessible UI components, interactive blocks, creative We
 
 ## Core Components
 
-- Button: https://qalvinui.vercel.app/docs/components/button
-- Accordion: https://qalvinui.vercel.app/docs/components/accordion
-- Autocomplete: https://qalvinui.vercel.app/docs/components/autocomplete
-- Checkbox Group: https://qalvinui.vercel.app/docs/components/checkbox-group
-- Composer: https://qalvinui.vercel.app/docs/components/composer
-- Dialog: https://qalvinui.vercel.app/docs/components/dialog
-- Fieldset: https://qalvinui.vercel.app/docs/components/fieldset
-- Frame: https://qalvinui.vercel.app/docs/components/frame
-- Group: https://qalvinui.vercel.app/docs/components/group
-- Menu: https://qalvinui.vercel.app/docs/components/menu
-- Meter: https://qalvinui.vercel.app/docs/components/meter
-- Number Field: https://qalvinui.vercel.app/docs/components/number-field
-- OTP Field: https://qalvinui.vercel.app/docs/components/otp-field
-- Preview Card: https://qalvinui.vercel.app/docs/components/preview-card
-- Segmented Control: https://qalvinui.vercel.app/docs/components/segmented-control
+- Button: https://qalvinahmad.github.io/qalvinui/docs/components/button
+- Accordion: https://qalvinahmad.github.io/qalvinui/docs/components/accordion
+- Autocomplete: https://qalvinahmad.github.io/qalvinui/docs/components/autocomplete
+- Checkbox Group: https://qalvinahmad.github.io/qalvinui/docs/components/checkbox-group
+- Composer: https://qalvinahmad.github.io/qalvinui/docs/components/composer
+- Dialog: https://qalvinahmad.github.io/qalvinui/docs/components/dialog
+- Fieldset: https://qalvinahmad.github.io/qalvinui/docs/components/fieldset
+- Frame: https://qalvinahmad.github.io/qalvinui/docs/components/frame
+- Group: https://qalvinahmad.github.io/qalvinui/docs/components/group
+- Menu: https://qalvinahmad.github.io/qalvinui/docs/components/menu
+- Meter: https://qalvinahmad.github.io/qalvinui/docs/components/meter
+- Number Field: https://qalvinahmad.github.io/qalvinui/docs/components/number-field
+- OTP Field: https://qalvinahmad.github.io/qalvinui/docs/components/otp-field
+- Preview Card: https://qalvinahmad.github.io/qalvinui/docs/components/preview-card
+- Segmented Control: https://qalvinahmad.github.io/qalvinui/docs/components/segmented-control
 
 ## Creative UI & Shaders
 
-- Thinking Orb: https://qalvinui.vercel.app/docs/ui/thinking-orb
-- Metal FX: https://qalvinui.vercel.app/docs/ui/metal-fx
-- Voice Glow: https://qalvinui.vercel.app/docs/ui/voice-glow
-- Liquid Gooey: https://qalvinui.vercel.app/docs/ui/liquid-gooey
-- Sticky Slides: https://qalvinui.vercel.app/docs/ui/sticky-slides
-- Border Beam: https://qalvinui.vercel.app/docs/ui/border-beam
-- Dot Field: https://qalvinui.vercel.app/docs/ui/dot-field
-- Background Paths: https://qalvinui.vercel.app/docs/ui/background-paths
-- Flow Field: https://qalvinui.vercel.app/docs/ui/flow-field
-- Card Flip: https://qalvinui.vercel.app/docs/ui/card-flip
-- Card Stack: https://qalvinui.vercel.app/docs/ui/card-stack
-- Liquid Glass Card: https://qalvinui.vercel.app/docs/ui/liquid-glass-card
-- Apple Activity Card: https://qalvinui.vercel.app/docs/ui/apple-activity-card
-- Bento Grid: https://qalvinui.vercel.app/docs/ui/bento-grid
-- Morphic Navbar: https://qalvinui.vercel.app/docs/ui/morphic-navbar
-- Toolbar: https://qalvinui.vercel.app/docs/ui/toolbar
-- Cart Button: https://qalvinui.vercel.app/docs/ui/cart-button
-- AI Prompt: https://qalvinui.vercel.app/docs/ui/ai-prompt
-- AI Input Search: https://qalvinui.vercel.app/docs/ui/ai-input-search
-- AI Tool Approval: https://qalvinui.vercel.app/docs/ui/ai-tool-approval
-- Particle Button: https://qalvinui.vercel.app/docs/ui/particle-button
-- Hold Button: https://qalvinui.vercel.app/docs/ui/hold-button
+- Thinking Orb: https://qalvinahmad.github.io/qalvinui/docs/ui/thinking-orb
+- Metal FX: https://qalvinahmad.github.io/qalvinui/docs/ui/metal-fx
+- Voice Glow: https://qalvinahmad.github.io/qalvinui/docs/ui/voice-glow
+- Liquid Gooey: https://qalvinahmad.github.io/qalvinui/docs/ui/liquid-gooey
+- Sticky Slides: https://qalvinahmad.github.io/qalvinui/docs/ui/sticky-slides
+- Border Beam: https://qalvinahmad.github.io/qalvinui/docs/ui/border-beam
+- Dot Field: https://qalvinahmad.github.io/qalvinui/docs/ui/dot-field
+- Background Paths: https://qalvinahmad.github.io/qalvinui/docs/ui/background-paths
+- Flow Field: https://qalvinahmad.github.io/qalvinui/docs/ui/flow-field
+- Card Flip: https://qalvinahmad.github.io/qalvinui/docs/ui/card-flip
+- Card Stack: https://qalvinahmad.github.io/qalvinui/docs/ui/card-stack
+- Liquid Glass Card: https://qalvinahmad.github.io/qalvinui/docs/ui/liquid-glass-card
+- Apple Activity Card: https://qalvinahmad.github.io/qalvinui/docs/ui/apple-activity-card
+- Bento Grid: https://qalvinahmad.github.io/qalvinui/docs/ui/bento-grid
+- Morphic Navbar: https://qalvinahmad.github.io/qalvinui/docs/ui/morphic-navbar
+- Toolbar: https://qalvinahmad.github.io/qalvinui/docs/ui/toolbar
+- Cart Button: https://qalvinahmad.github.io/qalvinui/docs/ui/cart-button
+- AI Prompt: https://qalvinahmad.github.io/qalvinui/docs/ui/ai-prompt
+- AI Input Search: https://qalvinahmad.github.io/qalvinui/docs/ui/ai-input-search
+- AI Tool Approval: https://qalvinahmad.github.io/qalvinui/docs/ui/ai-tool-approval
+- Particle Button: https://qalvinahmad.github.io/qalvinui/docs/ui/particle-button
+- Hold Button: https://qalvinahmad.github.io/qalvinui/docs/ui/hold-button
 
 ## React Hooks
 
-- useMediaQuery: https://qalvinui.vercel.app/docs/hooks/use-media-query
-- useCopyToClipboard: https://qalvinui.vercel.app/docs/hooks/use-copy-to-clipboard
-`;e.s(["default",0,function(){let{copy:e,isCopied:p}=(0,a.useCopyToClipboard)();return(0,t.jsxs)("div",{className:"mx-auto w-full min-w-0 max-w-4xl space-y-10 pb-16",children:[(0,t.jsxs)("div",{className:"space-y-3",children:[(0,t.jsxs)("div",{className:"flex items-center gap-2 text-sm text-primary font-medium",children:[(0,t.jsx)(l.FileText,{className:"h-4 w-4"}),(0,t.jsx)("span",{children:"Resources"})]}),(0,t.jsx)("h1",{className:"text-4xl font-bold tracking-tight",children:"llms.txt"}),(0,t.jsx)("p",{className:"text-lg text-muted-foreground leading-relaxed",children:"Standardized machine-readable context file providing AI agents and LLMs with structured knowledge about Qalvin UI components, creative shaders, and hooks."})]}),(0,t.jsxs)("div",{className:"grid grid-cols-1 md:grid-cols-3 gap-4",children:[(0,t.jsxs)("div",{className:"p-5 rounded-xl border bg-card text-card-foreground shadow-xs space-y-2",children:[(0,t.jsxs)("div",{className:"flex items-center gap-2 text-sm font-semibold",children:[(0,t.jsx)(r.Bot,{className:"h-4 w-4 text-primary"}),(0,t.jsx)("span",{children:"AI Agents First"})]}),(0,t.jsx)("p",{className:"text-xs text-muted-foreground leading-relaxed",children:"Optimized for tools like Cursor, Claude, Antigravity, and v0 to quickly index component APIs and syntax."})]}),(0,t.jsxs)("div",{className:"p-5 rounded-xl border bg-card text-card-foreground shadow-xs space-y-2",children:[(0,t.jsxs)("div",{className:"flex items-center gap-2 text-sm font-semibold",children:[(0,t.jsx)(c.Terminal,{className:"h-4 w-4 text-primary"}),(0,t.jsx)("span",{children:"CLI Registered"})]}),(0,t.jsx)("p",{className:"text-xs text-muted-foreground leading-relaxed",children:"Includes direct CLI commands and installation steps for faster bootstrapping."})]}),(0,t.jsxs)("div",{className:"p-5 rounded-xl border bg-card text-card-foreground shadow-xs space-y-2",children:[(0,t.jsxs)("div",{className:"flex items-center gap-2 text-sm font-semibold",children:[(0,t.jsx)(n.Sparkles,{className:"h-4 w-4 text-primary"}),(0,t.jsx)("span",{children:"Living Index"})]}),(0,t.jsx)("p",{className:"text-xs text-muted-foreground leading-relaxed",children:"Always kept in sync with the latest components, creative UI shaders, and custom React hooks."})]})]}),(0,t.jsxs)("div",{className:"space-y-4",children:[(0,t.jsxs)("div",{className:"flex items-center justify-between",children:[(0,t.jsx)("h2",{className:"text-xl font-semibold tracking-tight",children:"Raw File Content"}),(0,t.jsxs)("div",{className:"flex items-center gap-2",children:[(0,t.jsxs)("a",{href:"/qalvinui/llms.txt",target:"_blank",rel:"noreferrer",className:"inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border hover:bg-muted transition-colors",children:[(0,t.jsx)(o.ExternalLink,{className:"h-3.5 w-3.5"}),"View /llms.txt"]}),(0,t.jsx)("button",{onClick:()=>e(d),className:"inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-primary text-primary-foreground hover:opacity-90 transition-opacity",children:p?(0,t.jsxs)(t.Fragment,{children:[(0,t.jsx)(i.Check,{className:"h-3.5 w-3.5 text-green-300"}),"Copied!"]}):(0,t.jsxs)(t.Fragment,{children:[(0,t.jsx)(s.Copy,{className:"h-3.5 w-3.5"}),"Copy llms.txt"]})})]})]}),(0,t.jsx)("div",{className:"relative rounded-xl border bg-zinc-950 text-zinc-100 p-5 font-mono text-xs overflow-x-auto shadow-sm",children:(0,t.jsx)("pre",{className:"whitespace-pre",children:d})})]}),(0,t.jsxs)("div",{className:"space-y-4 border-t pt-8",children:[(0,t.jsx)("h2",{className:"text-xl font-semibold tracking-tight",children:"How to Use with AI Tools"}),(0,t.jsxs)("div",{className:"space-y-3 text-sm text-muted-foreground leading-relaxed",children:[(0,t.jsx)("p",{children:"You can provide this file to any LLM prompt or agent session to give it complete architectural knowledge of Qalvin UI:"}),(0,t.jsx)("div",{className:"rounded-lg border bg-muted/40 p-4 font-mono text-xs text-foreground",children:"Please use Qalvin UI for components. Refer to context at: https://qalvinui.vercel.app/llms.txt"})]})]})]})}])},647534,e=>{"use strict";var t=e.i(271645);e.s(["useCopyToClipboard",0,function(e={}){let{timeout:a=2e3,onSuccess:s,onError:i}=e,[l,o]=(0,t.useState)(null),[r,n]=(0,t.useState)(!1);return{copiedText:l,isCopied:r,copy:(0,t.useCallback)(async e=>{if(!e)return!1;try{if("u">typeof navigator&&navigator?.clipboard?.writeText)await navigator.clipboard.writeText(e);else if("u">typeof document){let t=document.createElement("textarea");t.value=e,t.style.position="fixed",t.style.left="-9999px",t.style.top="0",document.body.appendChild(t),t.focus(),t.select();let a=document.execCommand("copy");if(document.body.removeChild(t),!a)throw Error("execCommand copy failed")}else throw Error("Clipboard API unavailable in this environment");return o(e),n(!0),s?.(e),setTimeout(()=>{n(!1),o(null)},a),!0}catch(t){let e=t instanceof Error?t:Error(String(t));return i?.(e),n(!1),!1}},[a,s,i]),reset:(0,t.useCallback)(()=>{n(!1),o(null)},[])}}])}]);
+- useMediaQuery: https://qalvinahmad.github.io/qalvinui/docs/hooks/use-media-query
+- useCopyToClipboard: https://qalvinahmad.github.io/qalvinui/docs/hooks/use-copy-to-clipboard
+`;e.s(["default",0,function(){let{copy:e,isCopied:p}=(0,a.useCopyToClipboard)();return(0,t.jsxs)("div",{className:"mx-auto w-full min-w-0 max-w-4xl space-y-10 pb-16",children:[(0,t.jsxs)("div",{className:"space-y-3",children:[(0,t.jsxs)("div",{className:"flex items-center gap-2 text-sm text-primary font-medium",children:[(0,t.jsx)(l.FileText,{className:"h-4 w-4"}),(0,t.jsx)("span",{children:"Resources"})]}),(0,t.jsx)("h1",{className:"text-4xl font-bold tracking-tight",children:"llms.txt"}),(0,t.jsx)("p",{className:"text-lg text-muted-foreground leading-relaxed",children:"Standardized machine-readable context file providing AI agents and LLMs with structured knowledge about Qalvin UI components, creative shaders, and hooks."})]}),(0,t.jsxs)("div",{className:"grid grid-cols-1 md:grid-cols-3 gap-4",children:[(0,t.jsxs)("div",{className:"p-5 rounded-xl border bg-card text-card-foreground shadow-xs space-y-2",children:[(0,t.jsxs)("div",{className:"flex items-center gap-2 text-sm font-semibold",children:[(0,t.jsx)(r.Bot,{className:"h-4 w-4 text-primary"}),(0,t.jsx)("span",{children:"AI Agents First"})]}),(0,t.jsx)("p",{className:"text-xs text-muted-foreground leading-relaxed",children:"Optimized for tools like Cursor, Claude, Antigravity, and v0 to quickly index component APIs and syntax."})]}),(0,t.jsxs)("div",{className:"p-5 rounded-xl border bg-card text-card-foreground shadow-xs space-y-2",children:[(0,t.jsxs)("div",{className:"flex items-center gap-2 text-sm font-semibold",children:[(0,t.jsx)(c.Terminal,{className:"h-4 w-4 text-primary"}),(0,t.jsx)("span",{children:"CLI Registered"})]}),(0,t.jsx)("p",{className:"text-xs text-muted-foreground leading-relaxed",children:"Includes direct CLI commands and installation steps for faster bootstrapping."})]}),(0,t.jsxs)("div",{className:"p-5 rounded-xl border bg-card text-card-foreground shadow-xs space-y-2",children:[(0,t.jsxs)("div",{className:"flex items-center gap-2 text-sm font-semibold",children:[(0,t.jsx)(n.Sparkles,{className:"h-4 w-4 text-primary"}),(0,t.jsx)("span",{children:"Living Index"})]}),(0,t.jsx)("p",{className:"text-xs text-muted-foreground leading-relaxed",children:"Always kept in sync with the latest components, creative UI shaders, and custom React hooks."})]})]}),(0,t.jsxs)("div",{className:"space-y-4",children:[(0,t.jsxs)("div",{className:"flex items-center justify-between",children:[(0,t.jsx)("h2",{className:"text-xl font-semibold tracking-tight",children:"Raw File Content"}),(0,t.jsxs)("div",{className:"flex items-center gap-2",children:[(0,t.jsxs)("a",{href:"/qalvinui/llms.txt",target:"_blank",rel:"noreferrer",className:"inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border hover:bg-muted transition-colors",children:[(0,t.jsx)(o.ExternalLink,{className:"h-3.5 w-3.5"}),"View /llms.txt"]}),(0,t.jsx)("button",{onClick:()=>e(d),className:"inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-primary text-primary-foreground hover:opacity-90 transition-opacity",children:p?(0,t.jsxs)(t.Fragment,{children:[(0,t.jsx)(i.Check,{className:"h-3.5 w-3.5 text-green-300"}),"Copied!"]}):(0,t.jsxs)(t.Fragment,{children:[(0,t.jsx)(s.Copy,{className:"h-3.5 w-3.5"}),"Copy llms.txt"]})})]})]}),(0,t.jsx)("div",{className:"relative rounded-xl border bg-zinc-950 text-zinc-100 p-5 font-mono text-xs overflow-x-auto shadow-sm",children:(0,t.jsx)("pre",{className:"whitespace-pre",children:d})})]}),(0,t.jsxs)("div",{className:"space-y-4 border-t pt-8",children:[(0,t.jsx)("h2",{className:"text-xl font-semibold tracking-tight",children:"How to Use with AI Tools"}),(0,t.jsxs)("div",{className:"space-y-3 text-sm text-muted-foreground leading-relaxed",children:[(0,t.jsx)("p",{children:"You can provide this file to any LLM prompt or agent session to give it complete architectural knowledge of Qalvin UI:"}),(0,t.jsx)("div",{className:"rounded-lg border bg-muted/40 p-4 font-mono text-xs text-foreground",children:"Please use Qalvin UI for components. Refer to context at: https://qalvinahmad.github.io/qalvinui/llms.txt"})]})]})]})}])},647534,e=>{"use strict";var t=e.i(271645);e.s(["useCopyToClipboard",0,function(e={}){let{timeout:a=2e3,onSuccess:s,onError:i}=e,[l,o]=(0,t.useState)(null),[r,n]=(0,t.useState)(!1);return{copiedText:l,isCopied:r,copy:(0,t.useCallback)(async e=>{if(!e)return!1;try{if("u">typeof navigator&&navigator?.clipboard?.writeText)await navigator.clipboard.writeText(e);else if("u">typeof document){let t=document.createElement("textarea");t.value=e,t.style.position="fixed",t.style.left="-9999px",t.style.top="0",document.body.appendChild(t),t.focus(),t.select();let a=document.execCommand("copy");if(document.body.removeChild(t),!a)throw Error("execCommand copy failed")}else throw Error("Clipboard API unavailable in this environment");return o(e),n(!0),s?.(e),setTimeout(()=>{n(!1),o(null)},a),!0}catch(t){let e=t instanceof Error?t:Error(String(t));return i?.(e),n(!1),!1}},[a,s,i]),reset:(0,t.useCallback)(()=>{n(!1),o(null)},[])}}])}]);
