@@ -51,7 +51,7 @@
 
 <br />
 
-**[🌐 Documentation & Showcase](https://qalvinui.vercel.app/)** · **[🧱 Explore Blocks](https://qalvinui.vercel.app/blocks)** · **[🧩 Browse Components](https://qalvinui.vercel.app/components)** · **[📊 Interactive Charts](https://qalvinui.vercel.app/charts)** · **[Report Bug](https://github.com/qalvinahmad/qalvinui/issues)**
+**[🌐 Documentation & Showcase](https://qalvinahmad.github.io/qalvinui/)** · **[🧱 Explore Blocks](https://qalvinahmad.github.io/qalvinui/blocks)** · **[🧩 Browse Components](https://qalvinahmad.github.io/qalvinui/components)** · **[📊 Interactive Charts](https://qalvinahmad.github.io/qalvinui/charts)** · **[Report Bug](https://github.com/qalvinahmad/qalvinui/issues)**
 
 </div>
 
