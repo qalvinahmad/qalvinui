@@ -1,0 +1,111 @@
+1:"$Sreact.fragment"
+2:T567,import { useState, useEffect, useCallback } from "react"
+import { Input } from "@/components/ui/input"
+import { Search } from "lucide-react"
+
+function useDebounce(value, delay) {
+  const [debouncedValue, setDebouncedValue] = useState(value)
+
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedValue(value)
+    }, delay)
+
+    return () => clearTimeout(handler)
+  }, [value, delay])
+
+  return debouncedValue
+}
+
+export function DebouncedSearch() {
+  const [query, setQuery] = useState("")
+  const [results, setResults] = useState([])
+  const debouncedQuery = useDebounce(query, 300)
+
+  useEffect(() => {
+    if (debouncedQuery) {
+      fetch(`/api/search?q=${debouncedQuery}`)
+        .then(res => res.json())
+        .then(data => setResults(data))
+    }
+  }, [debouncedQuery])
+
+  return (
+    <div className="space-y-4">
+      <div className="relative">
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+        <Input
+          placeholder="Search with debounce..."
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          className="pl-10"
+        />
+      </div>
+      <div className="space-y-2">
+        {results.map((item) => (
+          <div key={item.id} className="p-2 border rounded">
+            {item.name}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}7:X
+c:X
+c:C
+0:{"buildId":"dzppXWlb0hgk_dFU-W-ZA","data":[{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"mx-auto w-full min-w-0 max-w-3xl space-y-10","children":[["$","div",null,{"className":"space-y-2","children":[["$","h1",null,{"className":"text-4xl font-bold tracking-tight","children":"Dynamic Search"}],["$","p",null,{"className":"text-lg text-muted-foreground","children":"Implement real-time search with debouncing and filtering."}]]}],["$","div",null,{"className":"space-y-4","children":[["$","h2",null,{"className":"text-2xl font-semibold tracking-tight","children":"Basic Search"}],["$","p",null,{"className":"text-muted-foreground","children":"A simple search input with real-time filtering:"}],["$","div",null,{"className":"rounded-lg border bg-muted/50 p-4 font-mono text-sm overflow-x-auto","children":["$","pre",null,{"className":"text-foreground/80","children":"import { useState } from \"react\"\nimport { Input } from \"@/components/ui/input\"\nimport { Search } from \"lucide-react\"\n\nexport function DynamicSearch({ items, onSearch }) {\n  const [query, setQuery] = useState(\"\")\n\n  const filteredItems = items.filter(item =>\n    item.name.toLowerCase().includes(query.toLowerCase())\n  )\n\n  return (\n    <div className=\"space-y-4\">\n      <div className=\"relative\">\n        <Search className=\"absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground\" />\n        <Input\n          placeholder=\"Search...\"\n          value={query}\n          onChange={(e) => {\n            setQuery(e.target.value)\n            onSearch?.(e.target.value)\n          }}\n          className=\"pl-10\"\n        />\n      </div>\n      <div className=\"space-y-2\">\n        {filteredItems.map((item) => (\n          <div key={item.id} className=\"p-2 border rounded\">\n            {item.name}\n          </div>\n        ))}\n      </div>\n    </div>\n  )\n}"}]}]]}],["$","div",null,{"className":"space-y-4","children":[["$","h2",null,{"className":"text-2xl font-semibold tracking-tight","children":"Search with Debounce"}],["$","p",null,{"className":"text-muted-foreground","children":"Optimized search with debouncing to reduce API calls:"}],["$","div",null,{"className":"rounded-lg border bg-muted/50 p-4 font-mono text-sm overflow-x-auto","children":["$","pre",null,{"className":"text-foreground/80","children":"$2"}]}]]}],"$L3","$L4"]}],null,"$L5"]}],"isPartial":"$@6","staleTime":"$7","varyParams":null},{"rsc":"$L8","isPartial":"$@9","staleTime":"$7","varyParams":null},{"rsc":"$La","isPartial":"$@b","staleTime":"$7","varyParams":"$c"}],"isUpgradeableISRFallback":false,"a":"$@d","rootVaryParams":null,"needsRuntimeRequest":"$@e"}
+10:I[897367,["/qalvinui/_next/static/chunks/33t46atd3n2zd.js","/qalvinui/_next/static/chunks/36c9w2w3rmeze.js","/qalvinui/_next/static/chunks/17v3g0pj2a-az.js","/qalvinui/_next/static/chunks/0nzgiwjtb7-ra.js"],"OutletBoundary"]
+11:"$Sreact.suspense"
+13:I[897367,["/qalvinui/_next/static/chunks/33t46atd3n2zd.js","/qalvinui/_next/static/chunks/36c9w2w3rmeze.js","/qalvinui/_next/static/chunks/17v3g0pj2a-az.js","/qalvinui/_next/static/chunks/0nzgiwjtb7-ra.js"],"ViewportBoundary"]
+14:I[897367,["/qalvinui/_next/static/chunks/33t46atd3n2zd.js","/qalvinui/_next/static/chunks/36c9w2w3rmeze.js","/qalvinui/_next/static/chunks/17v3g0pj2a-az.js","/qalvinui/_next/static/chunks/0nzgiwjtb7-ra.js"],"MetadataBoundary"]
+15:I[27201,["/qalvinui/_next/static/chunks/33t46atd3n2zd.js","/qalvinui/_next/static/chunks/36c9w2w3rmeze.js","/qalvinui/_next/static/chunks/17v3g0pj2a-az.js","/qalvinui/_next/static/chunks/0nzgiwjtb7-ra.js"],"IconMark"]
+16:I[339756,["/qalvinui/_next/static/chunks/33t46atd3n2zd.js","/qalvinui/_next/static/chunks/36c9w2w3rmeze.js","/qalvinui/_next/static/chunks/17v3g0pj2a-az.js","/qalvinui/_next/static/chunks/0nzgiwjtb7-ra.js"],"default"]
+17:I[837457,["/qalvinui/_next/static/chunks/33t46atd3n2zd.js","/qalvinui/_next/static/chunks/36c9w2w3rmeze.js","/qalvinui/_next/static/chunks/17v3g0pj2a-az.js","/qalvinui/_next/static/chunks/0nzgiwjtb7-ra.js"],"default"]
+f:T428,import { useState, useEffect, useRef } from "react"
+import { Input } from "@/components/ui/input"
+import { Command, CommandGroup, CommandItem } from "@/components/ui/command"
+
+export function CommandPalette({ open, onClose }) {
+  const [query, setQuery] = useState("")
+  const inputRef = useRef(null)
+
+  useEffect(() => {
+    if (open) {
+      inputRef.current?.focus()
+    }
+  }, [open])
+
+  if (!open) return null
+
+  return (
+    <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm">
+      <div className="fixed left-[50%] top-[20%] z-50 w-full max-w-lg translate-x-[-50%]">
+        <Command>
+          <Input
+            ref={inputRef}
+            placeholder="Type a command..."
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+          <CommandGroup heading="Suggestions">
+            <CommandItem>Calendar</CommandItem>
+            <CommandItem>Search Emoji</CommandItem>
+            <CommandItem>Calculator</CommandItem>
+          </CommandGroup>
+        </Command>
+      </div>
+    </div>
+  )
+}3:["$","div",null,{"className":"space-y-4","children":[["$","h2",null,{"className":"text-2xl font-semibold tracking-tight","children":"Command Palette"}],["$","p",null,{"className":"text-muted-foreground","children":"A command palette with search and keyboard navigation:"}],["$","div",null,{"className":"rounded-lg border bg-muted/50 p-4 font-mono text-sm overflow-x-auto","children":["$","pre",null,{"className":"text-foreground/80","children":"$f"}]}]]}]
+4:["$","div",null,{"className":"space-y-4","children":[["$","h2",null,{"className":"text-2xl font-semibold tracking-tight","children":"Features"}],["$","ul",null,{"className":"space-y-2 text-muted-foreground list-disc pl-6","children":[["$","li",null,{"children":[["$","strong",null,{"className":"text-foreground font-semibold","children":"Debouncing:"}]," Reduce API calls by waiting for the user to stop typing"]}],["$","li",null,{"children":[["$","strong",null,{"className":"text-foreground font-semibold","children":"Keyboard Navigation:"}]," Navigate results with arrow keys and select with Enter"]}],["$","li",null,{"children":[["$","strong",null,{"className":"text-foreground font-semibold","children":"Loading States:"}]," Show loading indicators during search"]}],["$","li",null,{"children":[["$","strong",null,{"className":"text-foreground font-semibold","children":"Empty States:"}]," Display helpful messages when no results are found"]}],["$","li",null,{"children":[["$","strong",null,{"className":"text-foreground font-semibold","children":"Highlighting:"}]," Highlight matching text in search results"]}]]}]]}]
+5:["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]
+8:["$","$1","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L14",null,{"children":["$","$11",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Qalvin UI - Modern Design System & Components"}],["$","meta","1",{"name":"description","content":"Next-gen accessible, highly customizable UI components built with React and Tailwind CSS."}],["$","link","2",{"rel":"icon","href":"/qalvinui/favicon.ico"}],["$","link","3",{"rel":"icon","href":"/qalvinui/icon.png","sizes":"512x512","type":"image/png"}],["$","link","4",{"rel":"icon","href":"/qalvinui/icons.png","type":"image/png"}],["$","link","5",{"rel":"apple-touch-icon","href":"/qalvinui/apple-touch-icon.png","sizes":"180x180","type":"image/png"}],["$","$L15","6",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+a:["$","$1","c",{"children":[null,["$","$L16",null,{"parallelRouterKey":"children","template":["$","$L17",null,{}]}]]}]
+e:true
+12:null
+7:300
+7:C
+d:0
+9:"$undefined"
+b:"$undefined"
+6:"$undefined"

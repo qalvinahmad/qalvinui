@@ -1,0 +1,103 @@
+1:"$Sreact.fragment"
+2:T448,import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { Input } from "@/components/ui/input"
+import { useState } from "react"
+
+export function DataTable({ data }) {
+  const [filter, setFilter] = useState("")
+  
+  const filteredData = data.filter(row =>
+    row.name.toLowerCase().includes(filter.toLowerCase())
+  )
+
+  return (
+    <div className="space-y-4">
+      <Input
+        placeholder="Search..."
+        value={filter}
+        onChange={(e) => setFilter(e.target.value)}
+      />
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Name</TableHead>
+            <TableHead>Email</TableHead>
+            <TableHead>Role</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {filteredData.map((row) => (
+            <TableRow key={row.id}>
+              <TableCell>{row.name}</TableCell>
+              <TableCell>{row.email}</TableCell>
+              <TableCell>{row.role}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
+  )
+}7:X
+c:X
+c:C
+0:{"buildId":"dzppXWlb0hgk_dFU-W-ZA","data":[{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"mx-auto w-full min-w-0 max-w-3xl space-y-10","children":[["$","div",null,{"className":"space-y-2","children":[["$","h1",null,{"className":"text-4xl font-bold tracking-tight","children":"Examples"}],["$","p",null,{"className":"text-lg text-muted-foreground","children":"Example implementations and use cases for Qalvin UI components."}]]}],["$","div",null,{"className":"space-y-4","children":[["$","h2",null,{"className":"text-2xl font-semibold tracking-tight","children":"Login Form"}],["$","p",null,{"className":"text-muted-foreground","children":"A complete login form with email and password fields:"}],["$","div",null,{"className":"rounded-lg border bg-muted/50 p-4 font-mono text-sm overflow-x-auto","children":["$","pre",null,{"className":"text-foreground/80","children":"import { Button } from \"@/components/ui/button\"\nimport { Input } from \"@/components/ui/input\"\nimport { Label } from \"@/components/ui/label\"\nimport { Card, CardContent, CardHeader, CardTitle } from \"@/components/ui/card\"\n\nexport function LoginForm() {\n  return (\n    <Card className=\"w-[400px]\">\n      <CardHeader>\n        <CardTitle>Login</CardTitle>\n      </CardHeader>\n      <CardContent>\n        <form className=\"space-y-4\">\n          <div className=\"space-y-2\">\n            <Label htmlFor=\"email\">Email</Label>\n            <Input id=\"email\" type=\"email\" placeholder=\"m@example.com\" />\n          </div>\n          <div className=\"space-y-2\">\n            <Label htmlFor=\"password\">Password</Label>\n            <Input id=\"password\" type=\"password\" />\n          </div>\n          <Button type=\"submit\" className=\"w-full\">Sign In</Button>\n        </form>\n      </CardContent>\n    </Card>\n  )\n}"}]}]]}],["$","div",null,{"className":"space-y-4","children":[["$","h2",null,{"className":"text-2xl font-semibold tracking-tight","children":"Dashboard Layout"}],["$","p",null,{"className":"text-muted-foreground","children":"A dashboard layout with sidebar navigation:"}],["$","div",null,{"className":"rounded-lg border bg-muted/50 p-4 font-mono text-sm overflow-x-auto","children":["$","pre",null,{"className":"text-foreground/80","children":"import { Sidebar } from \"@/components/ui/sidebar\"\nimport { Card, CardContent, CardHeader, CardTitle } from \"@/components/ui/card\"\n\nexport function Dashboard() {\n  return (\n    <div className=\"flex min-h-screen\">\n      <Sidebar>\n        <SidebarItem icon={Home} label=\"Dashboard\" />\n        <SidebarItem icon={Settings} label=\"Settings\" />\n        <SidebarItem icon={Users} label=\"Users\" />\n      </Sidebar>\n      <main className=\"flex-1 p-8\">\n        <div className=\"grid gap-4 md:grid-cols-2 lg:grid-cols-4\">\n          <Card>\n            <CardHeader>\n              <CardTitle>Total Revenue</CardTitle>\n            </CardHeader>\n            <CardContent>\n              <div className=\"text-2xl font-bold\">$45,231.89</div>\n            </CardContent>\n          </Card>\n        </div>\n      </main>\n    </div>\n  )\n}"}]}]]}],["$","div",null,{"className":"space-y-4","children":[["$","h2",null,{"className":"text-2xl font-semibold tracking-tight","children":"Data Table"}],["$","p",null,{"className":"text-muted-foreground","children":"A data table with sorting and filtering:"}],["$","div",null,{"className":"rounded-lg border bg-muted/50 p-4 font-mono text-sm overflow-x-auto","children":["$","pre",null,{"className":"text-foreground/80","children":"$2"}]}]]}],"$L3","$L4"]}],null,"$L5"]}],"isPartial":"$@6","staleTime":"$7","varyParams":null},{"rsc":"$L8","isPartial":"$@9","staleTime":"$7","varyParams":null},{"rsc":"$La","isPartial":"$@b","staleTime":"$7","varyParams":"$c"}],"isUpgradeableISRFallback":false,"a":"$@d","rootVaryParams":null,"needsRuntimeRequest":"$@e"}
+10:I[897367,["/qalvinui/_next/static/chunks/33t46atd3n2zd.js","/qalvinui/_next/static/chunks/36c9w2w3rmeze.js","/qalvinui/_next/static/chunks/17v3g0pj2a-az.js","/qalvinui/_next/static/chunks/0nzgiwjtb7-ra.js"],"OutletBoundary"]
+11:"$Sreact.suspense"
+13:I[897367,["/qalvinui/_next/static/chunks/33t46atd3n2zd.js","/qalvinui/_next/static/chunks/36c9w2w3rmeze.js","/qalvinui/_next/static/chunks/17v3g0pj2a-az.js","/qalvinui/_next/static/chunks/0nzgiwjtb7-ra.js"],"ViewportBoundary"]
+14:I[897367,["/qalvinui/_next/static/chunks/33t46atd3n2zd.js","/qalvinui/_next/static/chunks/36c9w2w3rmeze.js","/qalvinui/_next/static/chunks/17v3g0pj2a-az.js","/qalvinui/_next/static/chunks/0nzgiwjtb7-ra.js"],"MetadataBoundary"]
+15:I[27201,["/qalvinui/_next/static/chunks/33t46atd3n2zd.js","/qalvinui/_next/static/chunks/36c9w2w3rmeze.js","/qalvinui/_next/static/chunks/17v3g0pj2a-az.js","/qalvinui/_next/static/chunks/0nzgiwjtb7-ra.js"],"IconMark"]
+16:I[339756,["/qalvinui/_next/static/chunks/33t46atd3n2zd.js","/qalvinui/_next/static/chunks/36c9w2w3rmeze.js","/qalvinui/_next/static/chunks/17v3g0pj2a-az.js","/qalvinui/_next/static/chunks/0nzgiwjtb7-ra.js"],"default"]
+17:I[837457,["/qalvinui/_next/static/chunks/33t46atd3n2zd.js","/qalvinui/_next/static/chunks/36c9w2w3rmeze.js","/qalvinui/_next/static/chunks/17v3g0pj2a-az.js","/qalvinui/_next/static/chunks/0nzgiwjtb7-ra.js"],"default"]
+f:T56f,import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Switch } from "@/components/ui/switch"
+import { Label } from "@/components/ui/label"
+import { Select } from "@/components/ui/select"
+
+export function SettingsPage() {
+  return (
+    <div className="space-y-6">
+      <Card>
+        <CardHeader>
+          <CardTitle>Notifications</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="flex items-center justify-between">
+            <Label htmlFor="email-notifications">Email notifications</Label>
+            <Switch id="email-notifications" />
+          </div>
+          <div className="flex items-center justify-between">
+            <Label htmlFor="push-notifications">Push notifications</Label>
+            <Switch id="push-notifications" />
+          </div>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle>Appearance</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="space-y-2">
+            <Label>Theme</Label>
+            <Select options={["Light", "Dark", "System"]} />
+          </div>
+          <div className="space-y-2">
+            <Label>Language</Label>
+            <Select options={["English", "Spanish", "French"]} />
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  )
+}3:["$","div",null,{"className":"space-y-4","children":[["$","h2",null,{"className":"text-2xl font-semibold tracking-tight","children":"Settings Page"}],["$","p",null,{"className":"text-muted-foreground","children":"A settings page with form controls:"}],["$","div",null,{"className":"rounded-lg border bg-muted/50 p-4 font-mono text-sm overflow-x-auto","children":["$","pre",null,{"className":"text-foreground/80","children":"$f"}]}]]}]
+4:["$","div",null,{"className":"space-y-4","children":[["$","h2",null,{"className":"text-2xl font-semibold tracking-tight","children":"More Examples"}],["$","ul",null,{"className":"space-y-2 text-muted-foreground list-disc pl-6","children":[["$","li",null,{"children":[["$","strong",null,{"className":"text-foreground font-semibold","children":"E-commerce:"}]," Product cards, shopping cart, checkout flow"]}],["$","li",null,{"children":[["$","strong",null,{"className":"text-foreground font-semibold","children":"Blog:"}]," Article layout, comments, author profiles"]}],["$","li",null,{"children":[["$","strong",null,{"className":"text-foreground font-semibold","children":"SaaS:"}]," Pricing tables, feature comparisons, testimonials"]}],["$","li",null,{"children":[["$","strong",null,{"className":"text-foreground font-semibold","children":"Portfolio:"}]," Project showcases, galleries, contact forms"]}]]}]]}]
+5:["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]
+8:["$","$1","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L14",null,{"children":["$","$11",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Qalvin UI - Modern Design System & Components"}],["$","meta","1",{"name":"description","content":"Next-gen accessible, highly customizable UI components built with React and Tailwind CSS."}],["$","link","2",{"rel":"icon","href":"/qalvinui/favicon.ico"}],["$","link","3",{"rel":"icon","href":"/qalvinui/icon.png","sizes":"512x512","type":"image/png"}],["$","link","4",{"rel":"icon","href":"/qalvinui/icons.png","type":"image/png"}],["$","link","5",{"rel":"apple-touch-icon","href":"/qalvinui/apple-touch-icon.png","sizes":"180x180","type":"image/png"}],["$","$L15","6",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+a:["$","$1","c",{"children":[null,["$","$L16",null,{"parallelRouterKey":"children","template":["$","$L17",null,{}]}]]}]
+e:true
+12:null
+7:300
+7:C
+d:0
+9:"$undefined"
+b:"$undefined"
+6:"$undefined"

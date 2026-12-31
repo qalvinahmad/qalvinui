@@ -1,0 +1,73 @@
+1:"$Sreact.fragment"
+2:T6f9,import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Checkbox } from "@/components/ui/checkbox"
+
+export function RegisterForm() {
+  return (
+    <Card className="w-[400px]">
+      <CardHeader>
+        <CardTitle>Create account</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <form className="space-y-4">
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="first-name">First name</Label>
+              <Input id="first-name" required />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="last-name">Last name</Label>
+              <Input id="last-name" required />
+            </div>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="email">Email</Label>
+            <Input id="email" type="email" required />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="password">Password</Label>
+            <Input id="password" type="password" required />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="confirm-password">Confirm Password</Label>
+            <Input id="confirm-password" type="password" required />
+          </div>
+          <div className="flex items-center space-x-2">
+            <Checkbox id="terms" />
+            <Label htmlFor="terms" className="text-sm">
+              I agree to the terms and conditions
+            </Label>
+          </div>
+          <Button type="submit" className="w-full">Create Account</Button>
+        </form>
+      </CardContent>
+    </Card>
+  )
+}8:X
+d:X
+d:C
+0:{"buildId":"dzppXWlb0hgk_dFU-W-ZA","data":[{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"mx-auto w-full min-w-0 max-w-3xl space-y-10","children":[["$","div",null,{"className":"space-y-2","children":[["$","h1",null,{"className":"text-4xl font-bold tracking-tight","children":"Authentication"}],["$","p",null,{"className":"text-lg text-muted-foreground","children":"Build secure authentication flows with Qalvin UI components."}]]}],["$","div",null,{"className":"space-y-4","children":[["$","h2",null,{"className":"text-2xl font-semibold tracking-tight","children":"Login Form"}],["$","p",null,{"className":"text-muted-foreground","children":"A complete login form with email and password validation:"}],["$","div",null,{"className":"rounded-lg border bg-muted/50 p-4 font-mono text-sm overflow-x-auto","children":["$","pre",null,{"className":"text-foreground/80","children":"import { Button } from \"@/components/ui/button\"\nimport { Input } from \"@/components/ui/input\"\nimport { Label } from \"@/components/ui/label\"\nimport { Card, CardContent, CardHeader, CardTitle, CardDescription } from \"@/components/ui/card\"\n\nexport function LoginForm() {\n  return (\n    <Card className=\"w-[400px]\">\n      <CardHeader>\n        <CardTitle>Welcome back</CardTitle>\n        <CardDescription>Enter your credentials to sign in</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <form className=\"space-y-4\">\n          <div className=\"space-y-2\">\n            <Label htmlFor=\"email\">Email</Label>\n            <Input id=\"email\" type=\"email\" placeholder=\"m@example.com\" required />\n          </div>\n          <div className=\"space-y-2\">\n            <Label htmlFor=\"password\">Password</Label>\n            <Input id=\"password\" type=\"password\" required />\n          </div>\n          <Button type=\"submit\" className=\"w-full\">Sign In</Button>\n        </form>\n      </CardContent>\n    </Card>\n  )\n}"}]}]]}],["$","div",null,{"className":"space-y-4","children":[["$","h2",null,{"className":"text-2xl font-semibold tracking-tight","children":"Registration Form"}],["$","p",null,{"className":"text-muted-foreground","children":"A registration form with password confirmation:"}],["$","div",null,{"className":"rounded-lg border bg-muted/50 p-4 font-mono text-sm overflow-x-auto","children":["$","pre",null,{"className":"text-foreground/80","children":"$2"}]}]]}],"$L3","$L4","$L5"]}],null,"$L6"]}],"isPartial":"$@7","staleTime":"$8","varyParams":null},{"rsc":"$L9","isPartial":"$@a","staleTime":"$8","varyParams":null},{"rsc":"$Lb","isPartial":"$@c","staleTime":"$8","varyParams":"$d"}],"isUpgradeableISRFallback":false,"a":"$@e","rootVaryParams":null,"needsRuntimeRequest":"$@f"}
+10:I[897367,["/qalvinui/_next/static/chunks/33t46atd3n2zd.js","/qalvinui/_next/static/chunks/36c9w2w3rmeze.js","/qalvinui/_next/static/chunks/17v3g0pj2a-az.js","/qalvinui/_next/static/chunks/0nzgiwjtb7-ra.js"],"OutletBoundary"]
+11:"$Sreact.suspense"
+13:I[897367,["/qalvinui/_next/static/chunks/33t46atd3n2zd.js","/qalvinui/_next/static/chunks/36c9w2w3rmeze.js","/qalvinui/_next/static/chunks/17v3g0pj2a-az.js","/qalvinui/_next/static/chunks/0nzgiwjtb7-ra.js"],"ViewportBoundary"]
+14:I[897367,["/qalvinui/_next/static/chunks/33t46atd3n2zd.js","/qalvinui/_next/static/chunks/36c9w2w3rmeze.js","/qalvinui/_next/static/chunks/17v3g0pj2a-az.js","/qalvinui/_next/static/chunks/0nzgiwjtb7-ra.js"],"MetadataBoundary"]
+15:I[27201,["/qalvinui/_next/static/chunks/33t46atd3n2zd.js","/qalvinui/_next/static/chunks/36c9w2w3rmeze.js","/qalvinui/_next/static/chunks/17v3g0pj2a-az.js","/qalvinui/_next/static/chunks/0nzgiwjtb7-ra.js"],"IconMark"]
+16:I[339756,["/qalvinui/_next/static/chunks/33t46atd3n2zd.js","/qalvinui/_next/static/chunks/36c9w2w3rmeze.js","/qalvinui/_next/static/chunks/17v3g0pj2a-az.js","/qalvinui/_next/static/chunks/0nzgiwjtb7-ra.js"],"default"]
+17:I[837457,["/qalvinui/_next/static/chunks/33t46atd3n2zd.js","/qalvinui/_next/static/chunks/36c9w2w3rmeze.js","/qalvinui/_next/static/chunks/17v3g0pj2a-az.js","/qalvinui/_next/static/chunks/0nzgiwjtb7-ra.js"],"default"]
+3:["$","div",null,{"className":"space-y-4","children":[["$","h2",null,{"className":"text-2xl font-semibold tracking-tight","children":"Password Reset"}],["$","p",null,{"className":"text-muted-foreground","children":"A password reset form:"}],["$","div",null,{"className":"rounded-lg border bg-muted/50 p-4 font-mono text-sm overflow-x-auto","children":["$","pre",null,{"className":"text-foreground/80","children":"import { Button } from \"@/components/ui/button\"\nimport { Input } from \"@/components/ui/input\"\nimport { Label } from \"@/components/ui/label\"\nimport { Card, CardContent, CardHeader, CardTitle, CardDescription } from \"@/components/ui/card\"\n\nexport function ResetPasswordForm() {\n  return (\n    <Card className=\"w-[400px]\">\n      <CardHeader>\n        <CardTitle>Reset password</CardTitle>\n        <CardDescription>Enter your email to receive reset instructions</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <form className=\"space-y-4\">\n          <div className=\"space-y-2\">\n            <Label htmlFor=\"email\">Email</Label>\n            <Input id=\"email\" type=\"email\" placeholder=\"m@example.com\" required />\n          </div>\n          <Button type=\"submit\" className=\"w-full\">Send Reset Link</Button>\n        </form>\n      </CardContent>\n    </Card>\n  )\n}"}]}]]}]
+4:["$","div",null,{"className":"space-y-4","children":[["$","h2",null,{"className":"text-2xl font-semibold tracking-tight","children":"Two-Factor Authentication"}],["$","p",null,{"className":"text-muted-foreground","children":"A 2FA verification form with OTP input:"}],["$","div",null,{"className":"rounded-lg border bg-muted/50 p-4 font-mono text-sm overflow-x-auto","children":["$","pre",null,{"className":"text-foreground/80","children":"import { Button } from \"@/components/ui/button\"\nimport { Input } from \"@/components/ui/input\"\nimport { Label } from \"@/components/ui/label\"\nimport { Card, CardContent, CardHeader, CardTitle, CardDescription } from \"@/components/ui/card\"\n\nexport function TwoFactorForm() {\n  return (\n    <Card className=\"w-[400px]\">\n      <CardHeader>\n        <CardTitle>Two-factor authentication</CardTitle>\n        <CardDescription>Enter the code from your authenticator app</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <form className=\"space-y-4\">\n          <div className=\"space-y-2\">\n            <Label htmlFor=\"code\">Verification code</Label>\n            <Input id=\"code\" placeholder=\"000000\" maxLength={6} required />\n          </div>\n          <Button type=\"submit\" className=\"w-full\">Verify</Button>\n        </form>\n      </CardContent>\n    </Card>\n  )\n}"}]}]]}]
+5:["$","div",null,{"className":"space-y-4","children":[["$","h2",null,{"className":"text-2xl font-semibold tracking-tight","children":"Security Best Practices"}],["$","ul",null,{"className":"space-y-2 text-muted-foreground list-disc pl-6","children":[["$","li",null,{"children":[["$","strong",null,{"className":"text-foreground font-semibold","children":"Server-Side Validation:"}]," Always validate credentials on the server"]}],["$","li",null,{"children":[["$","strong",null,{"className":"text-foreground font-semibold","children":"HTTPS:"}]," Use HTTPS for all authentication endpoints"]}],["$","li",null,{"children":[["$","strong",null,{"className":"text-foreground font-semibold","children":"Password Hashing:"}]," Hash passwords with bcrypt or Argon2"]}],["$","li",null,{"children":[["$","strong",null,{"className":"text-foreground font-semibold","children":"Rate Limiting:"}]," Implement rate limiting to prevent brute force attacks"]}],["$","li",null,{"children":[["$","strong",null,{"className":"text-foreground font-semibold","children":"Session Management:"}]," Use secure, httpOnly cookies for sessions"]}]]}]]}]
+6:["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]
+9:["$","$1","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L14",null,{"children":["$","$11",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Qalvin UI - Modern Design System & Components"}],["$","meta","1",{"name":"description","content":"Next-gen accessible, highly customizable UI components built with React and Tailwind CSS."}],["$","link","2",{"rel":"icon","href":"/qalvinui/favicon.ico"}],["$","link","3",{"rel":"icon","href":"/qalvinui/icon.png","sizes":"512x512","type":"image/png"}],["$","link","4",{"rel":"icon","href":"/qalvinui/icons.png","type":"image/png"}],["$","link","5",{"rel":"apple-touch-icon","href":"/qalvinui/apple-touch-icon.png","sizes":"180x180","type":"image/png"}],["$","$L15","6",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+b:["$","$1","c",{"children":[null,["$","$L16",null,{"parallelRouterKey":"children","template":["$","$L17",null,{}]}]]}]
+f:true
+12:null
+8:300
+8:C
+e:0
+a:"$undefined"
+c:"$undefined"
+7:"$undefined"

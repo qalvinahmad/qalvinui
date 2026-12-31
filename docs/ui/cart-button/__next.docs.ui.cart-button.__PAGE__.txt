@@ -1,0 +1,25 @@
+1:"$Sreact.fragment"
+2:I[347257,["/qalvinui/_next/static/chunks/33t46atd3n2zd.js","/qalvinui/_next/static/chunks/36c9w2w3rmeze.js","/qalvinui/_next/static/chunks/17v3g0pj2a-az.js","/qalvinui/_next/static/chunks/0nzgiwjtb7-ra.js"],"ClientPageRoot"]
+3:I[474874,["/qalvinui/_next/static/chunks/33t46atd3n2zd.js","/qalvinui/_next/static/chunks/36c9w2w3rmeze.js","/qalvinui/_next/static/chunks/17v3g0pj2a-az.js","/qalvinui/_next/static/chunks/0nzgiwjtb7-ra.js","/qalvinui/_next/static/chunks/3_-map2bw-fei.js","/qalvinui/_next/static/chunks/31sxsaggpglym.js","/qalvinui/_next/static/chunks/2nbi30uatglbq.js"],"default"]
+6:I[897367,["/qalvinui/_next/static/chunks/33t46atd3n2zd.js","/qalvinui/_next/static/chunks/36c9w2w3rmeze.js","/qalvinui/_next/static/chunks/17v3g0pj2a-az.js","/qalvinui/_next/static/chunks/0nzgiwjtb7-ra.js"],"OutletBoundary"]
+7:"$Sreact.suspense"
+b:I[897367,["/qalvinui/_next/static/chunks/33t46atd3n2zd.js","/qalvinui/_next/static/chunks/36c9w2w3rmeze.js","/qalvinui/_next/static/chunks/17v3g0pj2a-az.js","/qalvinui/_next/static/chunks/0nzgiwjtb7-ra.js"],"ViewportBoundary"]
+c:I[897367,["/qalvinui/_next/static/chunks/33t46atd3n2zd.js","/qalvinui/_next/static/chunks/36c9w2w3rmeze.js","/qalvinui/_next/static/chunks/17v3g0pj2a-az.js","/qalvinui/_next/static/chunks/0nzgiwjtb7-ra.js"],"MetadataBoundary"]
+d:I[27201,["/qalvinui/_next/static/chunks/33t46atd3n2zd.js","/qalvinui/_next/static/chunks/36c9w2w3rmeze.js","/qalvinui/_next/static/chunks/17v3g0pj2a-az.js","/qalvinui/_next/static/chunks/0nzgiwjtb7-ra.js"],"IconMark"]
+f:I[339756,["/qalvinui/_next/static/chunks/33t46atd3n2zd.js","/qalvinui/_next/static/chunks/36c9w2w3rmeze.js","/qalvinui/_next/static/chunks/17v3g0pj2a-az.js","/qalvinui/_next/static/chunks/0nzgiwjtb7-ra.js"],"default"]
+10:I[837457,["/qalvinui/_next/static/chunks/33t46atd3n2zd.js","/qalvinui/_next/static/chunks/36c9w2w3rmeze.js","/qalvinui/_next/static/chunks/17v3g0pj2a-az.js","/qalvinui/_next/static/chunks/0nzgiwjtb7-ra.js"],"default"]
+a:X
+12:X
+12:C
+0:{"buildId":"dzppXWlb0hgk_dFU-W-ZA","data":[{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@4","$@5"]}}],[["$","script","script-0",{"src":"/qalvinui/_next/static/chunks/31sxsaggpglym.js","async":true}],["$","script","script-1",{"src":"/qalvinui/_next/static/chunks/2nbi30uatglbq.js","async":true}]],["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"isPartial":"$@9","staleTime":"$a","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$Lb",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$Lc",null,{"children":["$","$7",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Qalvin UI - Modern Design System & Components"}],["$","meta","1",{"name":"description","content":"Next-gen accessible, highly customizable UI components built with React and Tailwind CSS."}],["$","link","2",{"rel":"icon","href":"/qalvinui/favicon.ico"}],["$","link","3",{"rel":"icon","href":"/qalvinui/icon.png","sizes":"512x512","type":"image/png"}],["$","link","4",{"rel":"icon","href":"/qalvinui/icons.png","type":"image/png"}],["$","link","5",{"rel":"apple-touch-icon","href":"/qalvinui/apple-touch-icon.png","sizes":"180x180","type":"image/png"}],["$","$Ld","6",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"isPartial":"$@e","staleTime":"$a","varyParams":null},{"rsc":["$","$1","c",{"children":[null,["$","$Lf",null,{"parallelRouterKey":"children","template":["$","$L10",null,{}]}]]}],"isPartial":"$@11","staleTime":"$a","varyParams":"$12"},{"rsc":["$","$1","c",{"children":[null,["$","$Lf",null,{"parallelRouterKey":"children","template":["$","$L10",null,{}]}]]}],"isPartial":"$@13","staleTime":"$a","varyParams":"$12"}],"isUpgradeableISRFallback":false,"a":"$@14","rootVaryParams":null,"needsRuntimeRequest":"$@15"}
+4:{}
+5:"$0:data:0:rsc:props:children:0:props:serverProvidedParams:params"
+8:null
+15:true
+a:300
+a:C
+14:0
+e:"$undefined"
+11:"$undefined"
+13:"$undefined"
+9:"$undefined"
