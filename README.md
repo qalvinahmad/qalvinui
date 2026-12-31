@@ -235,3 +235,5 @@ Distributed under the **MIT License**. See [LICENSE](LICENSE) for more informati
 <div align="center">
   <sub>Built with passion by <a href="https://github.com/qalvinahmad">Alvin Ahmad</a> and the open-source community.</sub>
 </div>
+
+[Watch the demo video](assets/demo.mp4)
