@@ -1,3 +1,5 @@
+<p align="center"><img src="public/icon.png" width="96" alt="Qalvinui icon" /></p>
+
 <div align="center">
 
 # 💫 Qalvin UI
@@ -56,6 +58,13 @@
 </div>
 
 ---
+
+## Preview
+
+| | | |
+|---|---|---|
+| <img src="assets/previews/preview-1.png" alt="Qalvinui preview 1" /> | <img src="assets/previews/preview-2.png" alt="Qalvinui preview 2" /> | <img src="assets/previews/preview-3.png" alt="Qalvinui preview 3" /> |
+| <img src="assets/previews/preview-4.png" alt="Qalvinui preview 4" /> | <img src="assets/previews/preview-5.png" alt="Qalvinui preview 5" /> | <img src="assets/previews/preview-6.png" alt="Qalvinui preview 6" /> |
 
 ## ⚡ Highlights
 
@@ -205,6 +214,25 @@ npm run build
 ```
 
 ---
+
+## Tech stack
+
+Next.js · React · TypeScript · Tailwind CSS · Base UI
+
+## How it works
+
+1. **Browse.** The website shows every component running, next to its code.
+2. **Add.** `npx @alvinahmad/ui add <name>` looks the name up in its list, takes the source file from the package or from this repository, and writes it into your `components` folder.
+3. **Own it.** The file is now part of your project. There is no runtime package to keep up to date, and you can edit the code freely.
+4. **Style.** Components use Tailwind CSS v4 variables, so changing the theme variables restyles them together.
+5. **Behaviour.** Keyboard use, focus and screen-reader roles come from Base UI primitives in the components that need them.
+
+The MCP server in `cli/mcp.js` offers the same list to AI assistants.
+
+## Documentation
+
+- [Documentation](docs/README.md): features, platforms and how to try it
+- [Changelog](CHANGELOG.md): what changed and when
 
 ## 🤝 Contributing
 
